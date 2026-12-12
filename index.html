@@ -58,6 +58,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 @media(prefers-reduced-motion:reduce){#splash .sp,#splash i{animation:none}}
 @media print{#splash{display:none}}
 </style><div class="sp"><img src="brand/msp-logo.png" alt=""><i></i><div class="w"><b>MUSICIAN</b><span>CHARTS · SET LISTS ·<br> CLICK · TRAINER</span></div></div></div>
+<script>window.MSP_ERR=[];addEventListener('error',e=>{try{MSP_ERR.push(new Date().toTimeString().slice(0,8)+' '+(e.message||'error')+(e.filename?' @'+e.filename.split('/').pop()+':'+e.lineno:''));MSP_ERR.splice(0,MSP_ERR.length-5)}catch(x){}});addEventListener('unhandledrejection',e=>{try{MSP_ERR.push(new Date().toTimeString().slice(0,8)+' '+String(e.reason&&e.reason.message||e.reason).slice(0,200));MSP_ERR.splice(0,MSP_ERR.length-5)}catch(x){}});</script>
 <script>(()=>{const t0=Date.now(),el=document.getElementById('splash');let done=false;const hide=()=>{if(done)return;done=true;el.classList.add('out');setTimeout(()=>el.remove(),500)};
 el.onclick=hide;addEventListener('load',()=>setTimeout(hide,Math.max(0,1100-(Date.now()-t0))));setTimeout(hide,4000)})()</script>
 
@@ -110,7 +111,7 @@ el.onclick=hide;addEventListener('load',()=>setTimeout(hide,Math.max(0,1100-(Dat
     </div>
     <ul id="list"></ul>
     <div id="libnote"></div>
-    <div class="row" style="padding:0 14px 12px;font-size:14px;gap:4px 12px"><button class="linkb" id="bExport">Back up / publish</button><button class="linkb" id="bImport">Restore / import</button><button class="linkb" id="bSuggest" hidden>Request a song</button><button class="linkb" id="bFeedback">Send feedback</button><span id="bDonate" class="donwrap" hidden></span><input type="file" id="impFile" accept=".json,application/json" hidden></div>
+    <div class="row" style="padding:0 14px 12px;font-size:14px;gap:4px 12px"><button class="linkb" id="bExport">Back up / publish</button><button class="linkb" id="bImport">Restore / import</button><button class="linkb" id="bSuggest" hidden>Request a song</button><button class="linkb" id="bFeedback">Send feedback</button><button class="linkb" id="bProblem">Report a problem</button><span id="bDonate" class="donwrap" hidden></span><input type="file" id="impFile" accept=".json,application/json" hidden></div>
   </aside>
 
 <style>
@@ -578,13 +579,14 @@ kbd{font:600 13px 'IBM Plex Mono',monospace;border:1px solid var(--line);border-
 </section>
 
 <section id="g-suggest"><h2>Feedback and support</h2>
-<div class="gfb"><button class="btn" id="gReq">Request a song</button><button class="btn" id="gFb">Send feedback</button><span id="gDon" class="gfb" hidden></span></div>
+<div class="gfb"><button class="btn" id="gReq">Request a song</button><button class="btn" id="gFb">Send feedback</button><button class="btn" id="gProb">Report a problem</button><span id="gDon" class="gfb" hidden></span></div>
 <p class="hint" id="gDonTxt" hidden>MSP Musician is free. If it helps you and your band, you can support its upkeep through PayPal.</p>
 <p>Everything goes to MSP by email (<b class="sugTo">MSP’s email</b>), and MSP reviews it before the band library changes.</p>
 <ul>
 <li><b>Request a song:</b> tap <b>Request a song</b> under the search box, fill in the title (and anything else you know), then <b>Open email</b> and send. Only request songs your church is allowed to use, for example under a CCLI license.</li>
 <li><b>Fix a band song:</b> tap <b>Suggest a correction</b> under the toolbar, then <b>Make my copy</b>. Fix it in the editor and save. On your copy, tap <b>Send correction to MSP</b>, say what you changed, and attach the file it saves (on a phone, <b>Share file to email</b> attaches it for you).</li>
 <li><b>Send your own chart:</b> on any chart under My charts, tap <b>Send to MSP</b> the same way.</li>
+<li><b>Something broken?</b> Tap <b>Report a problem</b> (under the song list, under the gear, or here). Say what went wrong and what you were doing, and the app adds your device, app version and any recent errors so MSP can track it down.</li>
 <li><b>Feedback:</b> tap <b>Send feedback</b> under the song list (or under the gear), pick Idea, Problem or Other, write it, and send.</li>
 <li><b>Support:</b> MSP Musician is free. If you’d like to help, <b>♥ Support (USD)</b> and <b>♥ Support (JMD)</b> links appear under the song list and under the gear; they open MSP’s PayPal page.</li>
 <li><b>For MSP:</b> save the attached file, then <b>Charts → Restore / import</b>. It lands in My charts for you to check; publish it with <b>Back up / publish</b> as usual.</li>
@@ -659,11 +661,12 @@ kbd{font:600 13px 'IBM Plex Mono',monospace;border:1px solid var(--line);border-
 <li><b>Your tracks disappeared:</b> the browser cleared its storage. Add the files again; using the app from the home-screen icon makes this less likely.</li>
 <li><b>No sound from your interface:</b> tap the gear, pick it under <b>Output</b>, run <b>Test outputs</b>, and check the browser is Chrome or Edge.</li>
 <li><b>A MIDI pedal does nothing:</b> check the input under the gear (or choose All inputs), watch <b>Last message</b> while you press it, and tap <b>Learn</b> again.</li>
+<li><b>Still stuck, or something looks broken?</b> <button class="linkb" id="gProb3">Report a problem</button> and it goes to MSP by email.</li>
 </ul>
 </section>
 <section id="g-support" class="gfoot"><h2>Support MSP Musician</h2>
 <p>MSP Musician is free. If it helps you and your band, you can support its upkeep through PayPal.</p>
-<div class="gfb"><span id="gDon2" class="gfb"></span><button class="btn" id="gReq2">Request a song</button><button class="btn" id="gFb2">Send feedback</button></div>
+<div class="gfb"><span id="gDon2" class="gfb"></span><button class="btn" id="gReq2">Request a song</button><button class="btn" id="gFb2">Send feedback</button><button class="btn" id="gProb2">Report a problem</button></div>
 </section>
 </article>
 </main>
@@ -805,7 +808,7 @@ kbd{font:600 13px 'IBM Plex Mono',monospace;border:1px solid var(--line);border-
 </div>
 </section>
 
-<section><h2>Feedback</h2><p class="hint">Ideas, problems or song requests go to MSP by email.</p><div class="srow"><button class="btn" id="stFb">Send feedback</button><button class="btn" id="stSug">Request a song</button><span id="stDon" class="donwrap" hidden></span></div><p class="hint" id="stDonTxt" hidden>MSP Musician is free. If it helps you and your band, you can support its upkeep.</p></section>
+<section><h2>Feedback</h2><p class="hint">Ideas, problems or song requests go to MSP by email.</p><div class="srow"><button class="btn" id="stFb">Send feedback</button><button class="btn" id="stProb">Report a problem</button><button class="btn" id="stSug">Request a song</button><span id="stDon" class="donwrap" hidden></span></div><p class="hint" id="stDonTxt" hidden>MSP Musician is free. If it helps you and your band, you can support its upkeep.</p></section>
 
 <section><h2>Page-turner pedal</h2>
 <label class="tchk"><input type="checkbox" id="auPedal"> My pedal sends Up / Down arrows: use them to move between sections</label>
@@ -887,6 +890,16 @@ body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
   <label class="fld">Your name<input id="fbName" autocomplete="name"></label>
   <label class="tchk"><input type="checkbox" id="fbDev" checked> Include my device and browser (helps MSP fix problems)</label>
   <div class="row"><button class="btn pri" id="fbSend">Open email</button><button class="btn" id="fbCopy">Copy instead</button><button class="btn" id="fbNo">Close</button></div>
+</div></div>
+<div class="ov" id="prDlg" hidden><div class="dlg shdlg">
+  <h3>Report a problem</h3>
+  <p class="hint" style="margin:0">Something not working? This opens an email to <b class="sugTo">MSP’s email</b> for you to send.</p>
+  <label class="fld">Where in the app<select id="prWhere" style="justify-self:start"><option>Charts</option><option>Set lists</option><option>Click and stem tracks</option><option>Chord builder</option><option>Stem splitter</option><option>Training</option><option>Audio, MIDI or pedals</option><option>Guide</option><option>Settings</option><option>Installing or updating</option><option>Something else</option></select></label>
+  <label class="fld">What went wrong<textarea id="prMsg" rows="4" placeholder="e.g. The chart goes blank when I change the key"></textarea></label>
+  <label class="fld">What were you doing just before? (optional)<textarea id="prSteps" rows="2" placeholder="e.g. Opened Amazing Grace, tapped + twice"></textarea></label>
+  <label class="fld">Your name<input id="prName" autocomplete="name"></label>
+  <label class="tchk" style="white-space:normal;align-items:flex-start;line-height:1.4"><input type="checkbox" id="prDev" checked> Include my device, app version and recent errors (helps MSP fix it)</label>
+  <div class="row"><button class="btn pri" id="prSend">Open email</button><button class="btn" id="prCopy">Copy instead</button><button class="btn" id="prNo">Close</button></div>
 </div></div>
 <div class="ov" id="fixDlg" hidden><div class="dlg shdlg">
   <h3>Suggest a correction</h3>
@@ -1947,6 +1960,25 @@ $('#fbType').onclick=e=>{const b=e.target.closest('button');if(!b)return;fbT=b.d
 const fbText=()=>{const dev=$('#fbDev').checked?'\n\nDevice: '+navigator.userAgent+' · screen '+screen.width+'×'+screen.height+(isInstalled()?' · installed app':' · browser')+(navigator.onLine?'':' · offline'):'';return'Feedback ('+fbT+') for MSP Musician\n\n'+$('#fbMsg').value.trim()+'\n\nFrom: '+($('#fbName').value.trim()||'–')+dev};
 $('#fbSend').onclick=()=>{if(!$('#fbMsg').value.trim()){toast('Write your feedback first');$('#fbMsg').focus();return}if(!sugReady())return;lsSet('msp-myname',$('#fbName').value.trim());mailto('MSP Musician feedback: '+fbT,fbText());$('#fbDlg').hidden=true;toast('Your email app should open. Check it and tap Send.',4000)};
 $('#fbCopy').onclick=async()=>{if(!sugReady())return;try{await navigator.clipboard.writeText('To: '+SUG_TO+'\n\n'+fbText());toast('Copied. Paste it into an email to '+SUG_TO,4000)}catch(e){toast('Copy was blocked')}};
+/* report a problem */
+const PR_VIEW={'v-charts':'Charts','v-sets':'Set lists','v-builder':'Chord builder','v-guide':'Guide','v-train':'Training','v-stems':'Stem splitter','v-settings':'Settings'};
+let prVer='';
+$('#bProblem').onclick=async()=>{sugPaint();const v=[...$$('main.view')].find(m=>!m.hidden);const w=v&&PR_VIEW[v.id];if(w)$('#prWhere').value=w;
+  $('#prName').value=$('#prName').value||sgName();$('#prDlg').hidden=false;$('#prMsg').focus();
+  try{if(!prVer&&self.caches)prVer=(await caches.keys()).filter(k=>/^musician-v\d+$/.test(k)).sort((a,b)=>parseInt(a.slice(10))-parseInt(b.slice(10))).pop()||''}catch(e){}};
+const prText=()=>{let c=null;try{c=S.cur&&get(S.cur)}catch(e){}const L=['Problem report for MSP Musician','','Where: '+$('#prWhere').value,'','What went wrong:',$('#prMsg').value.trim()];
+  if($('#prSteps').value.trim())L.push('','What they were doing:',$('#prSteps').value.trim());
+  L.push('','From: '+($('#prName').value.trim()||'–'));
+  if($('#prDev').checked){L.push('','--- Details ---','App: '+(prVer||'unknown version')+' · '+location.host+location.pathname,'Device: '+navigator.userAgent,'Screen: '+screen.width+'×'+screen.height+' · window '+innerWidth+'×'+innerHeight+(isInstalled()?' · installed app':' · browser')+(navigator.onLine?' · online':' · offline'));
+    if(c)L.push('Open song: '+c.title+(c.origin?' (their copy)':''));
+    L.push('Recent errors: '+(window.MSP_ERR&&MSP_ERR.length?'\n  '+MSP_ERR.join('\n  '):'none'));
+    L.push('Time: '+new Date().toString())}
+  return L.join('\n')};
+$('#prSend').onclick=()=>{if(!$('#prMsg').value.trim()){toast('Say what went wrong first');$('#prMsg').focus();return}if(!sugReady())return;lsSet('msp-myname',$('#prName').value.trim());mailto('MSP Musician problem: '+$('#prWhere').value,prText());$('#prDlg').hidden=true;$('#prMsg').value=$('#prSteps').value='';toast('Your email app should open. Check it and tap Send.',4000)};
+$('#prCopy').onclick=async()=>{if(!sugReady())return;try{await navigator.clipboard.writeText('To: '+SUG_TO+'\n\n'+prText());toast('Copied. Paste it into an email to '+SUG_TO,4000)}catch(e){toast('Copy was blocked')}};
+$('#prNo').onclick=()=>$('#prDlg').hidden=true;
+$('#prDlg').addEventListener('click',e=>{if(e.target.id=='prDlg')$('#prDlg').hidden=true});
+for(const id of['#stProb','#gProb','#gProb2','#gProb3'])$(id).onclick=()=>$('#bProblem').click();
 $('#stFb').onclick=()=>$('#bFeedback').click();$('#gFb').onclick=()=>$('#bFeedback').click();$('#gReq').onclick=()=>$('#bSuggest').click();$('#gReq2').onclick=()=>$('#bSuggest').click();$('#gFb2').onclick=()=>$('#bFeedback').click();$('#stSug').onclick=()=>$('#bSuggest').click();
 $('#fbNo').onclick=()=>$('#fbDlg').hidden=true;$('#fbDlg').addEventListener('click',e=>{if(e.target.id=='fbDlg')$('#fbDlg').hidden=true});
 
