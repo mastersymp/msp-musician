@@ -586,7 +586,7 @@ kbd{font:600 13px 'IBM Plex Mono',monospace;border:1px solid var(--line);border-
 <li><b>Request a song:</b> tap <b>Request a song</b> under the search box, fill in the title (and anything else you know), then <b>Open email</b> and send. Only request songs your church is allowed to use, for example under a CCLI license.</li>
 <li><b>Fix a band song:</b> tap <b>Suggest a correction</b> under the toolbar, then <b>Make my copy</b>. Fix it in the editor and save. On your copy, tap <b>Send correction to MSP</b>, say what you changed, and attach the file it saves (on a phone, <b>Share file to email</b> attaches it for you).</li>
 <li><b>Send your own chart:</b> on any chart under My charts, tap <b>Send to MSP</b> the same way.</li>
-<li><b>Something broken?</b> Tap <b>Report a problem</b> (under the song list, under the gear, or here). Say what went wrong and what you were doing, and the app adds your device, app version and any recent errors so MSP can track it down.</li>
+<li><b>Something broken?</b> Tap <b>Report a problem</b> (under the song list, under the gear, or here). Say what went wrong and what you were doing, tap <b>Send report</b>, and the app adds your device, app version and any recent errors so MSP can track it down.</li>
 <li><b>Feedback:</b> tap <b>Send feedback</b> under the song list (or under the gear), pick Idea, Problem or Other, write it, and send.</li>
 <li><b>Support:</b> MSP Musician is free. If you’d like to help, <b>♥ Support (USD)</b> and <b>♥ Support (JMD)</b> links appear under the song list and under the gear; they open MSP’s PayPal page.</li>
 <li><b>For MSP:</b> save the attached file, then <b>Charts → Restore / import</b>. It lands in My charts for you to check; publish it with <b>Back up / publish</b> as usual.</li>
@@ -661,7 +661,7 @@ kbd{font:600 13px 'IBM Plex Mono',monospace;border:1px solid var(--line);border-
 <li><b>Your tracks disappeared:</b> the browser cleared its storage. Add the files again; using the app from the home-screen icon makes this less likely.</li>
 <li><b>No sound from your interface:</b> tap the gear, pick it under <b>Output</b>, run <b>Test outputs</b>, and check the browser is Chrome or Edge.</li>
 <li><b>A MIDI pedal does nothing:</b> check the input under the gear (or choose All inputs), watch <b>Last message</b> while you press it, and tap <b>Learn</b> again.</li>
-<li><b>Still stuck, or something looks broken?</b> <button class="linkb" id="gProb3">Report a problem</button> and it goes to MSP by email.</li>
+<li><b>Still stuck, or something looks broken?</b> <button class="linkb" id="gProb3">Report a problem</button> and it goes straight to MSP.</li>
 </ul>
 </section>
 <section id="g-support" class="gfoot"><h2>Support MSP Musician</h2>
@@ -893,7 +893,7 @@ body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
 </div></div>
 <div class="ov" id="prDlg" hidden><div class="dlg shdlg">
   <h3>Report a problem</h3>
-  <p class="hint" style="margin:0">Something not working? This opens an email to <b class="sugTo">MSP’s email</b> for you to send.</p>
+  <p class="hint" style="margin:0" id="prHint">Something not working? This opens an email to <b class="sugTo">MSP’s email</b> for you to send.</p>
   <label class="fld">Where in the app<select id="prWhere" style="justify-self:start"><option>Charts</option><option>Set lists</option><option>Click and stem tracks</option><option>Chord builder</option><option>Stem splitter</option><option>Training</option><option>Audio, MIDI or pedals</option><option>Guide</option><option>Settings</option><option>Installing or updating</option><option>Something else</option></select></label>
   <label class="fld">What went wrong<textarea id="prMsg" rows="4" placeholder="e.g. The chart goes blank when I change the key"></textarea></label>
   <label class="fld">What were you doing just before? (optional)<textarea id="prSteps" rows="2" placeholder="e.g. Opened Amazing Grace, tapped + twice"></textarea></label>
@@ -1910,7 +1910,7 @@ $('#stAdd').onclick=async()=>{const c=get($('#stChart').value);if(!c||!ST.stems)
 
 /* ---------- suggestions and corrections (email to MSP) ----------
    The address lives in contact.json next to index.html: {"suggestEmail":"..."} */
-let SUG_TO=lsGet('msp-contact','');
+let SUG_TO=lsGet('msp-contact','');let REP_URL=lsGet('msp-repurl','');let prPaint=()=>{},prFlush=()=>{};
 const sugPaint=()=>$$('.sugTo').forEach(b=>b.textContent=SUG_TO||'MSP’s email');
 let DON=lsGet('msp-donate2',[]);
 const donPaint=()=>{const L=(Array.isArray(DON)?DON:[]).filter(d=>d&&/^https:\/\/\S+$/i.test(d.url||''));const ok=L.length>0;
@@ -1919,7 +1919,7 @@ const donPaint=()=>{const L=(Array.isArray(DON)?DON:[]).filter(d=>d&&/^https:\/\
   $('#gDon').innerHTML=L.map(d=>`<a class="btn don" href="${esc(d.url)}" target="_blank" rel="noopener">♥ Support${d.label?' in '+esc(d.label):''}</a>`).join('');
   $('#gDon2').innerHTML=$('#gDon').innerHTML;$('#g-support').hidden=!ok;
   $('#bDonate').hidden=$('#stDon').hidden=$('#stDonTxt').hidden=$('#gDon').hidden=$('#gDonTxt').hidden=!ok};donPaint();
-fetch('contact.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(j){const d=Array.isArray(j.donate)?j.donate:typeof j.donateUrl=='string'&&j.donateUrl.trim()?[{label:'',url:j.donateUrl.trim()}]:[];DON=d;lsSet('msp-donate2',DON);donPaint()}if(j&&typeof j.suggestEmail=='string'&&/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(j.suggestEmail.trim())){SUG_TO=j.suggestEmail.trim();lsSet('msp-contact',SUG_TO)}sugPaint()}).catch(()=>sugPaint());
+fetch('contact.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(j){const d=Array.isArray(j.donate)?j.donate:typeof j.donateUrl=='string'&&j.donateUrl.trim()?[{label:'',url:j.donateUrl.trim()}]:[];DON=d;lsSet('msp-donate2',DON);donPaint()}if(j){const u=typeof j.reportUrl=='string'?j.reportUrl.trim():'';REP_URL=/^https:\/\/script\.google(usercontent)?\.com\/\S+$/.test(u)?u:'';lsSet('msp-repurl',REP_URL);prPaint();prFlush()}if(j&&typeof j.suggestEmail=='string'&&/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(j.suggestEmail.trim())){SUG_TO=j.suggestEmail.trim();lsSet('msp-contact',SUG_TO)}sugPaint()}).catch(()=>sugPaint());
 const sugReady=()=>{if(SUG_TO)return true;toast('MSP hasn’t set up the suggestions email yet. Try again later.',4000);return false};
 const mailto=(subj,body)=>{let b=body;if(b.length>1700)b=b.slice(0,1700)+'\n…(cut short; the full chart is in the attached file)';location.href='mailto:'+SUG_TO+'?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(b)};
 const sgName=()=>lsGet('msp-myname','');
@@ -1974,8 +1974,22 @@ const prText=()=>{let c=null;try{c=S.cur&&get(S.cur)}catch(e){}const L=['Problem
     L.push('Recent errors: '+(window.MSP_ERR&&MSP_ERR.length?'\n  '+MSP_ERR.join('\n  '):'none'));
     L.push('Time: '+new Date().toString())}
   return L.join('\n')};
-$('#prSend').onclick=()=>{if(!$('#prMsg').value.trim()){toast('Say what went wrong first');$('#prMsg').focus();return}if(!sugReady())return;lsSet('msp-myname',$('#prName').value.trim());mailto('MSP Musician problem: '+$('#prWhere').value,prText());$('#prDlg').hidden=true;$('#prMsg').value=$('#prSteps').value='';toast('Your email app should open. Check it and tap Send.',4000)};
-$('#prCopy').onclick=async()=>{if(!sugReady())return;try{await navigator.clipboard.writeText('To: '+SUG_TO+'\n\n'+prText());toast('Copied. Paste it into an email to '+SUG_TO,4000)}catch(e){toast('Copy was blocked')}};
+prPaint=()=>{$('#prSend').textContent=REP_URL?'Send report':'Open email';$('#prHint').innerHTML=REP_URL?'Something not working? Tell MSP here and tap <b>Send report</b>. No email app needed, and if you’re offline it sends when you’re back online.':'Something not working? This opens an email to <b class="sugTo">'+esc(SUG_TO||'MSP’s email')+'</b> for you to send.'};prPaint();
+const prDevId=()=>{let d=lsGet('msp-devid','');if(!d){d=Math.random().toString(36).slice(2,12);lsSet('msp-devid',d)}return d};
+const prPack=()=>{const t=prText(),i=t.indexOf('--- Details ---');return{app:'MSP Musician',kind:'problem',where:$('#prWhere').value,message:$('#prMsg').value.trim(),steps:$('#prSteps').value.trim(),name:$('#prName').value.trim(),details:i<0?'':t.slice(i+16).trim(),device:prDevId(),sent:new Date().toISOString()}};
+const prPost=async R=>{const o={method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(R)};
+  try{const r=await fetch(REP_URL,o);const j=await r.json().catch(()=>({ok:r.ok}));if(j&&j.ok===false&&j.error)throw Object.assign(new Error(j.error),{server:1});return true}
+  catch(e){if(e.server)throw e;if(!navigator.onLine)return false;await fetch(REP_URL,{...o,mode:'no-cors'});return true}};
+let prBusy=false;prFlush=async()=>{if(prBusy||!REP_URL||!navigator.onLine)return;const Q=lsGet('msp-prq',[]);if(!Q.length)return;prBusy=true;lsSet('msp-prq',[]);const left=[];for(const R of Q){try{if(!await prPost(R))left.push(R)}catch(e){if(!e.server)left.push(R)}}lsSet('msp-prq',[...left,...lsGet('msp-prq',[])]);prBusy=false;if(left.length<Q.length)toast('Your saved problem report was sent to MSP. Thank you!',4000)};
+addEventListener('online',()=>prFlush());setTimeout(()=>prFlush(),3000);
+$('#prSend').onclick=async()=>{if(!$('#prMsg').value.trim()){toast('Say what went wrong first');$('#prMsg').focus();return}lsSet('msp-myname',$('#prName').value.trim());
+  const done=()=>{$('#prDlg').hidden=true;$('#prMsg').value=$('#prSteps').value=''};
+  if(REP_URL){const R=prPack(),b=$('#prSend');b.disabled=true;b.textContent='Sending…';
+    try{if(await prPost(R)){done();toast('Report sent to MSP. Thank you!',4000)}else{lsSet('msp-prq',[...lsGet('msp-prq',[]),R]);done();toast('You’re offline. The report is saved and will send when you’re back online.',5000)}}
+    catch(e){toast(e.server?'MSP’s report service said: '+e.message:'Couldn’t send just now. Try again, or use Copy instead.',5000)}
+    finally{b.disabled=false;prPaint()}return}
+  if(!sugReady())return;mailto('MSP Musician problem: '+$('#prWhere').value,prText());done();toast('Your email app should open. Check it and tap Send.',4000)};
+$('#prCopy').onclick=async()=>{try{await navigator.clipboard.writeText((SUG_TO?'To: '+SUG_TO+'\n\n':'')+prText());toast(SUG_TO?'Copied. Paste it into an email to '+SUG_TO:'Copied. Send it to MSP however you like.',4000)}catch(e){toast('Copy was blocked')}};
 $('#prNo').onclick=()=>$('#prDlg').hidden=true;
 $('#prDlg').addEventListener('click',e=>{if(e.target.id=='prDlg')$('#prDlg').hidden=true});
 for(const id of['#stProb','#gProb','#gProb2','#gProb3'])$(id).onclick=()=>$('#bProblem').click();
