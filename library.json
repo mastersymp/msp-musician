@@ -882,6 +882,22 @@
    "ccli": "",
    "text": "[Verse 1]\n  F              Dm    Gm\nO little town of Bethlehem,\n    F        C7       F\nhow still we see thee lie!\n F                 Dm        Gm\nAbove thy deep and dreamless sleep\n    F      C7       F\nthe silent stars go by.\n    Dm                  A\nYet in thy dark streets shineth\n    Dm          A7\nthe everlasting Light;\n    F         Bb       Bbm     F\nthe hopes and fears of all the years\n    Gm     C7     F\nare met in thee tonight.\n\n[Verse 2]\n    F              Dm   Gm\nFor Christ is born of Mary,\n    F        C7   F\nand gathered all above,\n      F                  Dm     Gm\nwhile mortals sleep, the angels keep\n      F        C7        F\ntheir watch of wond'ring love.\n  Dm               A\nO morning stars, together\n   Dm             A7\nproclaim the holy birth!\n    F       Bb      Bbm     F\nAnd praises sing to God the King,\n    Gm       C7     F\nand peace to men on earth.\n\n[Verse 3]\n    F             Dm    Gm\nHow silently, how silently,\n    F        C7      F\nthe wondrous gift is giv'n!\n   F              Dm    Gm\nSo God imparts to human hearts\n    F         C7     F\nthe blessings of His heav'n.\n   Dm               A\nNo ear may hear His coming,\n    Dm               A7\nbut in this world of sin,\n      F          Bb     Bbm       F\nwhere meek souls will receive Him still,\n    Gm          C7     F\nthe dear Christ enters in.\n\n[Verse 4]\n  F             Dm    Gm\nO holy Child of Bethlehem,\n  F        C7     F\ndescend to us, we pray;\n     F                Dm    Gm\ncast out our sin, and enter in,\n   F       C7   F\nbe born in us today.\n   Dm                 A\nWe hear the Christmas angels\n    Dm                 A7\nthe great glad tidings tell;\n  F       Bb   Bbm       F\nO come to us, abide with us,\n    Gm     C7  F\nour Lord Emmanuel!\n",
    "check": "The chords are MSP Musician's own arrangement of this hymn tune and haven't been checked against a hymnal yet: play it through once. Verse 2 has lines with a different number of syllables from verse 1, so a few chords there were fitted as a best guess: check where they land. Send any fixes with Suggest a correction."
+  },
+  {
+   "id": "hymn-my-faith-resting-place",
+   "title": "My Faith Has Found a Resting Place",
+   "artist": "Lidie H. Edmunds & Norwegian melody (public domain)",
+   "key": 7,
+   "bandKey": null,
+   "bpm": "",
+   "time": "4/4",
+   "map": "V1, Chorus, V2, Chorus, V3, Chorus, V4, Chorus",
+   "notes": "Words: Lidie H. Edmunds, 1891. Music: LANDAS, Norwegian folk melody; arr. William J. Kirkpatrick, 1892. Public domain. Chords from MSP's chord sheet.",
+   "singers": "",
+   "link": "",
+   "ccli": "",
+   "text": "[Verse 1]\nG         C    G        C\nMy faith has found a resting place,\n    Am     G   D    G\nnot in device nor creed;\nG        C    G         C\nI trust the ever-living One,\n    Am          G   D    G\nHis wounds for me shall plead.\n\n[Chorus]\nG                 D\nI need no other argument,\nG         C  Am  G  D\nI need no other plea,\nD  G                 C\nIt is enough that Jesus died,\n     Am        G   D    G\nand that He died for me.\n\n[Verse 2]\nG      C    G        C\nEnough for me that Jesus saves,\n     Am       G    D    G\nthis ends my fear and doubt;\nG   C    G        C\nA sinful soul I come to Him,\n       Am     G    D   G\nHe'll never cast me out.\n\n[Verse 3]\nG         C   G        C\nMy heart is leaning on the Word,\n    Am        G   D    G\nthe written Word of God,\nG   C       G       C\nSalvation by my Savior's name,\n   Am       G       D    G\nsalvation through His blood.\n\n[Verse 4]\nG         C    G        C\nMy great Physician heals the sick,\n     Am     G   D    G\nthe lost He came to save;\nG      C     G        C\nFor me His precious blood He shed,\n    Am      G   D    G\nfor me His life He gave.\n",
+   "check": "Chords follow MSP's chord sheet (G, C, Am, D). Verse 3 uses Edmunds' original \"on the Word\" where the sheet had \"on his Word\". Send any fixes with Suggest a correction."
   }
  ],
  "sets": []
