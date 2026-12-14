@@ -170,8 +170,11 @@ body.drag #empty,body.drag #paper{outline:3px dashed var(--acc);outline-offset:6
 .sbb{min-height:40px;padding:0 14px;border-radius:9px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.1);color:#fff;font-weight:600;cursor:pointer;white-space:nowrap;max-width:46vw;overflow:hidden;text-overflow:ellipsis}
 .sbb:disabled{opacity:.35;cursor:default}
 #addSet{max-width:150px}
+#phCard{display:none}body.phsong #phCard{display:block;padding:48px 20px;text-align:center}body.phsong #viewer>:not(#setBar):not(#phCard){display:none!important}
+#phCard small{color:var(--mute);font-weight:700;letter-spacing:.04em;text-transform:uppercase;font-size:12px}#phCard h1{font-size:clamp(28px,6vw,48px);margin:10px 0}#phCard .phk{font-size:20px}
 </style>
       <div id="setBar" hidden></div>
+      <div id="phCard"></div>
       <div class="tb">
         <button class="btn only-m" id="bLib">Songs</button>
         <div class="grp"><span class="tl">Key</span><button class="ib" id="kDn" aria-label="Down a semitone">−</button><select id="kSel" aria-label="Playing key"></select><button class="ib" id="kUp" aria-label="Up a semitone">+</button></div>
@@ -337,6 +340,7 @@ body.stage #stClock{display:block}@media print{#stClock{display:none!important}}
 .item{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--soft)}
 .inum{font:600 26px 'IBM Plex Mono',monospace;color:var(--ch);text-align:center}
 .ititle{font-weight:700;background:none;border:0;text-align:left;cursor:pointer;padding:2px 0;font-size:17px;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+.phtag{display:block;font-size:12px;color:var(--mute);font-weight:600}.item.ph{border-style:dashed}#addRes .phadd span:first-child{color:var(--acc)}
 .inote{width:100%;border:0;border-bottom:1px dashed var(--line);background:none;font-size:14px;padding:4px 0;color:var(--mute)}
 .ictl{display:flex;gap:4px;align-items:center}
 .ictl select{font:600 16px 'IBM Plex Mono',monospace;color:var(--ch);min-width:70px}
@@ -365,7 +369,7 @@ body.stage #stClock{display:block}@media print{#stClock{display:none!important}}
         <div class="row"><button class="btn pri" id="sPlay">Play set</button></div>
       </div>
       <ol class="items" id="items"></ol>
-      <div class="addbox"><input id="addQ" placeholder="+ Add a song — search the library" autocomplete="off" aria-label="Add a song"><ul id="addRes" hidden></ul></div>
+      <div class="addbox"><input id="addQ" placeholder="+ Add a song — search the library or type any title" autocomplete="off" aria-label="Add a song"><ul id="addRes" hidden></ul></div>
       <label class="fld">Notes for the band<textarea id="sNotes" rows="3" placeholder="e.g. Communion after song 3. Extend the bridge on song 4."></textarea></label>
       <div class="row"><button class="btn pri" id="sShare">Share…</button><button class="btn" id="sCopy">Copy list</button><button class="btn" id="sCopyAll">Copy all charts</button><button class="btn" id="sPrint">Print set</button><button class="btn danger end" id="sDel">Delete set list</button></div>
     </div>
@@ -554,6 +558,7 @@ kbd{font:600 13px 'IBM Plex Mono',monospace;border:1px solid var(--line);border-
 <ol>
 <li>Open <b>Set lists</b> and tap <b>New set list</b>. It’s named “Sunday service” and dated this coming Sunday; change either.</li>
 <li>Add songs from the search box, or use <b>Add to set…</b> on any chart. Reorder with <b>↑ ↓</b>, set each song’s key, and add a note per song.</li>
+<li>Song not in the library, or a set that’s coming together on the spot? Type its name in the search box and tap <b>+ Add “…” as a title only</b>. It keeps its place in the order with no chart. When you play the set it shows as a card with its name, key and note, and once a chart with the same name is in the library the set uses it automatically.</li>
 <li>Tap <b>Play set</b>. Each chart opens in its set key, with the song number, its note and a <b>Next</b> button at the top.</li>
 </ol>
 <p><b>Copy list</b> gives a WhatsApp-ready running order. <b>Copy all charts</b> copies every song in its set key. <b>Print set</b> prints one song per page. Band set lists are read-only; tap <b>Make my copy</b> to change one.</p>
@@ -1055,9 +1060,9 @@ $('#q').oninput=renderList;
 $('#list').onclick=e=>{const b=e.target.closest('[data-id]');if(b){PS=null;openChart(b.dataset.id);document.body.classList.remove('libopen')}};
 
 /* ---------- chart view ---------- */
-function openChart(id){const c=get(id);if(!c){showEmpty();return}if(S.cur!=id&&typeof stopClk=='function'){stopClk(true);M.taps=[]}S.cur=id;S.show=prefKey(c);saveView();if(typeof songTempo=='function')songTempo();
+function openChart(id){document.body.classList.remove('phsong');const c=get(id);if(!c){showEmpty();return}if(S.cur!=id&&typeof stopClk=='function'){stopClk(true);M.taps=[]}S.cur=id;S.show=prefKey(c);saveView();if(typeof songTempo=='function')songTempo();
   $('#editor').hidden=true;$('#empty').hidden=true;$('#viewer').hidden=false;renderViewer();renderList();if(typeof trkSong=='function')trkSong();if(typeof midiSong=='function')midiSong()}
-function showEmpty(){S.cur=null;$('#viewer').hidden=true;$('#editor').hidden=true;$('#empty').hidden=false;renderList()}
+function showEmpty(){document.body.classList.remove('phsong');S.cur=null;$('#viewer').hidden=true;$('#editor').hidden=true;$('#empty').hidden=false;renderList()}
 function numQ(q){return q.replace(/^(min|mi|m(?!aj)|-)/,S.minus)}
 function tokOut(tok,key,show,num){const p=parseTok(tok);if(!p)return{t:tok,h:esc(tok)};
   const iv=p.c?md(p.root-key):p.iv,biv=p.c?(p.bass==null?null:md(p.bass-key)):p.bassIv;
@@ -1103,11 +1108,11 @@ function renderViewer(){const c=get(S.cur);if(!c)return showEmpty();
   if(S.show!=bk)n+=`<button class="linkb" id="setBand">Make ${KEYS[S.show]} ${band?'my':'our'} key</button>`;
   else if(c.bandKey!=null&&bk!=wk)n+=`<span>Band key: <b>${KEYS[bk]}</b></span>`;
   const ps=curPlay(),pit=ps&&ps.items[PS.i];
-  if(pit&&(pit.id==S.cur||c.origin==pit.id)&&S.show!=itemKey(pit)&&!isBandSet(ps))n+=`<button class="linkb" id="setSetKey">Use ${KEYS[S.show]} in this set</button>`;
+  const pic=pit&&iSong(pit);if(pic&&(pic.id==S.cur||c.origin==pic.id)&&S.show!=itemKey(pit)&&!isBandSet(ps))n+=`<button class="linkb" id="setSetKey">Use ${KEYS[S.show]} in this set</button>`;
   renderSetBar();
   $('#addSet').innerHTML='<option value="">Add to set…</option>'+[...allSets()].filter(x=>!isBandSet(x)).sort((a,b)=>(b.date||'').localeCompare(a.date||'')).slice(0,10).map(x=>`<option value="${esc(x.id)}">${esc((fmtDate(x.date,1)?fmtDate(x.date,1)+' · ':'')+x.title)}</option>`).join('')+'<option value="__new">New set list…</option>';
   n+=band?'<button class="linkb" data-sug="fix">Suggest a correction</button>':'<button class="linkb" data-sug="send">'+(c.origin?'Send correction to MSP':'Send to MSP')+'</button>';
-  $('#kNote').innerHTML=n;const ssk=$('#setSetKey');if(ssk)ssk.onclick=()=>{const s=curPlay();if(!s)return;const it=s.items[PS.i],c=get(it.id);it.key=c&&S.show==md(c.bandKey??c.key)?null:S.show;if(SE&&SE.id==s.id)SE=s;persistSetCopy(s).then(()=>{toast(KEYS[S.show]+' saved for this set');renderViewer()})};const sbv=$('#seeBand');if(sbv)sbv.onclick=()=>openChart(c.origin);const sb=$('#setBand');if(sb&&band)sb.onclick=()=>{if(S.show==md(c.bandKey??c.key))delete myKeys[c.id];else myKeys[c.id]=S.show;lsSet('dpga-mykeys',myKeys);toast(KEYS[S.show]+' saved as your key for this song');renderViewer();renderList()};else if(sb)sb.onclick=async()=>{const c2={...get(S.cur)};c2.bandKey=S.show==md(c2.key)?null:S.show;if(await persist(c2)){toast(KEYS[S.show]+' saved as the band key');renderViewer();renderList()}}}
+  $('#kNote').innerHTML=n;const ssk=$('#setSetKey');if(ssk)ssk.onclick=()=>{const s=curPlay();if(!s)return;const it=s.items[PS.i],c=iSong(it);it.key=c&&S.show==md(c.bandKey??c.key)?null:S.show;if(SE&&SE.id==s.id)SE=s;persistSetCopy(s).then(()=>{toast(KEYS[S.show]+' saved for this set');renderViewer()})};const sbv=$('#seeBand');if(sbv)sbv.onclick=()=>openChart(c.origin);const sb=$('#setBand');if(sb&&band)sb.onclick=()=>{if(S.show==md(c.bandKey??c.key))delete myKeys[c.id];else myKeys[c.id]=S.show;lsSet('dpga-mykeys',myKeys);toast(KEYS[S.show]+' saved as your key for this song');renderViewer();renderList()};else if(sb)sb.onclick=async()=>{const c2={...get(S.cur)};c2.bandKey=S.show==md(c2.key)?null:S.show;if(await persist(c2)){toast(KEYS[S.show]+' saved as the band key');renderViewer();renderList()}}}
 function subHtml(c,k){const num=S.mode=='num';return[c.artist,num?'1 = '+KEYS[k]:'Key of '+KEYS[k],c.bpm&&c.bpm+' bpm',c.time,S.part!='keys'&&(S.part=='bass'?'Bass view':'Drum view')].filter(Boolean).map(b=>`<span>${esc(b)}</span>`).join('')}
 function metaHtml(c,k,live){let h='';const rm=roadmap(c.map),sg=singers(c.singers);
   if(rm.length)h+=`<div class="rm"><span class="rml">Roadmap</span>${rm.map(t=>`<button class="rmc" data-j="${esc(secKey(t))}"${live?'':' tabindex="-1"'}>${esc(t)}</button>`).join('')}</div>`;
@@ -1319,7 +1324,7 @@ let ac;function play(mids){try{ac=tctx();ac.resume();const t0=ac.currentTime+.02
 /* ---------- set lists ---------- */
 const LSS='dpga-sets-v1';let localSets=lsGet(LSS,[]).map(x=>x.src=='band'&&x.edited?{...x,origin:x.id,id:'s'+Date.now().toString(36)+Math.random().toString(36).slice(2,7),src:'mine'}:x.src=='band'?x:{...x,src:'mine'}),sharedSets=null,SE=null,seT=null,seQ=Promise.resolve(),PS=null;
 const allSets=()=>sharedSets??localSets,getSet=id=>allSets().find(x=>x.id==id);
-const cleanSet=d=>({title:String(d.title||'Sunday service').slice(0,120),date:String(d.date||''),notes:String(d.notes||'').slice(0,4000),items:(Array.isArray(d.items)?d.items:[]).filter(i=>i&&i.id).slice(0,60).map(i=>({id:String(i.id),key:i.key==null||i.key===''?null:md(+i.key),note:String(i.note||'').slice(0,200)})),origin:String(d.origin||''),updated:+d.updated||0});
+const cleanSet=d=>({title:String(d.title||'Sunday service').slice(0,120),date:String(d.date||''),notes:String(d.notes||'').slice(0,4000),items:(Array.isArray(d.items)?d.items:[]).filter(i=>i&&(i.id||String(i.title||'').trim())).slice(0,60).map(i=>({id:String(i.id||''),...(i.id?{}:{title:String(i.title).trim().slice(0,120)}),key:i.key==null||i.key===''?null:md(+i.key),note:String(i.note||'').slice(0,200)})),origin:String(d.origin||''),updated:+d.updated||0});
 async function persistSet(x,keep){if(!keep)x.updated=Date.now();const body=cleanSet(x);
   if(sharedSets&&db){try{await db.collection('sets').doc(x.id).set(body);upsert(sharedSets,{id:x.id,...body});return true}
     catch(e){toast(e&&e.code=='invalid_argument'?'You can view set lists but not change them. Ask MSP to make you a Contributor.':'Couldn’t save the set list. Try again.');return false}}
@@ -1329,7 +1334,12 @@ async function removeSet(id){if(sharedSets&&db){try{await db.collection('sets').
   localSets=localSets.filter(x=>x.id!=id);lsSet(LSS,localSets);return true}
 function nextSunday(){const d=new Date();d.setDate(d.getDate()+(7-d.getDay())%7);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 function fmtDate(v,short){const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(v||'');if(!m)return'';return new Date(+m[1],m[2]-1,+m[3]).toLocaleDateString(undefined,short?{day:'numeric',month:'short'}:{weekday:'short',day:'numeric',month:'short',year:'numeric'})}
-function itemKey(it){const c=get(it.id);return it.key??(c?prefKey(c):0)}
+/* a set item is a library song (id) or a title-only song (title, no chart); a title-only song uses a library chart once one with the same name exists */
+const normT=t=>String(t||'').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+function iSong(it){if(it.id)return get(it.id);const t=normT(it.title);return t&&all().find(c=>normT(c.title)==t)||null}
+const iTitle=it=>{const c=iSong(it);return c?c.title:it.id?'Song removed from library':it.title};
+const keyName=k=>k==null?'—':KEYS[k];
+function itemKey(it){const c=iSong(it);return it.key??(c?prefKey(c):it.id?0:null)}
 const isBandSet=x=>!!x&&!db&&x.src=='band';
 function saveSetSoon(){clearTimeout(seT);seT=setTimeout(()=>{seT=null;persistSetCopy(SE)},500)}
 function renderSetList(){const arr=[...allSets()].sort((a,b)=>(b.date||'').localeCompare(a.date||''));
@@ -1344,7 +1354,7 @@ function renderSetEd(){$('#setEmpty').hidden=true;$('#setEd').hidden=false;const
   $('#setEd').classList.toggle('ro',ro);$('#sRo').hidden=!ro;$('#sTitle').readOnly=ro;$('#sDate').disabled=ro;$('#sNotes').readOnly=ro;
   if(ae!==$('#sTitle'))$('#sTitle').value=SE.title;$('#sDate').value=SE.date;if(ae!==$('#sNotes'))$('#sNotes').value=SE.notes;
   $('#sMeta').textContent=SE.items.length+' song'+(SE.items.length==1?'':'s');
-  $('#items').innerHTML=SE.items.map((it,i)=>{const c=get(it.id),k=itemKey(it);return`<li class="item" data-i="${i}"><span class="inum">${i+1}</span><div><button class="ititle" data-act="play" title="Play the set from here">${esc(c?c.title:'Song removed from library')}</button><input class="inote" data-act="note" value="${esc(it.note)}" placeholder="Note, e.g. keys only on verse 1" aria-label="Note for song ${i+1}"></div><div class="ictl"><select data-act="key" aria-label="Key for song ${i+1}">${KEYS.map((n,j)=>`<option value="${j}"${j==k?' selected':''}>${n}</option>`).join('')}${c&&singers(c.singers).length?`<optgroup label="Singer keys">${singers(c.singers).map(x=>`<option value="${x.k}">${KEYS[x.k]} · ${esc(x.n)}</option>`).join('')}</optgroup>`:''}</select><button class="ib" data-act="up" aria-label="Move up"${i?'':' disabled'}>↑</button><button class="ib" data-act="dn" aria-label="Move down"${i<SE.items.length-1?'':' disabled'}>↓</button><button class="ib" data-act="rm" aria-label="Remove from set">✕</button></div></li>`}).join('')||'<li class="hint">No songs yet. Search below to add them in order.</li>';
+  $('#items').innerHTML=SE.items.map((it,i)=>{const c=iSong(it),k=itemKey(it),ph=!c&&!it.id;return`<li class="item${ph?' ph':''}" data-i="${i}"><span class="inum">${i+1}</span><div><button class="ititle" data-act="play" title="Play the set from here">${esc(iTitle(it))}</button>${ph?'<span class="phtag">Title only · no chart</span>':''}<input class="inote" data-act="note" value="${esc(it.note)}" placeholder="Note, e.g. keys only on verse 1" aria-label="Note for song ${i+1}"></div><div class="ictl"><select data-act="key" aria-label="Key for song ${i+1}">${c?'':`<option value=""${k==null?' selected':''}>Key —</option>`}${KEYS.map((n,j)=>`<option value="${j}"${j==k?' selected':''}>${n}</option>`).join('')}${c&&singers(c.singers).length?`<optgroup label="Singer keys">${singers(c.singers).map(x=>`<option value="${x.k}">${KEYS[x.k]} · ${esc(x.n)}</option>`).join('')}</optgroup>`:''}</select><button class="ib" data-act="up" aria-label="Move up"${i?'':' disabled'}>↑</button><button class="ib" data-act="dn" aria-label="Move down"${i<SE.items.length-1?'':' disabled'}>↓</button><button class="ib" data-act="rm" aria-label="Remove from set">✕</button></div></li>`}).join('')||'<li class="hint">No songs yet. Search below to add them in order. A song that isn’t in the library can go in by its title.</li>';
   if(ro)$$('#items input,#items select').forEach(x=>x.disabled=true)}
 $('#setList').onclick=e=>{const b=e.target.closest('[data-id]');if(b)openSet(b.dataset.id)};
 $('#sBackList').onclick=showSetEmpty;
@@ -1353,33 +1363,36 @@ $('#items').onclick=e=>{const b=e.target.closest('[data-act]');if(!b||b.tagName=
   if(a=='up'&&i>0)[L[i-1],L[i]]=[L[i],L[i-1]];else if(a=='dn'&&i<L.length-1)[L[i+1],L[i]]=[L[i],L[i+1]];else if(a=='rm')L.splice(i,1);else if(a=='play'){playSet(i);return}else return;
   renderSetEd();saveSetSoon()};
 $('#sCopyMine').onclick=async()=>{const x={...JSON.parse(JSON.stringify(SE)),id:newId(),origin:SE.id,src:'mine'};if(await persistSet(x)){toast('Copied to My set lists');openSet(x.id)}};
-$('#items').onchange=e=>{const b=e.target.closest('[data-act=key]');if(!b)return;if(isBandSet(getSet(SE.id))){renderSetEd();toast('Make your own copy to change keys');return}const it=SE.items[+b.closest('[data-i]').dataset.i],c=get(it.id),v=+b.value;it.key=c&&v==md(c.bandKey??c.key)?null:v;saveSetSoon()};
+$('#items').onchange=e=>{const b=e.target.closest('[data-act=key]');if(!b)return;if(isBandSet(getSet(SE.id))){renderSetEd();toast('Make your own copy to change keys');return}const it=SE.items[+b.closest('[data-i]').dataset.i],c=iSong(it);if(b.value===''){it.key=null;saveSetSoon();return}const v=+b.value;it.key=c&&v==md(c.bandKey??c.key)?null:v;saveSetSoon()};
 $('#items').oninput=e=>{const b=e.target.closest('[data-act=note]');if(!b||isBandSet(getSet(SE.id)))return;SE.items[+b.closest('[data-i]').dataset.i].note=b.value.slice(0,200);saveSetSoon()};
 $('#sTitle').oninput=e=>{SE.title=e.target.value;saveSetSoon()};
 $('#sDate').onchange=e=>{SE.date=e.target.value;renderSetEd();saveSetSoon()};
 $('#sNotes').oninput=e=>{SE.notes=e.target.value;saveSetSoon()};
-function showAdd(){const q=$('#addQ').value.trim().toLowerCase(),r=$('#addRes');const arr=all().filter(c=>(c.title+' '+c.artist).toLowerCase().includes(q)).sort((a,b)=>a.title.localeCompare(b.title)).slice(0,12);
-  r.innerHTML=arr.map(c=>`<li><button data-id="${esc(c.id)}"><span>${esc(c.title)}${!db&&!isBand(c)?' <small style="color:var(--num)">· mine</small>':''}</span><span class="lk">${KEYS[prefKey(c)]}</span></button></li>`).join('')||`<li class="hint" style="padding:10px">${all().length?'No song by that name. Import it in Charts first.':'The library is empty. Import songs in Charts first.'}</li>`;r.hidden=false}
+function showAdd(){const raw=$('#addQ').value.trim(),q=raw.toLowerCase(),r=$('#addRes');const arr=all().filter(c=>(c.title+' '+c.artist).toLowerCase().includes(q)).sort((a,b)=>a.title.localeCompare(b.title)).slice(0,12);
+  r.innerHTML=arr.map(c=>`<li><button data-id="${esc(c.id)}"><span>${esc(c.title)}${!db&&!isBand(c)?' <small style="color:var(--num)">· mine</small>':''}</span><span class="lk">${KEYS[prefKey(c)]}</span></button></li>`).join('')+(raw?`<li><button data-ph="1" class="phadd"><span>+ Add “${esc(raw)}” as a title only</span><span class="lk">no chart</span></button></li>`:arr.length?'':`<li class="hint" style="padding:10px">The library is empty. Type a song name to add it as a title only, or import songs in Charts.</li>`);r.hidden=false}
 $('#addQ').oninput=showAdd;$('#addQ').onfocus=showAdd;$('#addQ').onblur=()=>setTimeout(()=>$('#addRes').hidden=true,200);
 $('#addQ').onkeydown=e=>{if(e.key=='Enter'){const b=$('#addRes button');if(b){e.preventDefault();b.click()}}else if(e.key=='Escape')$('#addRes').hidden=true};
 $('#addRes').onmousedown=e=>e.preventDefault();
-$('#addRes').onclick=e=>{const b=e.target.closest('[data-id]');if(!b)return;SE.items.push({id:b.dataset.id,key:null,note:''});$('#addQ').value='';$('#addRes').hidden=true;renderSetEd();saveSetSoon();$('#addQ').focus()};
+$('#addRes').onclick=e=>{const b=e.target.closest('[data-id],[data-ph]');if(!b)return;if(b.dataset.ph){const t=$('#addQ').value.trim().slice(0,120);if(!t)return;SE.items.push({id:'',title:t,key:null,note:''})}else SE.items.push({id:b.dataset.id,key:null,note:''});$('#addQ').value='';$('#addRes').hidden=true;renderSetEd();saveSetSoon();$('#addQ').focus()};
 $('#sDel').onclick=async()=>{if(!SE)return;if(!await confirmBox('Delete “'+SE.title+'”?','The songs stay in the library. Only this set list is removed'+(sharedSets?' for everyone.':'.')))return;clearTimeout(seT);seT=null;if(await removeSet(SE.id)){toast('Set list deleted');showSetEmpty()}};
 const setHead=x=>(fmtDate(x.date)?fmtDate(x.date)+' — ':'')+x.title;
-$('#sCopy').onclick=async()=>{const L=[setHead(SE),''];SE.items.forEach((it,i)=>{const c=get(it.id);L.push(`${i+1}. ${c?c.title:'(removed)'} — ${KEYS[itemKey(it)]}${c&&c.ccli?' (CCLI '+c.ccli+')':''}`);if(it.note)L.push('   '+it.note)});if(SE.notes.trim())L.push('',SE.notes.trim());
+$('#sCopy').onclick=async()=>{const L=[setHead(SE),''];SE.items.forEach((it,i)=>{const c=iSong(it),k=itemKey(it);L.push(`${i+1}. ${c?c.title:it.id?'(removed)':it.title}${k==null?'':' — '+KEYS[k]}${c&&c.ccli?' (CCLI '+c.ccli+')':''}`);if(it.note)L.push('   '+it.note)});if(SE.notes.trim())L.push('',SE.notes.trim());
   try{await navigator.clipboard.writeText(L.join('\n'));toast('Set list copied')}catch(e){toast('Copy was blocked by the browser')}};
-$('#sCopyAll').onclick=async()=>{const keep=S.show,parts=[setHead(SE)+(S.mode=='num'?' (Nashville numbers)':'')];SE.items.forEach((it,i)=>{const c=get(it.id);if(!c)return;S.show=itemKey(it);parts.push(`${i+1}. ${c.title} — ${S.mode=='num'?'1 = ':'Key: '}${KEYS[S.show]}${it.note?'\n'+it.note:''}\n\n${renderChart(c).txt.trim()}`)});S.show=keep;
+$('#sCopyAll').onclick=async()=>{const keep=S.show,parts=[setHead(SE)+(S.mode=='num'?' (Nashville numbers)':'')];SE.items.forEach((it,i)=>{const c=iSong(it);if(!c){if(!it.id)parts.push(`${i+1}. ${it.title}${it.key==null?'':' — '+KEYS[it.key]} (no chart)${it.note?'\n'+it.note:''}`);return}S.show=itemKey(it);parts.push(`${i+1}. ${c.title} — ${S.mode=='num'?'1 = ':'Key: '}${KEYS[S.show]}${it.note?'\n'+it.note:''}\n\n${renderChart(c).txt.trim()}`)});S.show=keep;
   try{await navigator.clipboard.writeText(parts.join('\n\n—————\n\n')+'\n');toast('All charts copied in their set keys')}catch(e){toast('Copy was blocked by the browser')}};
 $('#sPlay').onclick=()=>playSet(0);
 function curPlay(){return PS?(SE&&SE.id==PS.id?SE:getSet(PS.id)):null}
 function playSet(i){if(!SE||!SE.items.length){toast('Add some songs first');return}if(seT)persistSetCopy(SE);PS={id:SE.id,i};go('charts');showSetSong()}
 function showSetSong(){const x=curPlay();if(!x||!x.items.length){PS=null;renderSetBar();return}PS.i=Math.max(0,Math.min(PS.i,x.items.length-1));const it=x.items[PS.i];
-  if(!get(it.id)){toast('Song '+(PS.i+1)+' is no longer in the library');return}const cp=!db&&copyOf(it.id);openChart(cp?cp.id:it.id);S.show=itemKey(it);renderViewer();scrollTo(0,0)}
+  const c=iSong(it);if(!c){if(it.id){toast('Song '+(PS.i+1)+' is no longer in the library');return}showPh(it);return}const cp=!db&&copyOf(c.id);openChart(cp?cp.id:c.id);S.show=itemKey(it);renderViewer();scrollTo(0,0)}
+/* a title-only song while playing a set: a card with its name, key and note in place of the chart */
+function showPh(it){document.body.classList.add('phsong');$('#editor').hidden=true;$('#empty').hidden=true;$('#viewer').hidden=false;
+  $('#phCard').innerHTML=`<small>No chart in the library</small><h1>${esc(it.title)}</h1>${it.key==null?'':`<p class="phk">Key of <b>${KEYS[it.key]}</b></p>`}${it.note?`<p><i>${esc(it.note)}</i></p>`:''}`;renderSetBar();scrollTo(0,0)}
 function stepSet(d){const x=curPlay();if(!x)return;const n=PS.i+d;if(n<0||n>=x.items.length)return;PS.i=n;showSetSong()}
-function renderSetBar(){const sb=$('#setBar'),x=curPlay(),it=x&&x.items[PS.i];
-  if(!it||(it.id!=S.cur&&!(get(S.cur)&&get(S.cur).origin==it.id))){sb.hidden=true;return}const nx=x.items[PS.i+1],nc=nx&&get(nx.id);sb.hidden=false;
-  sb.innerHTML=`<button class="sbb" id="spPrev"${PS.i?'':' disabled'}>‹ Prev</button><span class="sbt"><b>${esc(x.title)}</b> · song ${PS.i+1} of ${x.items.length}${it.note?` · <i>${esc(it.note)}</i>`:''}</span><button class="sbb" id="spNext"${nx?'':' disabled'}>${nc?'Next: '+esc(nc.title)+' ›':'End of set'}</button><button class="sbb" id="spExit">Set list</button>`;
-  $('#spPrev').onclick=()=>stepSet(-1);$('#spNext').onclick=()=>stepSet(1);$('#spExit').onclick=()=>{const id=PS.id;PS=null;go('sets');openSet(id)}}
+function renderSetBar(){const sb=$('#setBar'),x=curPlay(),it=x&&x.items[PS.i],ic=it&&iSong(it),ph=it&&!ic&&!it.id&&document.body.classList.contains('phsong');if(!ph)document.body.classList.remove('phsong');
+  if(!it||!ph&&(!ic||ic.id!=S.cur&&!(get(S.cur)&&get(S.cur).origin==ic.id))){sb.hidden=true;return}const nx=x.items[PS.i+1],nc=nx&&iTitle(nx);sb.hidden=false;
+  sb.innerHTML=`<button class="sbb" id="spPrev"${PS.i?'':' disabled'}>‹ Prev</button><span class="sbt"><b>${esc(x.title)}</b> · song ${PS.i+1} of ${x.items.length}${it.note?` · <i>${esc(it.note)}</i>`:''}</span><button class="sbb" id="spNext"${nx?'':' disabled'}>${nc?'Next: '+esc(nc)+' ›':'End of set'}</button><button class="sbb" id="spExit">Set list</button>`;
+  $('#spPrev').onclick=()=>stepSet(-1);$('#spNext').onclick=()=>stepSet(1);$('#spExit').onclick=()=>{const id=PS.id;PS=null;document.body.classList.remove('phsong');go('sets');openSet(id)}}
 $('#addSet').onchange=async e=>{const v=e.target.value;e.target.value='';if(!v||!S.cur)return;const c=get(S.cur);const item={id:S.cur,key:S.show==prefKey(c)?null:S.show,note:''};
   let x;if(v=='__new'){x={id:newId(),title:'Sunday service',date:nextSunday(),notes:'',items:[item]}}else{const g=SE&&SE.id==v?SE:getSet(v);if(!g)return;x=JSON.parse(JSON.stringify(g));x.items.push(item)}
   if(SE&&SE.id==x.id)SE=x;if(await persistSetCopy(x)){toast('Added to '+(fmtDate(x.date,1)?fmtDate(x.date,1)+' · ':'')+x.title+' in '+KEYS[S.show]);renderViewer()}};
@@ -1408,7 +1421,7 @@ $('#tSave').onclick=async()=>{const c={...get(S.cur)};if(!c.id)return;c.bpm=Stri
 /* ---------- print ---------- */
 $('#bPrint').onclick=()=>{try{window.print()}catch(e){toast('Printing isn’t available here')}};
 $('#sPrint').onclick=()=>{if(!SE||!SE.items.length){toast('Add some songs first');return}const keep=S.show;let h='';
-  SE.items.forEach((it,i)=>{const c=get(it.id);if(!c)return;S.show=itemKey(it);const r=renderChart(c);
+  SE.items.forEach((it,i)=>{const c=iSong(it);if(!c)return;S.show=itemKey(it);const r=renderChart(c);
     h+=`<article class="pchart"><div class="plogo" aria-hidden="true"><img src="brand/msp-logo.png" alt="" width="76" height="48"><i class="lrule"></i><span>MUSICIAN</span></div><h1>${i+1}. ${esc(c.title)}</h1><p id="sub" style="margin:6px 0 16px">${subHtml(c,S.show)}${it.note?`<span><i>${esc(it.note)}</i></span>`:''}</p>${metaHtml(c,S.show,false)?`<div style="display:grid;gap:8px;margin:0 0 16px">${metaHtml(c,S.show,false)}</div>`:''}<div class="cbody ${S.part=='drums'?'dr':S.cols==2?'c2':''}">${r.html}</div></article>`});
   S.show=keep;$('#printArea').innerHTML=h;document.body.classList.add('printset');
   const done=()=>{document.body.classList.remove('printset');$('#printArea').innerHTML=''};
@@ -1768,14 +1781,14 @@ function wlOff(){try{WL&&WL.release()}catch(e){}WL=null}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState=='visible'&&!WL)wlOn()});
 
 /* ---------- share a set list ---------- */
-const setText=()=>{const L=[setHead(SE),''];SE.items.forEach((it,i)=>{const c=get(it.id);L.push(`${i+1}. ${c?c.title:'(removed)'} — ${KEYS[itemKey(it)]}`);if(it.note)L.push('   '+it.note)});if(SE.notes.trim())L.push('',SE.notes.trim());return L.join('\n')};
+const setText=()=>{const L=[setHead(SE),''];SE.items.forEach((it,i)=>{const c=iSong(it),k=itemKey(it);L.push(`${i+1}. ${c?c.title:it.id?'(removed)':it.title}${k==null?'':' — '+KEYS[k]}`);if(it.note)L.push('   '+it.note)});if(SE.notes.trim())L.push('',SE.notes.trim());return L.join('\n')};
 const safeName=t=>(t||'Set list').replace(/[^\p{L}\p{N} ._-]+/gu,' ').replace(/\s+/g,' ').trim().slice(0,60)||'Set list';
 $('#sShare').onclick=()=>{if(!SE)return;$('#shNote').textContent='';$('#shDlg').hidden=false};
 $('#shNo').onclick=()=>$('#shDlg').hidden=true;
 $('#shDlg').onclick=e=>{if(e.target.id=='shDlg')$('#shDlg').hidden=true};
 $('#shText').onclick=async()=>{const t=setText();if(navigator.share){try{await navigator.share({title:SE.title||'Set list',text:t});$('#shDlg').hidden=true;return}catch(e){if(e.name=='AbortError')return}}
   try{await navigator.clipboard.writeText(t);toast('Set list copied. Paste it into WhatsApp or a message.');$('#shDlg').hidden=true}catch(e){$('#shNote').textContent='Sharing isn’t available here. Use Copy list instead.'}};
-$('#shFile').onclick=async()=>{const ids=[...new Set(SE.items.map(it=>it.id))],songs=ids.map(id=>get(id)).filter(Boolean).map(c=>({id:c.id,...clean(c)}));
+$('#shFile').onclick=async()=>{const songs=[...new Set(SE.items.map(iSong).filter(Boolean))].map(c=>({id:c.id,...clean(c)}));
   const J={app:'MSP Musician',version:1,exported:new Date().toISOString(),songs,sets:[{id:SE.id,...cleanSet(SE)}]};
   const name=safeName(SE.title)+(SE.date?' '+SE.date:'')+'.json',blob=new Blob([JSON.stringify(J,null,1)],{type:'application/json'});
   try{const f=new File([blob],name,{type:'application/json'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:SE.title||'Set list',text:'Set list for MSP Musician. Open the app, go to Charts → Restore / import, and choose this file.'});$('#shDlg').hidden=true;return}}catch(e){if(e.name=='AbortError')return}
