@@ -644,7 +644,7 @@ kbd{font:600 13px 'IBM Plex Mono',monospace;border:1px solid var(--line);border-
 <li><b>Subdivisions:</b> quarters, eighths, triplets and sixteenths, and changing between them.</li>
 <li><b>Syncopation:</b> off-beats, pushes, 3 + 3 + 2, clave, and a new rhythm every time.</li>
 <li><b>Click drop-out:</b> tap every beat while the click goes quiet for some bars.</li>
-<li><b>Time signatures:</b> tap the big beats in 3/4, 6/8, 12/8, 5/4 and 7/8, then tap every 1 as the bar length changes.</li>
+<li><b>Time signatures:</b> tap the beats in 4/4, 3/4, 2/2 (cut time), 6/8, 12/8, 5/4 and 7/8, then tap every 1 as the bar length changes.</li>
 <li><b>Time signatures by ear:</b> hear a drum groove and name its time signature, or how a 7/8 bar is grouped.</li>
 <li><b>Rhythms by ear:</b> hear a bar and pick the grid that matches, or name the polyrhythm.</li>
 </ul>
@@ -1830,7 +1830,7 @@ const BT4=[0,1,2,3],ryPat=(...bars)=>({bl:4,bars:bars.map(a=>({a,b:BT4}))}),gapP
 /* time signatures: groups of beats, or bars of different lengths (a bar's own bl wins over the pattern's) */
 const sigPat=gs=>{let x=0;const a=gs.map(g=>(x+=g)-g);return{bl:x,bars:[{a,b:seqN(x,1)}]}},barsPat=(...ns)=>({bl:Math.max(...ns),bars:ns.map(n=>({a:[0],b:seqN(n,1),bl:n}))});
 /* grooves for the by-ear drill, counted in eighths: n in the bar, kick, snare */
-const GROOVE={'3/4':[6,[0],[2,4]],'4/4':[8,[0,4,5],[2,6]],'6/8':[6,[0],[3]],'5/4':[10,[0,6],[4,8]],'7/8':[7,[0],[2,4]],'2+2+3':[7,[0],[2,4]],'2+3+2':[7,[0],[2,5]],'3+2+2':[7,[0],[3,5]]};
+const GROOVE={'3/4':[6,[0],[2,4]],'4/4':[8,[0,4,5],[2,6]],'2/2':[4,[0],[2]],'6/8':[6,[0],[3]],'5/4':[10,[0,6],[4,8]],'7/8':[7,[0],[2,4]],'2+2+3':[7,[0],[2,4]],'2+3+2':[7,[0],[2,5]],'3+2+2':[7,[0],[3,5]]};
 const RDRILLS=[
  {id:'py',name:'Polyrhythms',desc:'Two pulses at once. Tap one side against the other, then both hands.',lv:[
    ['3 against 2: tap the 3',{pat:polyPat(3,2),tap:'a',bpm:80,reps:8}],['3 against 2: both hands',{pat:polyPat(3,2),tap:'ab',bpm:80,reps:8}],
@@ -1849,11 +1849,12 @@ const RDRILLS=[
    ['Click on 2 and 4 only',{pat:gapPat([1,3]),tap:'a',bpm:90,reps:6,tol:.08}],['Click on beat 1 only',{pat:gapPat([0]),tap:'a',bpm:90,reps:6,tol:.08}],
    ['1 bar on, 3 bars off',{pat:gapPat(BT4,[],[],[]),tap:'a',bpm:90,reps:2,tol:.08}],['Slow: 2 bars on, 2 bars off',{pat:gapPat(BT4,BT4,[],[]),tap:'a',bpm:60,reps:2,tol:.08}]]},
  {id:'ts',name:'Time signatures',desc:'Feel where each bar starts and how its beats group.',lv:[
-   ['3/4: tap the 1',{pat:sigPat([3]),tap:'a',bpm:100,reps:8}],['6/8: tap the two big beats',{pat:sigPat([3,3]),tap:'a',bpm:168,reps:8,unit:'eighths'}],['12/8: tap the four big beats',{pat:sigPat([3,3,3,3]),tap:'a',bpm:180,reps:4,unit:'eighths'}],
+   ['4/4: tap all four beats',{pat:sigPat([1,1,1,1]),tap:'a',bpm:100,reps:6}],['3/4: tap the 1',{pat:sigPat([3]),tap:'a',bpm:100,reps:8}],['2/2 (cut time): tap the two half notes',{pat:sigPat([2,2]),tap:'a',bpm:184,reps:8,unit:'quarters'}],
+   ['6/8: tap the two big beats',{pat:sigPat([3,3]),tap:'a',bpm:168,reps:8,unit:'eighths'}],['12/8: tap the four big beats',{pat:sigPat([3,3,3,3]),tap:'a',bpm:180,reps:4,unit:'eighths'}],
    ['5/4 as 3 + 2: tap each group',{pat:sigPat([3,2]),tap:'a',bpm:120,reps:6}],['7/8 as 2 + 2 + 3: tap each group',{pat:sigPat([2,2,3]),tap:'a',bpm:180,reps:6,unit:'eighths'}],
    ['4/4, 4/4, 3/4, 2/4: tap every 1',{pat:barsPat(4,4,3,2),tap:'a',bpm:100,reps:3}]]},
  {id:'te',name:'Time signatures by ear',desc:'Hear a drum groove and name its time signature.',quiz:1,lv:[
-   ['3/4 or 4/4',{sig:['3/4','4/4']}],['Adds 6/8',{sig:['3/4','4/4','6/8']}],['Adds 5/4',{sig:['3/4','4/4','6/8','5/4']}],['Adds 7/8',{sig:['3/4','4/4','6/8','5/4','7/8']}],
+   ['3/4 or 4/4',{sig:['3/4','4/4']}],['4/4 or 2/2: felt in 4 or in 2?',{sig:['4/4','2/2']}],['3/4, 4/4 or 6/8',{sig:['3/4','4/4','6/8']}],['Adds 5/4',{sig:['3/4','4/4','6/8','5/4']}],['Adds 7/8',{sig:['3/4','4/4','6/8','5/4','7/8']}],
    ['7/8: where is the group of 3?',{sig:['2+2+3','2+3+2','3+2+2']}]]},
  {id:'rh',name:'Rhythms by ear',desc:'Hear one bar over the click and pick the grid that matches.',quiz:1,lv:[
    ['Quarters and eighths',{n:8,hits:[3,5],off:[1,2]}],['More off-beats',{n:8,hits:[3,5],off:[2,4]}],['Sixteenths',{n:16,hits:[4,7],off:[2,5]}],
@@ -1865,7 +1866,7 @@ const cellName=(i,n)=>{const per=n/4,b=Math.floor(i/per)+1,k=i%per;return k?b+(p
 const cellText=s=>'hits on '+cellHits(s).map(i=>cellName(i,s.length)).join(', ');
 const cellGrid=s=>`<span class="rygrid" aria-hidden="true">${[...s].map((c,i)=>`<i class="${c=='x'?'x':''}${i%(s.length/4)?'':' bt'}"></i>`).join('')}</span>`;
 function rndCells(c){const per=c.n/4;let s,k,o;do{s=Array.from({length:c.n},()=>Math.random()<(c.hits[0]+c.hits[1])/2/c.n?'x':'.').join('');const h=cellHits(s);k=h.length;o=h.filter(i=>i%per).length}while(k<c.hits[0]||k>c.hits[1]||o<c.off[0]||o>c.off[1]);return s}
-function makeRhQ(c){if(c.sig){const a=rnd(c.sig);return{ans:a,opts:c.sig,e:.27*(.9+Math.random()*.2),prompt:c.sig[0].includes('+')?'How is this 7/8 bar grouped?':'Which time signature do you hear?'}}
+function makeRhQ(c){if(c.sig){const a=rnd(c.sig);return{ans:a,opts:c.sig,e:.27*(.9+Math.random()*.2),prompt:c.sig[0].includes('+')?'How is this 7/8 bar grouped?':c.sig.includes('2/2')?'Is the bar felt in 4 (4/4) or in 2 (2/2)?':'Which time signature do you hear?'}}
   if(c.poly){let a;do{a=rnd(c.poly)}while(TR.q&&TR.q.ans==a&&Math.random()<.6);return{ans:a,opts:c.poly,prompt:'Which polyrhythm do you hear? (high against low)'}}
   const ans=rndCells(c),opts=new Set([ans]);let g=0;
   /* wrong answers sit close to the right one: one or two hits moved to a neighbouring cell */
