@@ -10,11 +10,11 @@
 <meta name="theme-color" content="#141410">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="description" content="Chord charts in Nashville numbers, set lists, click, stems and ear training for the band. Works offline.">
+<meta name="description" content="Chord charts in Nashville numbers, set lists, click, stems, ear and rhythm training for the band. Works offline.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MSP Musician">
 <meta property="og:title" content="MSP Musician">
-<meta property="og:description" content="Chord charts in Nashville numbers, set lists, click, stems and ear training for the band. Works offline.">
+<meta property="og:description" content="Chord charts in Nashville numbers, set lists, click, stems, ear and rhythm training for the band. Works offline.">
 <meta property="og:url" content="https://mastersymp.github.io/msp-musician/">
 <meta property="og:image" content="https://mastersymp.github.io/msp-musician/brand/share.png">
 <meta property="og:image:type" content="image/png">
@@ -467,6 +467,22 @@ body.stage #stClock{display:block}@media print{#stClock{display:none!important}}
 .trfb{margin:0;min-height:1.4em;font-weight:600}.trfb.ok{color:#2e8a3a}.trfb.no{color:var(--danger)}
 .trendc{text-align:center;justify-items:center}.trscore{font:800 56px Figtree,sans-serif;color:var(--ch)}#trMsg{margin:0;font-size:17px}
 .trkeys{margin-top:10px}@media(max-width:600px){.trkeys{display:none}.trans{grid-template-columns:repeat(auto-fill,minmax(96px,1fr))}}
+.trsub{font-size:22px;margin:26px 0 10px}.trsub:first-of-type{margin-top:0}#ryLvl{color:var(--mute);margin-left:8px}
+#ryGrid{display:grid;gap:12px;padding-right:10px}.rybar{position:relative;display:grid;gap:4px}.ryrow{display:grid;grid-template-columns:62px 1fr;align-items:center}.rl{font:700 15px 'IBM Plex Mono',monospace}#ryGrid .rl.na{color:var(--ch);white-space:nowrap}#ryGrid .rl.nb{color:var(--num);white-space:nowrap}
+#ryGrid .rt{position:relative;height:44px;border-bottom:1px solid var(--line)}.rt u{position:absolute;top:30%;bottom:0;width:1px;background:var(--line)}
+.rt i{position:absolute;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px}.rt i.da{border-radius:50%;background:var(--ch)}.rt i.db{border-radius:4px;background:var(--num)}.rt i.one{box-shadow:0 0 0 3px var(--paper),0 0 0 5px currentColor}.rt i.da.one{color:var(--ch)}.rt i.db.one{color:var(--num)}
+.rm s{position:absolute;bottom:0;width:4px;height:12px;margin-left:-2px;border-radius:2px;background:var(--danger)}.rm s.ok{background:#2e9a3e}
+.rh{position:absolute;top:0;bottom:0;left:62px;right:0;pointer-events:none;will-change:transform}.rh::before{content:'';position:absolute;inset:0 auto 0 -1px;width:3px;border-radius:2px;background:var(--gold)}
+#ryGrid.many .rt{height:24px}.many .rt i{width:12px;height:12px;margin:-6px 0 0 -6px}.many .rt i.one{box-shadow:none}.many .rl{font-size:12px}.many .rybar{gap:0}.many .rm s{height:8px}
+#rySay{margin:0;font-size:17px;color:var(--mute)}#rySay span{padding:2px 6px;border-radius:6px;color:var(--ink);font-weight:600}#rySay span.on{background:var(--gold);color:#151510}
+.rymsg{margin:0;min-height:1.5em;font-weight:600}
+#ryPads{display:flex;gap:10px}.rypad{flex:1;min-height:120px;border:2px solid var(--line);border-radius:14px;background:var(--soft);color:var(--ink);cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;display:grid;place-content:center;gap:2px}.rypad b{font-size:18px}.rypad small{min-height:1.4em;color:var(--mute);font-size:14px}.rypad.pa{border-color:var(--ch)}.rypad.pb{border-color:var(--num)}.rypad.hit{background:color-mix(in srgb,var(--gold) 45%,var(--paper))}
+#ryRes{display:grid;gap:8px}#ryRes p{margin:0}#ryRes .gtip{display:grid;gap:10px;justify-items:center}
+.rytmp{gap:10px}.rytmp b{font:700 18px 'IBM Plex Mono',monospace}.rymix .btn:not(.on){opacity:.6;text-decoration:line-through}.rymix .btn.on{border-color:var(--acc)}#trRhy button:disabled{opacity:.45;cursor:default}
+#trNote svg{display:block;max-width:100%;height:auto}
+.rygrid{display:flex;gap:2px;width:100%}.rygrid i{flex:1;height:22px;border-radius:3px;border:1px solid var(--line);background:var(--paper)}.rygrid i.bt{border-left:3px solid var(--mute)}.rygrid i.x{background:var(--ch)}
+.trans.grid{grid-template-columns:1fr}.trans.grid button{padding:10px 14px}
+@media(max-width:600px){#v-train .rymix .btn,#v-train #ryPre button{padding:0 10px}}
 #v-guide,#v-settings{padding:clamp(16px,3vw,40px) max(4vw,16px) 80px;display:grid;justify-items:center}
 .inst{min-height:40px;padding:0 12px;margin-left:4px}.inst svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}@media(max-width:380px){.inst{padding:0 9px;font-size:14px}}
 .upd{position:relative}.upd.spin svg{animation:spin 1s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}.updDot{position:absolute;top:6px;right:6px;width:9px;height:9px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 2px var(--brand)}
@@ -507,7 +523,7 @@ kbd{font:600 13px 'IBM Plex Mono',monospace;border:1px solid var(--line);border-
 <li>Add it to your home screen. <b>iPhone (Safari):</b> Share → Add to Home Screen. <b>Android (Chrome):</b> ⋮ → Add to Home screen or Install app.</li>
 <li>From then on, open it from the home-screen icon. It works without internet, at church too, and picks up new songs whenever you’re online.</li>
 </ol>
-<p>The tab bar along the bottom has six tabs: <b>Charts</b>, <b>Set lists</b>, <b>Chords</b> (the chord builder), <b>Stems</b> (the stem splitter), <b>Train</b> (ear and theory drills) and this <b>Guide</b>. On a phone, tap <b>Songs</b> at the top of a chart to open the song list.</p>
+<p>The tab bar along the bottom has six tabs: <b>Charts</b>, <b>Set lists</b>, <b>Chords</b> (the chord builder), <b>Stems</b> (the stem splitter), <b>Train</b> (ear, theory and rhythm drills) and this <b>Guide</b>. On a phone, tap <b>Songs</b> at the top of a chart to open the song list.</p>
 </section>
 
 <section id="g-read"><h2>Reading a chart</h2>
@@ -615,13 +631,26 @@ kbd{font:600 13px 'IBM Plex Mono',monospace;border:1px solid var(--line);border-
 </section>
 
 <section id="g-train"><h2>Training</h2>
-<p>The <b>Train</b> tab has four drills. Each round is ten questions; get 8 right and the next level opens. Your best score for each level is saved on this device.</p>
+<p>The <b>Train</b> tab has ear and theory drills, and rhythm drills. Score 8 out of 10 and the next level opens. Your best score for each level is saved on this device.</p>
 <ul>
 <li><b>Intervals by ear:</b> hear two notes and name the distance between them. Later levels add intervals going down and notes played together.</li>
 <li><b>Chord qualities by ear:</b> major or minor to start, then diminished, augmented, sus, sevenths, sixths and inversions.</li>
 <li><b>Numbers by ear:</b> you hear 1 4 5 1 to set the key, then a chord. Say its Nashville number. Later levels add borrowed chords (b7, 4 minor, 2 major) and seventh chords.</li>
 <li><b>Spell the chord:</b> no sound; pick the right notes for a chord name, from simple triads up to worship and extended chords.</li>
 </ul>
+<h3>Rhythm</h3>
+<ul>
+<li><b>Polyrhythm player:</b> loop 3:2, 4:3, 5:4 or any two pulses from 2 to 9. Turn off the sound of one side and press <b>Tap it</b> to play that side yourself. Tick <b>Speed up while listening</b> to raise the tempo a little every four rounds.</li>
+<li><b>Polyrhythms:</b> tap one side, then both hands, for 3 against 2, 4 against 3 and 5 against 4.</li>
+<li><b>Subdivisions:</b> quarters, eighths, triplets and sixteenths, and changing between them.</li>
+<li><b>Syncopation:</b> off-beats, pushes, 3 + 3 + 2, clave, and a new rhythm every time.</li>
+<li><b>Click drop-out:</b> tap every beat while the click goes quiet for some bars.</li>
+<li><b>Time signatures:</b> tap the beats in 4/4, 3/4, 2/2 (cut time), 6/8, 12/8, 5/4 and 7/8, then tap every 1 as the bar length changes.</li>
+<li><b>Time signatures by ear:</b> hear a drum groove and name its time signature, or how a 7/8 bar is grouped.</li>
+<li><b>Time signatures on paper:</b> read one written bar and name its time signature. In 3/4 the eighths are beamed in twos; in 6/8 they’re in threes. 2/2 isn’t here because a 2/2 bar is written with the same notes as 4/4.</li>
+<li><b>Rhythms by ear:</b> hear a bar and pick the grid that matches, or name the polyrhythm.</li>
+</ul>
+<p>Press <b>Listen</b> to hear a rhythm on a loop, then <b>Tap it</b>: you get a count-in, then tap the pad (or <kbd>Space</kbd>, <kbd>F</kbd> and <kbd>J</kbd> on a keyboard). You can slow a level down to practise, but only its own tempo or faster counts toward passing. If your taps are steady but always late, usually from Bluetooth, the score screen offers <b>Adjust for this device</b>.</p>
 <p>Tap <b>Play again</b> as often as you like. Already know this stuff? Tick <b>Open all levels</b>.</p>
 </section>
 
@@ -679,20 +708,42 @@ kbd{font:600 13px 'IBM Plex Mono',monospace;border:1px solid var(--line);border-
 <div class="trw">
 <div id="trHome">
   <h1 class="trh">Training</h1>
-  <p class="lede trl">Ear and theory drills. Ten questions a round; get 8 right to unlock the next level. Use headphones or decent speakers for the ear drills.</p>
+  <p class="lede trl">Ear, theory and rhythm drills. Score 8 out of 10 to unlock the next level. Use headphones or decent speakers.</p>
+  <h2 class="trsub">Ear and theory</h2>
   <div id="trDrills" class="trd"></div>
+  <h2 class="trsub">Rhythm</h2>
+  <div class="trd" style="margin-bottom:14px"><div class="trdc"><h2>Polyrhythm player</h2><p>Loop any two pulses from 2 to 9, mute a side, change the tempo and tap along. No levels.</p><button class="btn pri" id="ryFreeGo">Open player</button></div></div>
+  <div id="trRhyD" class="trd"></div>
   <label class="tchk" style="margin-top:14px"><input type="checkbox" id="trAll"> Open all levels</label>
 </div>
 <div id="trRound" hidden>
   <div class="trtop"><button class="btn" id="trBack">← Drills</button><div><b id="trName"></b><span id="trLvl"></span></div><span id="trProg" class="trprog"></span></div>
   <div class="trcard">
     <p id="trQ" class="trq"></p>
+    <div id="trNote" hidden></div>
     <div class="row" id="trPlays"><button class="btn pri" id="trPlay">Play again</button><button class="btn" id="trSlow">One note at a time</button></div>
     <div id="trAns" class="trans"></div>
     <p id="trFb" class="trfb" aria-live="polite"></p>
     <div class="row"><button class="btn pri" id="trNext" hidden>Next</button></div>
   </div>
   <p class="hint trkeys">Keys: <kbd>Space</kbd> play again · <kbd>1</kbd>–<kbd>9</kbd> answer · <kbd>Enter</kbd> next</p>
+</div>
+<div id="trRhy" hidden>
+  <div class="trtop"><button class="btn" id="ryBack">← Drills</button><div><b id="ryName"></b><span id="ryLvl"></span></div></div>
+  <div class="trcard">
+    <div id="ryPick" class="row"><span id="ryPre" class="seg"><button data-p="3:2">3:2</button><button data-p="4:3">4:3</button><button data-p="5:4">5:4</button><button data-p="5:3">5:3</button><button data-p="7:4">7:4</button></span><span class="row rysel"><select id="rySelA" aria-label="Beats on the high side"></select> against <select id="rySelB" aria-label="Beats on the low side"></select></span></div>
+    <p id="ryQ" class="trq"></p>
+    <div id="ryGrid" aria-hidden="true"></div>
+    <p id="rySay" hidden></p>
+    <p id="ryMsg" class="rymsg"></p>
+    <div id="ryPads"></div>
+    <div id="ryRes" class="trendc" aria-live="polite" hidden><div class="trscore" id="ryScore"></div><p id="ryDet"></p><p id="ryVer"></p>
+      <div id="ryLag" class="gtip" hidden><p id="ryLagT"></p><button class="btn" id="ryFix">Adjust for this device</button></div>
+      <div class="row" style="justify-content:center"><button class="btn pri" id="ryNext" hidden>Next level</button><button class="btn" id="ryAgain">Try again</button></div></div>
+    <div class="row"><button class="btn pri" id="ryListen">Listen</button><button class="btn pri" id="ryTest">Tap it</button><span class="grp rytmp"><button class="ib" id="rySlow" aria-label="Slower">−</button><span><b id="ryBpm"></b> bpm <small id="ryBeat"></small></span><button class="ib" id="ryFast" aria-label="Faster">+</button></span></div>
+    <div class="row rymix"><button class="btn" id="ryA" aria-pressed="true"></button><button class="btn" id="ryB" aria-pressed="true"></button><label class="tchk"><input type="checkbox" id="ryRamp"> Speed up while listening</label></div>
+  </div>
+  <p class="hint trkeys" id="ryKeys"></p>
 </div>
 <div id="trEnd" hidden>
   <div class="trcard trendc"><div class="trscore" id="trScore"></div><p id="trMsg"></p>
@@ -1039,7 +1090,7 @@ keyOpts($('#kSel'));keyOpts($('#fKey'));keyOpts($('#fBand'),true);
 
 /* ---------- views ---------- */
 function go(v){location.hash=v}
-function route(){const h=location.hash.slice(1),v=['builder','sets','guide','settings','train','stems'].includes(h)?h:'charts';$('#v-charts').hidden=v!='charts';$('#v-builder').hidden=v!='builder';$('#v-sets').hidden=v!='sets';$('#v-guide').hidden=v!='guide';$('#v-settings').hidden=v!='settings';$('#v-train').hidden=v!='train';$('#v-stems').hidden=v!='stems';$('#gear').classList.toggle('on',v=='settings');$('#toTop').hidden=true;if(v=='guide'){lsSet('dpga-guide-seen',1);$('#hello').hidden=true}if(typeof asStop=='function'&&v!='charts')asStop();$$('.tabbar button').forEach(b=>{b.classList.toggle('on',b.dataset.v==v);b.setAttribute('aria-current',b.dataset.v==v?'page':'false')});scrollTo(0,0);if(v=='builder')renderBuilder();if(v=='sets')enterSets();if(v=='settings'&&typeof enterSettings=='function')enterSettings();if(v=='train'&&typeof enterTrain=='function')enterTrain();if(v=='stems'&&typeof enterStems=='function')enterStems()}
+function route(){const h=location.hash.slice(1),v=['builder','sets','guide','settings','train','stems'].includes(h)?h:'charts';$('#v-charts').hidden=v!='charts';$('#v-builder').hidden=v!='builder';$('#v-sets').hidden=v!='sets';$('#v-guide').hidden=v!='guide';$('#v-settings').hidden=v!='settings';$('#v-train').hidden=v!='train';$('#v-stems').hidden=v!='stems';$('#gear').classList.toggle('on',v=='settings');$('#toTop').hidden=true;if(v=='guide'){lsSet('dpga-guide-seen',1);$('#hello').hidden=true}if(typeof asStop=='function'&&v!='charts')asStop();$$('.tabbar button').forEach(b=>{b.classList.toggle('on',b.dataset.v==v);b.setAttribute('aria-current',b.dataset.v==v?'page':'false')});scrollTo(0,0);if(v=='builder')renderBuilder();if(v=='sets')enterSets();if(v=='settings'&&typeof enterSettings=='function')enterSettings();if(v!='train'&&typeof ryStop=='function')ryStop();if(v=='train'&&typeof enterTrain=='function')enterTrain();if(v=='stems'&&typeof enterStems=='function')enterStems()}
 $$('.tabbar button').forEach(b=>b.onclick=()=>go(b.dataset.v));
 addEventListener('hashchange',route);
 
@@ -1720,13 +1771,13 @@ const TS=Object.assign({best:{},all:false},lsGet('msp-train',{}));const tsSave=(
 const PASS=8,QCOUNT=10;let TR=null;
 const rnd=a=>a[Math.floor(Math.random()*a.length)],ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 const lvOpen=(d,i)=>TS.all||i==0||(TS.best[d.id+(i)]||0)>=PASS;
-function enterTrain(){if(TR&&!TR.done)return;showHome()}
-function showHome(){TR=null;$('#trHome').hidden=false;$('#trRound').hidden=true;$('#trEnd').hidden=true;$('#trAll').checked=TS.all;
-  $('#trDrills').innerHTML=DRILLS.map(d=>`<div class="trdc"><h2>${esc(d.name)}</h2><p>${esc(d.desc)}</p><div class="trlv">${d.lv.map(([t],i)=>{const b=TS.best[d.id+(i+1)],open=lvOpen(d,i);
-    return`<button data-d="${d.id}" data-l="${i}"${open?'':' disabled title="Get 8 out of 10 on the level before to open this"'}><span class="n">L${i+1}</span><span class="d">${esc(t)}</span><span class="b${b>=PASS?' pass':''}">${b!=null?b+'/'+QCOUNT+(b>=PASS?' ✓':''):open?'':'locked'}</span></button>`}).join('')}</div></div>`).join('')}
+function enterTrain(){if(TR&&!TR.done||RY.open)return;showHome()}
+function showHome(){TR=null;ryStop();RY.open=false;$('#trRhy').hidden=true;$('#ryPads').hidden=false;$('#trHome').hidden=false;$('#trRound').hidden=true;$('#trEnd').hidden=true;$('#trAll').checked=TS.all;
+  const cards=ds=>ds.map(d=>`<div class="trdc"><h2>${esc(d.name)}</h2><p>${esc(d.desc)}</p><div class="trlv">${d.lv.map(([t],i)=>{const b=TS.best[d.id+(i+1)],open=lvOpen(d,i);
+    return`<button data-d="${d.id}" data-l="${i}"${open?'':' disabled title="Get 8 out of 10 on the level before to open this"'}><span class="n">L${i+1}</span><span class="d">${esc(t)}</span><span class="b${b>=PASS?' pass':''}">${b!=null?b+'/'+QCOUNT+(b>=PASS?' ✓':''):open?'':'locked'}</span></button>`}).join('')}</div></div>`).join('');$('#trDrills').innerHTML=cards(DRILLS);$('#trRhyD').innerHTML=cards(RDRILLS)}
 $('#trDrills').onclick=e=>{const b=e.target.closest('button[data-d]');if(b&&!b.disabled)startRound(b.dataset.d,+b.dataset.l)};
 $('#trAll').onchange=e=>{TS.all=e.target.checked;tsSave();showHome()};
-function startRound(id,li){const d=DRILLS.find(x=>x.id==id);TR={d,li,cfg:d.lv[li][1],n:0,score:0,q:null,done:false,key:ri(0,11)};
+function startRound(id,li){const d=DRILLS.concat(RDRILLS).find(x=>x.id==id);TR={d,li,cfg:d.lv[li][1],n:0,score:0,q:null,done:false,key:ri(0,11)};
   $('#trHome').hidden=true;$('#trEnd').hidden=true;$('#trRound').hidden=false;$('#trName').textContent=d.name;$('#trLvl').textContent='Level '+(li+1);nextQ()}
 /* sound: a soft electric-piano-ish tone on the chord-sound output */
 function trTone(m,t,dur,v){const c=TP.ctx,g=c.createGain(),o=c.createOscillator(),o2=c.createOscillator(),g2=c.createGain();o.type='triangle';o2.type='sine';
@@ -1735,12 +1786,12 @@ function trTone(m,t,dur,v){const c=TP.ctx,g=c.createGain(),o=c.createOscillator(
 function voice(rootPc,semis,center){center=center||62;let best=null;for(let inv=0;inv<semis.length;inv++){let ns=semis.map(x=>x);for(let k=0;k<inv;k++)ns.push(ns.shift()+12);for(let oc=3;oc<=6;oc++){const base=oc*12+rootPc,mids=ns.map(x=>base+x).sort((a,b)=>a-b);const avg=mids.reduce((a,b)=>a+b,0)/mids.length,sc=Math.abs(avg-center);if(!best||sc<best.sc)best={mids,sc}}}return best.mids}
 const numChord=s=>{const m=s.match(/^(b?)([1-7])(.*)$/);const iv=md(DEG[m[2]-1]-(m[1]?1:0));return{iv,suf:m[3]}};
 function chordSemis(suf){const q=QI.find(x=>x.suf==suf);return q.ivs.map(i=>i.semi)}
-function playQ(slow){const ctx=tctx();ctx.resume();const q=TR.q,t=ctx.currentTime+.08;
+function playQ(slow){const ctx=tctx();ctx.resume();if(TR.d.quiz){playRh(slow);return}const q=TR.q,t=ctx.currentTime+.08;
   if(TR.d.id=='iv'){const [a,b]=q.notes;if(q.harm&&!slow){trTone(a,t,1.8);trTone(b,t,1.8)}else{trTone(a,t,1.1);trTone(b,t+.75,1.4)}}
   else if(TR.d.id=='ch'){if(slow)q.mids.forEach((m,i)=>trTone(m,t+i*.5,1.3));else{q.mids.forEach(m=>trTone(m,t,2,.13));trTone(q.mids[0]-12,t,2,.1)}}
   else if(TR.d.id=='nn'){let x=t;if(!slow){for(const n of ['1','4','5','1']){const c=numChord(n),r=md(q.key+c.iv);voice(r,chordSemis(c.suf)).forEach(m=>trTone(m,x,.62,.1));trTone(36+r+(r>7?-12:0)+12,x,.62,.12);x+=.62}x+=.55}
     const r=md(q.key+q.c.iv),v=voice(r,chordSemis(q.c.suf));if(slow)v.forEach((m,i)=>trTone(m,x+i*.45,1.2));else{v.forEach(m=>trTone(m,x,1.8,.12));trTone(36+r+(r>7?-12:0)+12,x,1.8,.13)}}}
-function makeQ(){const d=TR.d.id,c=TR.cfg;
+function makeQ(){const d=TR.d.id,c=TR.cfg;if(TR.d.quiz)return makeRhQ(c);
   if(d=='iv'){const iv=rnd(c.set),down=c.down&&Math.random()<.5,lo=ri(52,64);return{ans:String(iv),notes:down?[lo+iv,lo]:[lo,lo+iv],harm:c.harm,opts:c.set.map(String),prompt:c.harm?'Which interval do you hear?':down?'Which interval? (it may go up or down)':'Which interval do you hear?'}}
   if(d=='ch'){const suf=rnd(c.set),r=ri(0,11);let ns=chordSemis(suf);if(c.inv){const k=ri(0,ns.length-1);for(let j=0;j<k;j++)ns.push(ns.shift()+12)}const base=48+r+(r>6?-12:0)+12-12;const mids=ns.map(x=>base+x+(base<52?12:0));return{ans:suf,mids,opts:c.set,prompt:'What type of chord is this?'}}
   if(d=='nn'){if(c.rk)TR.key=ri(0,11);let a;do{a=rnd(c.set)}while(TR.q&&TR.q.ans==a&&Math.random()<.6);return{ans:a,c:numChord(a),key:TR.key,opts:c.set,prompt:'Which number is the last chord? (key of '+pretty(KEYS[TR.key])+')'}}
@@ -1749,30 +1800,212 @@ function makeQ(){const d=TR.d.id,c=TR.cfg;
     const correct=notes.join(' '),opts=new Set([correct]),pool=c.set.length>1?c.set:['','m','dim','aug','7','maj7','m7'];let g=0;
     while(opts.size<4&&g<80){g++;let o;if(Math.random()<.65){const s2=rnd(pool.concat(['','m','dim','aug','sus4','7','maj7','m7']));o=QI.find(x=>x.suf==s2).ivs.map(i=>spellIv(root,i))}else{const ns=notes.slice();const k=ri(1,ns.length-1);const tg=md(pcOf(ns[k])+(Math.random()<.5?1:-1)),cand=ROOTS.filter(x=>pcOf(x)==tg&&x[0]!=ns[k][0]);if(!cand.length)continue;ns[k]=rnd(cand);o=ns}if(!bad(o))opts.add(o.join(' '))}
     return{ans:correct,opts:[...opts].sort(()=>Math.random()-.5),prompt:'Which notes make '+pretty(root+suf)+'?',sym:root+suf}}}
-function optLabel(o){const d=TR.d.id;if(d=='iv')return[IVN[o][0],IVN[o][1]];if(d=='ch')return[o?pretty(o):'maj',QN(o)];if(d=='nn'){const m=o.match(/^(b?\d)(.*)$/);return[m[1]+numQ(m[2]).replace(/7$/,'⁷'),'']}return[pretty(o),'']}
+function optLabel(o){const d=TR.d.id;if(TR.d.quiz)return[TR.cfg.sig||TR.cfg.wr?o:TR.cfg.poly?o.replace(':',' against '):cellText(o),''];if(d=='iv')return[IVN[o][0],IVN[o][1]];if(d=='ch')return[o?pretty(o):'maj',QN(o)];if(d=='nn'){const m=o.match(/^(b?\d)(.*)$/);return[m[1]+numQ(m[2]).replace(/7$/,'⁷'),'']}return[pretty(o),'']}
 function nextQ(){TR.n++;TR.q=makeQ();TR.answered=false;const d=TR.d.id;
   $('#trProg').textContent=`Question ${TR.n} of ${QCOUNT} · ${TR.score} right`;$('#trQ').textContent=TR.q.prompt;$('#trFb').textContent='';$('#trFb').className='trfb';$('#trNext').hidden=true;
-  $('#trPlays').hidden=d=='sp';$('#trSlow').textContent=d=='iv'?'Play one after the other':'One note at a time';$('#trSlow').hidden=d=='iv'&&!TR.q.harm;
-  const A=$('#trAns');A.classList.toggle('wide',d=='sp');A.innerHTML=TR.q.opts.map((o,i)=>{const[l,sm]=optLabel(o);return`<button data-o="${esc(o)}" aria-keyshortcuts="${i+1}"><b>${esc(l)}</b>${sm?`<small>${esc(sm)}</small>`:''}</button>`}).join('');
-  if(d!='sp')playQ()}
+  const quiet=d=='sp'||TR.d.mute;$('#trPlays').hidden=quiet;$('#trNote').innerHTML=TR.q.svg||'';$('#trNote').hidden=!TR.q.svg;$('#trSlow').textContent=TR.d.quiz?'Play slower':d=='iv'?'Play one after the other':'One note at a time';$('#trSlow').hidden=d=='iv'&&!TR.q.harm;
+  const A=$('#trAns');A.classList.toggle('wide',d=='sp');const gr=!!TR.cfg.n;A.classList.toggle('grid',gr);A.innerHTML=TR.q.opts.map((o,i)=>{const[l,sm]=optLabel(o);return`<button data-o="${esc(o)}" aria-keyshortcuts="${i+1}"${gr?` aria-label="${esc(l)}"`:''}>${gr?cellGrid(o):`<b>${esc(l)}</b>`}${sm?`<small>${esc(sm)}</small>`:''}</button>`}).join('');
+  if(!quiet)playQ()}
 function answer(o){if(!TR||TR.answered)return;TR.answered=true;const ok=o==TR.q.ans;if(ok)TR.score++;
   $$('#trAns button').forEach(b=>{b.disabled=true;if(b.dataset.o==TR.q.ans)b.classList.add('ok');else if(b.dataset.o==o)b.classList.add('no')});
-  const[l,sm]=optLabel(TR.q.ans);const fb=$('#trFb');fb.className='trfb '+(ok?'ok':'no');fb.textContent=ok?'Right!':'It was '+l+(sm&&TR.d.id!='nn'?' ('+sm+')':'')+'.';
+  const[l,sm]=optLabel(TR.q.ans);const fb=$('#trFb');fb.className='trfb '+(ok?'ok':'no');fb.textContent=ok?'Right!':'It was '+l+(sm&&TR.d.id!='nn'?' ('+sm+')':'')+'.';if(TR.q.why)fb.textContent+=' '+TR.q.why;
   $('#trProg').textContent=`Question ${TR.n} of ${QCOUNT} · ${TR.score} right`;
-  $('#trNext').hidden=false;$('#trNext').textContent=TR.n>=QCOUNT?'See score':'Next';if(ok&&TR.d.id=='sp')setTimeout(()=>{if(TR&&TR.answered&&!$('#trRound').hidden)$('#trNext').focus()},50)}
+  $('#trNext').hidden=false;$('#trNext').textContent=TR.n>=QCOUNT?'See score':'Next';if(ok&&(TR.d.id=='sp'||TR.d.mute))setTimeout(()=>{if(TR&&TR.answered&&!$('#trRound').hidden)$('#trNext').focus()},50)}
 $('#trAns').onclick=e=>{const b=e.target.closest('button[data-o]');if(b)answer(b.dataset.o)};
 $('#trPlay').onclick=()=>TR&&playQ();$('#trSlow').onclick=()=>TR&&playQ(true);
-$('#trNext').onclick=()=>{if(!TR)return;if(TR.n>=QCOUNT)endRound();else nextQ()};
+$('#trNext').onclick=()=>{if(!TR)return;ryCut();if(TR.n>=QCOUNT)endRound();else nextQ()};
 function endRound(){TR.done=true;const k=TR.d.id+(TR.li+1),prev=TS.best[k];if(prev==null||TR.score>prev)TS.best[k]=TR.score;tsSave();
   $('#trRound').hidden=true;$('#trEnd').hidden=false;$('#trScore').textContent=TR.score+' / '+QCOUNT;const pass=TR.score>=PASS,more=TR.li+1<TR.d.lv.length;
   $('#trMsg').textContent=pass?(more?'Passed! Level '+(TR.li+2)+' is open.':'Passed the top level. Well done!'):'Get '+PASS+' right to pass. Try it again; it gets easier.';
   $('#trUp').hidden=!(pass&&more)}
 $('#trUp').onclick=()=>startRound(TR.d.id,TR.li+1);$('#trAgain').onclick=()=>startRound(TR.d.id,TR.li);$('#trHomeB').onclick=showHome;$('#trBack').onclick=showHome;
 addEventListener('keydown',e=>{if($('#v-train').hidden||!TR||TR.done||e.target.closest('input,textarea,select')||e.ctrlKey||e.metaKey||e.altKey)return;
-  if(e.code=='Space'&&TR.d.id!='sp'){e.preventDefault();playQ();return}
+  if(e.code=='Space'&&TR.d.id!='sp'&&!TR.d.mute){e.preventDefault();playQ();return}
   if(e.key=='Enter'&&TR.answered){e.preventDefault();$('#trNext').click();return}
   const n=parseInt(e.key);if(n>=1&&n<=9){const b=$$('#trAns button')[n-1];if(b){e.preventDefault();answer(b.dataset.o)}}});
 
+
+/* ---------- rhythm drills: hear it, then tap it in time ----------
+   A pattern is {bl: beats in a bar, bars: [{a: [beats], b: [beats]}]}. Row a is the rhythm (or the bigger side of a polyrhythm), row b is the click (or the smaller side). */
+const seqN=(n,step,from)=>Array.from({length:n},(_,i)=>(from||0)+i*step);
+const polyPat=(a,b)=>({bl:b,bars:[{a:seqN(a,b/a),b:seqN(b,1)}],poly:[a,b]});
+const BT4=[0,1,2,3],ryPat=(...bars)=>({bl:4,bars:bars.map(a=>({a,b:BT4}))}),gapPat=(...clicks)=>({bl:4,bars:clicks.map(b=>({a:BT4,b}))});
+/* time signatures: groups of beats, or bars of different lengths (a bar's own bl wins over the pattern's) */
+const sigPat=gs=>{let x=0;const a=gs.map(g=>(x+=g)-g);return{bl:x,bars:[{a,b:seqN(x,1)}]}},barsPat=(...ns)=>({bl:Math.max(...ns),bars:ns.map(n=>({a:[0],b:seqN(n,1),bl:n}))});
+/* grooves for the by-ear drill, counted in eighths: n in the bar, kick, snare */
+const GROOVE={'3/4':[6,[0],[2,4]],'4/4':[8,[0,4,5],[2,6]],'2/2':[4,[0],[2]],'6/8':[6,[0],[3]],'5/4':[10,[0,6],[4,8]],'7/8':[7,[0],[2,4]],'2+2+3':[7,[0],[2,4]],'2+3+2':[7,[0],[2,5]],'3+2+2':[7,[0],[3,5]]};
+const RDRILLS=[
+ {id:'py',name:'Polyrhythms',desc:'Two pulses at once. Tap one side against the other, then both hands.',lv:[
+   ['3 against 2: tap the 3',{pat:polyPat(3,2),tap:'a',bpm:80,reps:8}],['3 against 2: both hands',{pat:polyPat(3,2),tap:'ab',bpm:80,reps:8}],
+   ['4 against 3: tap the 4',{pat:polyPat(4,3),tap:'a',bpm:80,reps:6}],['4 against 3: both hands',{pat:polyPat(4,3),tap:'ab',bpm:80,reps:6}],
+   ['5 against 4: tap the 5',{pat:polyPat(5,4),tap:'a',bpm:80,reps:5}],['5 against 4: both hands',{pat:polyPat(5,4),tap:'ab',bpm:80,reps:5}]]},
+ {id:'sd',name:'Subdivisions',desc:'Split the beat evenly while the click plays.',lv:[
+   ['Quarter notes',{pat:ryPat(BT4),tap:'a',bpm:80,reps:4}],['Eighth notes',{pat:ryPat(seqN(8,.5)),tap:'a',bpm:80,reps:4}],['Eighth-note triplets',{pat:ryPat(seqN(12,1/3)),tap:'a',bpm:70,reps:4}],
+   ['Sixteenth notes',{pat:ryPat(seqN(16,.25)),tap:'a',bpm:60,reps:4}],['Quarter-note triplets',{pat:ryPat(seqN(6,2/3)),tap:'a',bpm:80,reps:4}],
+   ['Change every bar: 1, 2, 3, then 4 to a beat',{pat:ryPat(BT4,seqN(8,.5),seqN(12,1/3),seqN(16,.25)),tap:'a',bpm:60,reps:2}]]},
+ {id:'sy',name:'Syncopation',desc:'Hold a rhythm that pulls against the beat.',lv:[
+   ['Off-beats: every “and”',{pat:ryPat(seqN(4,1,.5)),tap:'a',bpm:80,reps:4}],['3 + 3 + 2',{pat:ryPat([0,1.5,3]),tap:'a',bpm:90,reps:6}],
+   ['Pushes: 1, “and” of 2, 3 and 4',{pat:ryPat([0,1.5,2.5,3.5]),tap:'a',bpm:90,reps:6}],['Two bars: 3 hits, then 2 (son clave)',{pat:ryPat([0,1.5,3],[1,2]),tap:'a',bpm:90,reps:4}],
+   ['Sixteenth pushes',{pat:ryPat([0,.75,1.5,2,2.75,3.5]),tap:'a',bpm:72,reps:4}],['A new two-bar rhythm every time',{gen:1,tap:'a',bpm:84,reps:3}]]},
+ {id:'gp',name:'Click drop-out',desc:'Tap every beat. The click goes quiet; you keep the time.',lv:[
+   ['3 bars of click, 1 bar without',{pat:gapPat(BT4,BT4,BT4,[]),tap:'a',bpm:90,reps:2,tol:.08}],['2 bars on, 2 bars off',{pat:gapPat(BT4,BT4,[],[]),tap:'a',bpm:90,reps:2,tol:.08}],
+   ['Click on 2 and 4 only',{pat:gapPat([1,3]),tap:'a',bpm:90,reps:6,tol:.08}],['Click on beat 1 only',{pat:gapPat([0]),tap:'a',bpm:90,reps:6,tol:.08}],
+   ['1 bar on, 3 bars off',{pat:gapPat(BT4,[],[],[]),tap:'a',bpm:90,reps:2,tol:.08}],['Slow: 2 bars on, 2 bars off',{pat:gapPat(BT4,BT4,[],[]),tap:'a',bpm:60,reps:2,tol:.08}]]},
+ {id:'ts',name:'Time signatures',desc:'Feel where each bar starts and how its beats group.',lv:[
+   ['4/4: tap all four beats',{pat:sigPat([1,1,1,1]),tap:'a',bpm:100,reps:6}],['3/4: tap the 1',{pat:sigPat([3]),tap:'a',bpm:100,reps:8}],['2/2 (cut time): tap the two half notes',{pat:sigPat([2,2]),tap:'a',bpm:184,reps:8,unit:'quarters'}],
+   ['6/8: tap the two big beats',{pat:sigPat([3,3]),tap:'a',bpm:168,reps:8,unit:'eighths'}],['12/8: tap the four big beats',{pat:sigPat([3,3,3,3]),tap:'a',bpm:180,reps:4,unit:'eighths'}],
+   ['5/4 as 3 + 2: tap each group',{pat:sigPat([3,2]),tap:'a',bpm:120,reps:6}],['7/8 as 2 + 2 + 3: tap each group',{pat:sigPat([2,2,3]),tap:'a',bpm:180,reps:6,unit:'eighths'}],
+   ['4/4, 4/4, 3/4, 2/4: tap every 1',{pat:barsPat(4,4,3,2),tap:'a',bpm:100,reps:3}]]},
+ {id:'te',name:'Time signatures by ear',desc:'Hear a drum groove and name its time signature.',quiz:1,lv:[
+   ['3/4 or 4/4',{sig:['3/4','4/4']}],['4/4 or 2/2: felt in 4 or in 2?',{sig:['4/4','2/2']}],['3/4, 4/4 or 6/8',{sig:['3/4','4/4','6/8']}],['Adds 5/4',{sig:['3/4','4/4','6/8','5/4']}],['Adds 7/8',{sig:['3/4','4/4','6/8','5/4','7/8']}],
+   ['7/8: where is the group of 3?',{sig:['2+2+3','2+3+2','3+2+2']}]]},
+ {id:'tw',name:'Time signatures on paper',desc:'No sound: read one written bar and name its time signature.',quiz:1,mute:1,lv:[
+   ['2/4, 3/4 or 4/4',{wr:['2/4','3/4','4/4']}],['Adds 5/4, sixteenths and rests',{wr:['2/4','3/4','4/4','5/4'],hard:1}],['3/4 or 6/8: look at the beams',{wr:['3/4','6/8']}],
+   ['6/8, 9/8 or 12/8',{wr:['6/8','9/8','12/8']}],['Adds 5/8 and 7/8',{wr:['5/8','6/8','7/8','9/8','12/8']}],['All of them',{wr:['2/4','3/4','4/4','5/4','5/8','6/8','7/8','9/8','12/8'],hard:1}]]},
+ {id:'rh',name:'Rhythms by ear',desc:'Hear one bar over the click and pick the grid that matches.',quiz:1,lv:[
+   ['Quarters and eighths',{n:8,hits:[3,5],off:[1,2]}],['More off-beats',{n:8,hits:[3,5],off:[2,4]}],['Sixteenths',{n:16,hits:[4,7],off:[2,5]}],
+   ['Which polyrhythm? 3:2, 4:3 or 5:4',{poly:['3:2','4:3','5:4']}],['Adds 5:3, 5:2 and 7:4',{poly:['3:2','4:3','5:4','5:3','5:2','7:4']}]]}];
+const SAY={'3:2':['not','dif','fi','cult'],'4:3':['pass','the','bread','and','but','ter']};
+/* grid quiz: a pattern is a string of cells, x = hit */
+const cellHits=s=>[...s].flatMap((c,i)=>c=='x'?[i]:[]);
+const cellName=(i,n)=>{const per=n/4,b=Math.floor(i/per)+1,k=i%per;return k?b+(per==2?['','&']:['','e','&','a'])[k]:String(b)};
+const cellText=s=>'hits on '+cellHits(s).map(i=>cellName(i,s.length)).join(', ');
+const cellGrid=s=>`<span class="rygrid" aria-hidden="true">${[...s].map((c,i)=>`<i class="${c=='x'?'x':''}${i%(s.length/4)?'':' bt'}"></i>`).join('')}</span>`;
+function rndCells(c){const per=c.n/4;let s,k,o;do{s=Array.from({length:c.n},()=>Math.random()<(c.hits[0]+c.hits[1])/2/c.n?'x':'.').join('');const h=cellHits(s);k=h.length;o=h.filter(i=>i%per).length}while(k<c.hits[0]||k>c.hits[1]||o<c.off[0]||o>c.off[1]);return s}
+/* written bars: a bar is a list of beamed groups, each a list of lengths in sixteenths; [-4] is a quarter rest */
+const NLEN={1:'sixteenth',2:'eighth',3:'dotted eighth',4:'quarter',6:'dotted quarter',8:'half'};
+function wrBar(sig,hard){const[n,d]=sig.split('/').map(Number);let out,gs;
+  do{out=[];gs=null;if(d==4){let rest=!hard;for(let i=0;i<n;i++){if(i<n-1&&(n!=4||i%2==0)&&Math.random()<.22){out.push([8]);i++;continue}
+      if(!rest&&i&&Math.random()<.15){rest=true;out.push([-4]);continue}out.push(rnd(hard?[[4],[4],[2,2],[2,2],[1,1,1,1],[2,1,1],[1,1,2],[3,1]]:[[4],[4],[2,2]]))}}
+    else{gs=n%3?rnd(n==5?[[2,3],[3,2]]:[[2,2,3],[2,3,2],[3,2,2]]):Array(n/3).fill(3);for(const g of gs)out.push(...(g==3?rnd([[[2,2,2]],[[2,2,2]],[[6]],[[4],[2]],[[2],[4]]]):rnd([[[2,2]],[[2,2]],[[4]]])))}}while(out.flat().length<(n==2?2:3));
+  return{out,why:d==4?`It adds up to ${n} quarter notes.`:`It adds up to ${n} eighth notes, in groups of ${n%3?gs.join(' + '):'3'}.`}}
+function wrSvg(bar){const W={1:21,2:27,3:32,4:38,6:46,8:54},Y=65,T=30;let x=62,o='';
+  for(const g of bar){const xs=[];for(const v of g){const d=Math.abs(v);if(v<0)o+=`<path d="M${x-3} 44l7 9q-6 5 1 13q-9-3-5 6q-9-7 0-9l-6-7q5-5 3-12z" fill="currentColor"/>`;
+      else{o+=`<ellipse cx="${x}" cy="${Y}" rx="6.2" ry="4.6" transform="rotate(-20 ${x} ${Y})" ${d==8?'fill="none" stroke="currentColor" stroke-width="2.2"':'fill="currentColor"'}/><path d="M${x+5.6} ${Y-2}V${T}" stroke="currentColor" stroke-width="1.6"/>`;if(d==3||d==6)o+=`<circle cx="${x+12}" cy="${Y}" r="2" fill="currentColor"/>`}
+      xs.push(x+5.6);x+=W[d]}
+    if(g.length>1){const bm=(a,b,y)=>`<path d="M${a-.8} ${y+2.5}H${b+.8}" stroke="currentColor" stroke-width="5"/>`;o+=bm(xs[0],xs.at(-1),T);g.forEach((v,i)=>{if(v!=1)return;if(g[i+1]==1)o+=bm(xs[i],xs[i+1],T+8);else if(g[i-1]!=1)o+=bm(xs[i]-9,xs[i],T+8)})}
+    else if(g[0]==2)o+=`<path d="M${xs[0]} ${T}c1 9 12 11 8 25c1-9-4-13-8-14z" fill="currentColor"/>`}
+  const w=x+4,name=bar.flat().map(v=>v<0?'quarter rest':NLEN[v]).join(', ');
+  return`<svg viewBox="0 0 ${w} 100" style="width:${Math.round(w*1.35)}px" role="img" aria-label="One bar: ${name}">${[40,50,60,70,80].map(y=>`<path d="M4 ${y}H${w-2}" stroke="var(--mute)" stroke-width="1"/>`).join('')}<path d="M4.5 40V80M${w-2.5} 40V80" stroke="currentColor" stroke-width="2"/><g fill="var(--num)" font-family="Figtree,sans-serif" font-weight="800" font-size="24" text-anchor="middle"><text x="28" y="58.5">?</text><text x="28" y="78.5">?</text></g>${o}</svg>`}
+function makeRhQ(c){if(c.wr){const a=rnd(c.wr),b=wrBar(a,c.hard);return{ans:a,opts:c.wr,svg:wrSvg(b.out),why:b.why,prompt:'What is the time signature of this bar?'}}
+  if(c.sig){const a=rnd(c.sig);return{ans:a,opts:c.sig,e:.27*(.9+Math.random()*.2),prompt:c.sig[0].includes('+')?'How is this 7/8 bar grouped?':c.sig.includes('2/2')?'Is the bar felt in 4 (4/4) or in 2 (2/2)?':'Which time signature do you hear?'}}
+  if(c.poly){let a;do{a=rnd(c.poly)}while(TR.q&&TR.q.ans==a&&Math.random()<.6);return{ans:a,opts:c.poly,prompt:'Which polyrhythm do you hear? (high against low)'}}
+  const ans=rndCells(c),opts=new Set([ans]);let g=0;
+  /* wrong answers sit close to the right one: one or two hits moved to a neighbouring cell */
+  while(opts.size<4&&g<200){g++;const a=[...ans];for(let m=ri(1,2);m>0;m--){const h=rnd(cellHits(a.join(''))),to=h+rnd([-1,1]);if(to>=0&&to<a.length&&a[to]!='x'){a[h]='.';a[to]='x'}}opts.add(a.join(''))}
+  while(opts.size<4)opts.add(rndCells(c));
+  return{ans,opts:[...opts].sort(()=>Math.random()-.5),prompt:'Which rhythm do you hear after the count-in?'}}
+/* sounds go through one gain that can be cut, so nothing rings on after Stop or into the next question */
+let RQ=null;
+/* .6 leaves room for both sides, the click and the downbeat landing together without clipping, also when the click volume is above 100% */
+function ryBus(){const g=TP.ctx.createGain();g.gain.value=.6/Math.max(1,AU.clkVol);g.connect(TP.bus.click);return g}
+/* fade out over a few ms, so stopping in the middle of a sound doesn't pop */
+function ryFade(g){const t=TP.ctx.currentTime;g.gain.setTargetAtTime(0,t,.004);setTimeout(()=>{try{g.disconnect()}catch(e){}},60)}
+/* let the audio engine sleep when the Train tab has been quiet for a while; every sound in the app wakes it again */
+let ryNap=0;function ryRest(){clearTimeout(ryNap);ryNap=setTimeout(()=>{if(!TP.ctx||RY.mode||TR&&!TR.done||M.on||TP.playing||CK.on||$('#v-train').hidden&&!document.hidden)return;if(TP.ctx.state=='running')TP.ctx.suspend().catch(()=>{})},6000)}
+function ryCut(){if(RQ){ryFade(RQ);RQ=null}}
+function rySnd(t,k,out){const c=TP.ctx,o=c.createOscillator(),g=c.createGain(),[f1,f2,v,d,ty]={a:[1250,1000,.7,.07,'triangle'],b:[330,210,.95,.12,'triangle'],B:[440,280,1,.13,'triangle'],s:[900,600,.4,.06,'triangle'],k:[1000,1000,.16,.04,'sine'],K:[1500,1500,.24,.04,'sine']}[k];
+  o.type=ty;o.frequency.setValueAtTime(f1,t);o.frequency.exponentialRampToValueAtTime(f2,t+.03);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.002);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(out);o.start(t);o.stop(t+d+.02)}
+function ryQuiet(){if(M.on)stopClk();if(TP.playing)tpPause()}
+function playRh(slow){ryCut();ryQuiet();RQ=ryBus();const q=TR.q,out=RQ;let t=TP.ctx.currentTime+.1;
+  if(TR.cfg.sig){const[n,kk,sn]=GROOVE[q.ans],e=q.e*(slow?1.4:1),bars=Math.ceil(28/n);for(let r=0;r<bars;r++){for(let i=0;i<n;i++)rySnd(t+i*e,i?'k':'K',out);kk.forEach(i=>rySnd(t+i*e,i?'b':'B',out));sn.forEach(i=>rySnd(t+i*e,'s',out));t+=n*e}rySnd(t,'B',out);rySnd(t,'K',out);return}
+  if(TR.cfg.poly){const[a,b]=q.ans.split(':').map(Number),bt=60/(slow?70:105),p=polyPat(a,b).bars[0],n=Math.max(2,Math.round(8/b));for(let r=0;r<n;r++){p.a.forEach(x=>rySnd(t+x*bt,'a',out));p.b.forEach((x,i)=>rySnd(t+x*bt,i?'b':'B',out));t+=b*bt}return}
+  const bt=60/(slow?60:88),h=cellHits(q.ans);for(let i=0;i<4;i++)rySnd(t+i*bt,i?'k':'K',out);t+=4*bt;
+  for(let i=0;i<4;i++)rySnd(t+i*bt,i?'k':'K',out);h.forEach(i=>rySnd(t+i*4/q.ans.length*bt,'a',out))}
+
+/* the tap screen */
+const RY={open:false,d:null,li:0,cfg:null,pat:null,bpm:80,mode:'',mute:{a:false,b:false},free:[3,2],bars:[],taps:[],exp:[],clk:[],raf:0,timer:0,lanes:{},res:null};
+const ryFree=()=>!RY.d,rySync=(n)=>Math.round(n*1000);
+function newRhythm(){return ryPat(...[0,1].map(()=>cellHits(rndCells({n:8,hits:[3,5],off:[1,3]})).map(i=>i/2)))}
+function openRhythm(id,li){ryStop();TR=null;RY.open=true;RY.d=id?RDRILLS.find(d=>d.id==id):null;RY.li=li||0;RY.mute={a:false,b:false};
+  if(RY.d){RY.cfg=RY.d.lv[li][1];RY.pat=RY.cfg.gen?newRhythm():RY.cfg.pat;RY.bpm=RY.cfg.bpm}else{RY.bpm=80;ryFreeCfg()}
+  $('#trHome').hidden=$('#trRound').hidden=$('#trEnd').hidden=true;$('#trRhy').hidden=false;
+  $('#ryName').textContent=RY.d?RY.d.name:'Polyrhythm player';$('#ryLvl').textContent=RY.d?'Level '+(li+1):'';$('#ryPick').hidden=!!RY.d;$('#ryRamp').checked=false;ryDraw();scrollTo(0,0)}
+function ryFreeCfg(){const[a,b]=RY.free;RY.pat=polyPat(a,b);RY.cfg={pat:RY.pat,bpm:0,reps:Math.max(4,Math.round(16/b))};const m=RY.mute;RY.cfg.tap=m.a==m.b?'ab':m.a?'a':'b'}
+function ryNames(){const p=RY.pat.poly;return p?['the '+p[0],'the '+p[1]]:['the rhythm','the click']}
+function ryDraw(){const P=RY.pat,p=P.poly,cap=s=>s[0].toUpperCase()+s.slice(1),[na,nb]=ryNames();RY.res=null;
+  $('#ryQ').textContent=RY.d?RY.d.lv[RY.li][0]:p[0]+' against '+p[1];
+  const dots=(xs,k)=>xs.map((x,i)=>`<i class="d${k}${x==0?' one':''}" style="left:${x/P.bl*100}%"></i>`).join('');
+  const lcm=p?p[0]*p[1]/((x,y)=>{while(y)[x,y]=[y,x%y];return x})(p[0],p[1]):0;
+  $('#ryGrid').innerHTML=P.bars.map((b,i)=>`<div class="rybar" data-b="${i}">${['a','b'].map(k=>`<div class="ryrow"><span class="rl n${k}">${p?p[k=='a'?0:1]:k=='a'?'Tap':'Click'}</span><div class="rt">${seqN(p?lcm:b.bl||P.bl,p?P.bl/lcm:1).map(x=>`<u style="left:${x/P.bl*100}%"></u>`).join('')}${dots(b[k],k)}<div class="rm" data-k="${k}"></div></div></div>`).join('')}<div class="rh" hidden></div></div>`).join('');
+  $('#ryGrid').classList.toggle('many',P.bars.length>1);
+  const say=p&&SAY[p.join(':')];$('#rySay').hidden=!say;if(say){const at=[...new Set([...P.bars[0].a,...P.bars[0].b].map(x=>x.toFixed(4)))].map(Number).sort((x,y)=>x-y);$('#rySay').innerHTML='Say it: '+say.map((w,i)=>`<span data-x="${at[i]}">${w}</span>`).join(' ')}
+  $('#ryA').textContent='Hear '+na;$('#ryB').textContent='Hear '+nb;ryMuteUI();
+  ryPadsUI();
+  $('#ryRes').hidden=true;ryMsg('');ryUI()}
+function ryPadsUI(){const p=RY.pat.poly,tap=RY.cfg.tap,[na,nb]=ryNames();
+  $('#ryPads').innerHTML=(tap=='ab'?['b','a']:[tap]).map(k=>`<button class="rypad p${k}" data-k="${k}"><b>${tap=='ab'?(k=='b'?'Left':'Right')+': '+(k=='a'?na:nb):p?'Tap '+(k=='a'?na:nb):'Tap here'}</b><small></small></button>`).join('');
+  $('#ryKeys').innerHTML=tap=='ab'?'Keys: <kbd>F</kbd> left · <kbd>J</kbd> right':'Keys: tap with <kbd>Space</kbd>, <kbd>F</kbd> or <kbd>J</kbd>';}
+function ryMsg(t){$('#ryMsg').textContent=t||(ryFree()?'Listen first. To play one side yourself, turn off its sound. Then press Tap it.':'Listen until you can feel it, then press Tap it. Get 8 out of 10 to pass.')}
+function ryMuteUI(){for(const k of['a','b']){const b=$(k=='a'?'#ryA':'#ryB');b.setAttribute('aria-pressed',!RY.mute[k]);b.classList.toggle('on',!RY.mute[k])}}
+function ryUI(){const t=RY.mode=='test',l=RY.mode=='listen';$('#ryBpm').textContent=RY.bpm;$('#ryListen').textContent=l?'Stop':'Listen';$('#ryTest').textContent=t?'Stop':'Tap it';$('#ryListen').disabled=t;$('#ryTest').classList.toggle('pri',!l);$('#ryListen').classList.toggle('pri',!t);
+  for(const s of['#rySlow','#ryFast','#ryRamp','#ryA','#ryB','#rySelA','#rySelB'])$(s).disabled=t;$$('#ryPre button').forEach(b=>{b.disabled=t;b.classList.toggle('on',b.dataset.p==RY.free.join(':'))});$('#rySelA').value=RY.free[0];$('#rySelB').value=RY.free[1];
+  $('#trRhy').classList.toggle('testing',t);$('#ryBeat').textContent=RY.d?RY.cfg.unit?'('+RY.cfg.unit+')':'':'(the '+RY.free[1]+' side)'}
+/* the page clock and the audio clock drift and step differently: keep the smallest recent gap between them */
+function ryClkSample(){RY.clk.push(performance.now()/1000-TP.ctx.currentTime);if(RY.clk.length>60)RY.clk.shift()}
+const ryLat=()=>TP.ctx.outputLatency||TP.ctx.baseLatency||0;
+const ryHeard=ms=>ms/1000-Math.min(...RY.clk)-ryLat();
+function ryStart(mode){ryStop();try{tctx().resume()}catch(e){toast('Sound isn’t available here');return}ryQuiet();
+  RY.mode=mode;RY.bars=[];RY.taps=[];RY.exp=[];RY.clk=[];RY.n=0;RY.cn=-1;RY.res=null;$('#ryRes').hidden=true;$('#ryPads').hidden=false;$$('#ryGrid .rm').forEach(m=>m.innerHTML='');
+  if(document.activeElement&&document.activeElement!=document.body)document.activeElement.blur();
+  const c=TP.ctx;RY.out=ryBus();for(const k of['a','b']){const g=c.createGain();g.gain.value=mode=='listen'?+!RY.mute[k]:k=='a'?+!RY.cfg.tap.includes('a'):+!RY.cfg.tap.includes('b');g.connect(RY.out);RY.lanes[k]=g}
+  RY.next=c.currentTime+.15;RY.from=RY.bpm;
+  if(mode=='test'){const bl=RY.pat.bl,bt=60/RY.bpm,n=bl<4?bl*Math.ceil(3/bl):bl;for(let i=0;i<n;i++)rySnd(RY.next+i*bt,i%bl?'k':'K',RY.out);RY.count={t0:RY.next,bt,n};RY.next+=n*bt}else RY.count=null;
+  RY.startAt=RY.next;ryClkSample();ryTick();RY.timer=setInterval(ryTick,25);RY.raf=requestAnimationFrame(ryFrame);ryMsg(mode=='test'?'Wait for the count…':'Listening. Tap along if you like.');ryUI()}
+function ryTick(){const c=TP.ctx,P=RY.pat,N=P.bars.length,total=RY.mode=='test'?RY.cfg.reps*N:Infinity;ryClkSample();
+  while(RY.mode&&RY.n<total&&RY.next<c.currentTime+.4){if(RY.next<c.currentTime)RY.next=c.currentTime+.05;
+    if(RY.mode=='listen'&&$('#ryRamp').checked&&RY.n&&RY.n%(4*N)==0&&RY.bpm<Math.min(200,RY.from+40)){RY.bpm+=4;$('#ryBpm').textContent=RY.bpm}
+    const bt=60/RY.bpm,i=RY.n%N,b=P.bars[i],t0=RY.next,poly=P.poly;
+    b.a.forEach(x=>rySnd(t0+x*bt,'a',RY.lanes.a));b.b.forEach(x=>rySnd(t0+x*bt,poly?(x?'b':'B'):x?'k':'K',RY.lanes.b));
+    if(RY.mode=='test'){if(poly&&RY.cfg.tap=='ab')rySnd(t0,'K',RY.out);for(const k of RY.cfg.tap)b[k].forEach(x=>RY.exp.push({k,t:t0+x*bt}))}
+    RY.bars.push({t0,bt,i,n:RY.n});if(RY.mode=='listen'&&RY.bars.length>8)RY.bars.shift();RY.n++;RY.next+=(b.bl||P.bl)*bt}
+  if(RY.mode=='test'&&RY.n>=total&&c.currentTime-ryLat()>RY.next+.25+Math.max(0,TS.lat||0))ryScore()}
+function ryFrame(){if(!RY.mode)return;RY.raf=requestAnimationFrame(ryFrame);ryClkSample();const t=ryHeard(performance.now()),P=RY.pat;
+  if(RY.count&&t<RY.startAt){const i=Math.floor((t-RY.count.t0)/RY.count.bt);if(i>=0&&i!==RY.cn){RY.cn=i;ryMsg('Count: '+(i%P.bl+1))}}
+  const cur=RY.bars.findLast?RY.bars.findLast(b=>b.t0<=t):[...RY.bars].reverse().find(b=>b.t0<=t);if(!cur)return;const x=(t-cur.t0)/cur.bt;
+  if(cur.n!==RY.shown){RY.shown=cur.n;$$('#ryGrid .rybar').forEach(e=>{const on=+e.dataset.b==cur.i;e.classList.toggle('on',on);const h=e.querySelector('.rh');h.hidden=!on;if(on)RY.head=h;if(on)e.querySelectorAll('.rm').forEach(m=>m.innerHTML='')});if(RY.mode=='test'){ryMsg('Tap! '+(Math.floor(cur.n/P.bars.length)+1)+' of '+RY.cfg.reps)}}
+  if(RY.head)RY.head.style.transform=`translateX(${(Math.min(1,x/P.bl)*100).toFixed(2)}%)`;
+  if(!$('#rySay').hidden){let on=null;const ws=$('#rySay').children;for(const w of ws)if(+w.dataset.x<=x+.001)on=w;if(on&&!on.classList.contains('on')){for(const w of ws)w.classList.remove('on');on.classList.add('on')}}}
+function ryStop(){clearInterval(RY.timer);cancelAnimationFrame(RY.raf);RY.timer=0;ryCut();const was=RY.mode;RY.mode='';RY.shown=null;if(RY.out){ryFade(RY.out);RY.out=null}ryRest();if(!was)return;
+  $$('#ryGrid .rybar').forEach(e=>{e.classList.remove('on');e.querySelector('.rh').hidden=true});$$('#rySay span').forEach(s=>s.classList.remove('on'));if(RY.open){ryMsg('');ryUI()}}
+/* how far off a tap may be: tighter when the notes are close together */
+function ryTol(k){const ts=RY.exp.filter(e=>e.k==k).map(e=>e.t);let gap=1;for(let i=1;i<ts.length;i++)gap=Math.min(gap,ts[i]-ts[i-1]);return Math.min(RY.cfg.tol||.07,gap*.3)}
+function ryTap(k,ms){const pad=$(`#ryPads [data-k="${k}"]`);if(pad){pad.classList.add('hit');setTimeout(()=>pad.classList.remove('hit'),90)}if(!RY.mode)return;
+  const t=ryHeard(ms),tt=t-(TS.lat||0);if(RY.mode=='test')RY.taps.push({k,t});
+  let near=null;for(const b of RY.bars)for(const x of RY.pat.bars[b.i][k]){const d=tt-(b.t0+x*b.bt);if(near==null||Math.abs(d)<Math.abs(near))near=d}
+  if(near==null||tt<RY.startAt-.15)return;const tol=RY.mode=='test'&&RY.exp.length?ryTol(k):.07,ok=Math.abs(near)<=tol;
+  if(pad)pad.querySelector('small').textContent=ok?'On time':Math.abs(near)>.25?'Off':near<0?'Early':'Late';
+  const cur=RY.bars.filter(b=>b.t0<=tt).at(-1)||RY.bars[0],m=$(`#ryGrid .rybar[data-b="${cur.i}"] .rm[data-k="${k}"]`);if(m){const s=document.createElement('s');s.className=ok?'ok':'no';s.style.left=Math.max(0,Math.min(1,(tt-cur.t0)/cur.bt/RY.pat.bl))*100+'%';m.append(s)}}
+function ryMatch(lat){let hits=0,extra=0;const ds=[];for(const k of RY.cfg.tap){const tol=ryTol(k),ex=RY.exp.filter(e=>e.k==k).map(e=>e.t),used=new Set();
+    for(const x of RY.taps){if(x.k!=k)continue;const t=x.t-lat;if(ex.length&&t<ex[0]-.15)continue;let bi=-1,bd=tol;ex.forEach((e,i)=>{const d=Math.abs(t-e);if(d<=bd&&!used.has(i)){bd=d;bi=i}});if(bi<0)extra++;else{used.add(bi);hits++;ds.push(t-ex[bi])}}}
+  return{hits,extra,n:RY.exp.length,avg:ds.length?ds.reduce((a,b)=>a+b,0)/ds.length:0,score:Math.max(0,Math.round(10*(hits-extra/2)/RY.exp.length))}}
+/* a steady delay (Bluetooth, slow touch screen) shows up as every tap being off by the same amount */
+function rySteady(){const ds=[];for(const k of RY.cfg.tap){const ex=RY.exp.filter(e=>e.k==k).map(e=>e.t);let gap=9;for(let i=1;i<ex.length;i++)gap=Math.min(gap,ex[i]-ex[i-1]);
+    for(const x of RY.taps){if(x.k!=k||x.t<ex[0]-.15)continue;const d=ex.reduce((m,e)=>Math.abs(x.t-e)<Math.abs(m)?x.t-e:m,9);if(gap<.45)return null;if(Math.abs(d)<gap/2)ds.push(d)}}
+  if(ds.length<RY.exp.length*.7)return null;ds.sort((a,b)=>a-b);const q=f=>ds[Math.floor((ds.length-1)*f)];return q(.8)-q(.2)<.08?q(.5):null}
+function ryScore(){const r=ryMatch(TS.lat||0),st=rySteady();ryStop();RY.res=r;ryShowRes(r,st)}
+function ryShowRes(r,st){const free=ryFree(),slow=!free&&RY.bpm<RY.cfg.bpm,pass=r.score>=PASS,more=!free&&RY.li+1<RY.d.lv.length;
+  if(!free&&!slow){const k=RY.d.id+(RY.li+1);if(TS.best[k]==null||r.score>TS.best[k]){TS.best[k]=r.score;tsSave()}}
+  $('#ryPads').hidden=true;$('#ryRes').hidden=false;$('#ryScore').textContent=r.score+' / 10';const ms=rySync(Math.abs(r.avg));
+  $('#ryDet').textContent=RY.taps.length?`${r.hits} of ${r.n} notes on time${r.extra?', '+r.extra+' extra or off tap'+(r.extra>1?'s':''):''}.`+(r.hits?ms<8?' Right on the beat on average.':` On average ${ms} ms ${r.avg<0?'early':'late'}.`:''):'No taps heard. Tap the pad or use the keys while it plays.';
+  $('#ryVer').textContent=free?'':slow?`Slower than the level’s ${RY.cfg.bpm} bpm, so this one is practice only.`:pass?(more?'Passed! Level '+(RY.li+2)+' is open.':'Passed the top level. Well done!'):'Get 8 out of 10 to pass. Slow it down with − if you need to.';
+  const lag=st!=null&&Math.abs(st-(TS.lat||0))>=.04;$('#ryLag').hidden=!lag;if(lag){RY.newLat=st;const d=st-(TS.lat||0);$('#ryLagT').textContent=`Your taps were steady but about ${rySync(Math.abs(d))} ms ${d<0?'early':'late'} every time. If you’re using Bluetooth or a slow screen, that’s the device, not you.`}
+  $('#ryNext').hidden=!(pass&&more&&!slow);$('#ryAgain').textContent=RY.cfg.gen?'New rhythm':'Try again';ryMsg('Done.')}
+$('#ryFix').onclick=()=>{TS.lat=RY.newLat;tsSave();ryShowRes(ryMatch(TS.lat),null);toast('Tap timing set for this device')};
+$('#ryListen').onclick=()=>RY.mode=='listen'?ryStop():ryStart('listen');$('#ryTest').onclick=()=>RY.mode=='test'?ryStop():ryStart('test');
+$('#ryAgain').onclick=()=>{if(RY.cfg.gen){const b=RY.bpm;RY.pat=newRhythm();RY.bpm=b;ryDraw();$('#ryPads').hidden=false}else ryStart('test')};$('#ryNext').onclick=()=>{$('#ryPads').hidden=false;openRhythm(RY.d.id,RY.li+1)};
+const ryTempo=d=>{if(RY.mode=='test')return;RY.bpm=Math.max(30,Math.min(200,RY.bpm+d));RY.from=RY.bpm;$('#ryBpm').textContent=RY.bpm};
+$('#rySlow').onclick=()=>ryTempo(-4);$('#ryFast').onclick=()=>ryTempo(4);
+for(const k of['a','b'])$(k=='a'?'#ryA':'#ryB').onclick=()=>{RY.mute[k]=!RY.mute[k];if(RY.mode=='listen')RY.lanes[k].gain.setTargetAtTime(+!RY.mute[k],TP.ctx.currentTime,.004);if(ryFree()){const m=RY.mode;ryFreeCfg();if(m){ryMuteUI();ryPadsUI()}else{ryDraw();$('#ryPads').hidden=false}}else ryMuteUI()};
+const setFree=(a,b)=>{const on=RY.mode;ryStop();RY.free=[a,b];ryFreeCfg();ryDraw();$('#ryPads').hidden=false;if(on)ryStart('listen')};
+$('#rySelA').innerHTML=$('#rySelB').innerHTML=[2,3,4,5,6,7,8,9].map(n=>`<option>${n}</option>`).join('');
+$('#rySelA').onchange=$('#rySelB').onchange=()=>setFree(+$('#rySelA').value,+$('#rySelB').value);$('#ryPre').onclick=e=>{const b=e.target.closest('button');if(b)setFree(...b.dataset.p.split(':').map(Number))};
+$('#ryPads').addEventListener('pointerdown',e=>{const b=e.target.closest('.rypad');if(!b)return;e.preventDefault();ryTap(b.dataset.k,e.timeStamp)});
+$('#ryBack').onclick=()=>showHome();$('#ryFreeGo').onclick=()=>openRhythm(null);
+$('#trRhyD').onclick=e=>{const b=e.target.closest('button[data-d]');if(!b||b.disabled)return;const d=RDRILLS.find(x=>x.id==b.dataset.d);d.quiz?startRound(d.id,+b.dataset.l):openRhythm(d.id,+b.dataset.l)};
+addEventListener('keydown',e=>{if($('#v-train').hidden||!RY.open||!RY.mode||e.ctrlKey||e.metaKey||e.altKey)return;const k=e.code;if(k=='Escape'){ryStop();return}if(!['Space','KeyF','KeyJ'].includes(k))return;e.preventDefault();if(e.repeat)return;
+  const tap=RY.cfg.tap;if(tap!='ab')ryTap(tap,e.timeStamp);else if(k!='Space')ryTap(k=='KeyF'?'b':'a',e.timeStamp)});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){ryStop();ryCut()}});
 
 /* ---------- keep the screen on in stage mode ---------- */
 let WL=null;
