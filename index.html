@@ -644,6 +644,8 @@ kbd{font:600 13px 'IBM Plex Mono',monospace;border:1px solid var(--line);border-
 <li><b>Subdivisions:</b> quarters, eighths, triplets and sixteenths, and changing between them.</li>
 <li><b>Syncopation:</b> off-beats, pushes, 3 + 3 + 2, clave, and a new rhythm every time.</li>
 <li><b>Click drop-out:</b> tap every beat while the click goes quiet for some bars.</li>
+<li><b>Time signatures:</b> tap the big beats in 3/4, 6/8, 12/8, 5/4 and 7/8, then tap every 1 as the bar length changes.</li>
+<li><b>Time signatures by ear:</b> hear a drum groove and name its time signature, or how a 7/8 bar is grouped.</li>
 <li><b>Rhythms by ear:</b> hear a bar and pick the grid that matches, or name the polyrhythm.</li>
 </ul>
 <p>Press <b>Listen</b> to hear a rhythm on a loop, then <b>Tap it</b>: you get a count-in, then tap the pad (or <kbd>Space</kbd>, <kbd>F</kbd> and <kbd>J</kbd> on a keyboard). You can slow a level down to practise, but only its own tempo or faster counts toward passing. If your taps are steady but always late, usually from Bluetooth, the score screen offers <b>Adjust for this device</b>.</p>
@@ -1781,12 +1783,12 @@ function trTone(m,t,dur,v){const c=TP.ctx,g=c.createGain(),o=c.createOscillator(
 function voice(rootPc,semis,center){center=center||62;let best=null;for(let inv=0;inv<semis.length;inv++){let ns=semis.map(x=>x);for(let k=0;k<inv;k++)ns.push(ns.shift()+12);for(let oc=3;oc<=6;oc++){const base=oc*12+rootPc,mids=ns.map(x=>base+x).sort((a,b)=>a-b);const avg=mids.reduce((a,b)=>a+b,0)/mids.length,sc=Math.abs(avg-center);if(!best||sc<best.sc)best={mids,sc}}}return best.mids}
 const numChord=s=>{const m=s.match(/^(b?)([1-7])(.*)$/);const iv=md(DEG[m[2]-1]-(m[1]?1:0));return{iv,suf:m[3]}};
 function chordSemis(suf){const q=QI.find(x=>x.suf==suf);return q.ivs.map(i=>i.semi)}
-function playQ(slow){const ctx=tctx();ctx.resume();if(TR.d.id=='rh'){playRh(slow);return}const q=TR.q,t=ctx.currentTime+.08;
+function playQ(slow){const ctx=tctx();ctx.resume();if(TR.d.quiz){playRh(slow);return}const q=TR.q,t=ctx.currentTime+.08;
   if(TR.d.id=='iv'){const [a,b]=q.notes;if(q.harm&&!slow){trTone(a,t,1.8);trTone(b,t,1.8)}else{trTone(a,t,1.1);trTone(b,t+.75,1.4)}}
   else if(TR.d.id=='ch'){if(slow)q.mids.forEach((m,i)=>trTone(m,t+i*.5,1.3));else{q.mids.forEach(m=>trTone(m,t,2,.13));trTone(q.mids[0]-12,t,2,.1)}}
   else if(TR.d.id=='nn'){let x=t;if(!slow){for(const n of ['1','4','5','1']){const c=numChord(n),r=md(q.key+c.iv);voice(r,chordSemis(c.suf)).forEach(m=>trTone(m,x,.62,.1));trTone(36+r+(r>7?-12:0)+12,x,.62,.12);x+=.62}x+=.55}
     const r=md(q.key+q.c.iv),v=voice(r,chordSemis(q.c.suf));if(slow)v.forEach((m,i)=>trTone(m,x+i*.45,1.2));else{v.forEach(m=>trTone(m,x,1.8,.12));trTone(36+r+(r>7?-12:0)+12,x,1.8,.13)}}}
-function makeQ(){const d=TR.d.id,c=TR.cfg;if(d=='rh')return makeRhQ(c);
+function makeQ(){const d=TR.d.id,c=TR.cfg;if(TR.d.quiz)return makeRhQ(c);
   if(d=='iv'){const iv=rnd(c.set),down=c.down&&Math.random()<.5,lo=ri(52,64);return{ans:String(iv),notes:down?[lo+iv,lo]:[lo,lo+iv],harm:c.harm,opts:c.set.map(String),prompt:c.harm?'Which interval do you hear?':down?'Which interval? (it may go up or down)':'Which interval do you hear?'}}
   if(d=='ch'){const suf=rnd(c.set),r=ri(0,11);let ns=chordSemis(suf);if(c.inv){const k=ri(0,ns.length-1);for(let j=0;j<k;j++)ns.push(ns.shift()+12)}const base=48+r+(r>6?-12:0)+12-12;const mids=ns.map(x=>base+x+(base<52?12:0));return{ans:suf,mids,opts:c.set,prompt:'What type of chord is this?'}}
   if(d=='nn'){if(c.rk)TR.key=ri(0,11);let a;do{a=rnd(c.set)}while(TR.q&&TR.q.ans==a&&Math.random()<.6);return{ans:a,c:numChord(a),key:TR.key,opts:c.set,prompt:'Which number is the last chord? (key of '+pretty(KEYS[TR.key])+')'}}
@@ -1795,11 +1797,11 @@ function makeQ(){const d=TR.d.id,c=TR.cfg;if(d=='rh')return makeRhQ(c);
     const correct=notes.join(' '),opts=new Set([correct]),pool=c.set.length>1?c.set:['','m','dim','aug','7','maj7','m7'];let g=0;
     while(opts.size<4&&g<80){g++;let o;if(Math.random()<.65){const s2=rnd(pool.concat(['','m','dim','aug','sus4','7','maj7','m7']));o=QI.find(x=>x.suf==s2).ivs.map(i=>spellIv(root,i))}else{const ns=notes.slice();const k=ri(1,ns.length-1);const tg=md(pcOf(ns[k])+(Math.random()<.5?1:-1)),cand=ROOTS.filter(x=>pcOf(x)==tg&&x[0]!=ns[k][0]);if(!cand.length)continue;ns[k]=rnd(cand);o=ns}if(!bad(o))opts.add(o.join(' '))}
     return{ans:correct,opts:[...opts].sort(()=>Math.random()-.5),prompt:'Which notes make '+pretty(root+suf)+'?',sym:root+suf}}}
-function optLabel(o){const d=TR.d.id;if(d=='rh')return[TR.cfg.poly?o.replace(':',' against '):cellText(o),''];if(d=='iv')return[IVN[o][0],IVN[o][1]];if(d=='ch')return[o?pretty(o):'maj',QN(o)];if(d=='nn'){const m=o.match(/^(b?\d)(.*)$/);return[m[1]+numQ(m[2]).replace(/7$/,'⁷'),'']}return[pretty(o),'']}
+function optLabel(o){const d=TR.d.id;if(TR.d.quiz)return[TR.cfg.sig?o:TR.cfg.poly?o.replace(':',' against '):cellText(o),''];if(d=='iv')return[IVN[o][0],IVN[o][1]];if(d=='ch')return[o?pretty(o):'maj',QN(o)];if(d=='nn'){const m=o.match(/^(b?\d)(.*)$/);return[m[1]+numQ(m[2]).replace(/7$/,'⁷'),'']}return[pretty(o),'']}
 function nextQ(){TR.n++;TR.q=makeQ();TR.answered=false;const d=TR.d.id;
   $('#trProg').textContent=`Question ${TR.n} of ${QCOUNT} · ${TR.score} right`;$('#trQ').textContent=TR.q.prompt;$('#trFb').textContent='';$('#trFb').className='trfb';$('#trNext').hidden=true;
-  $('#trPlays').hidden=d=='sp';$('#trSlow').textContent=d=='rh'?'Play slower':d=='iv'?'Play one after the other':'One note at a time';$('#trSlow').hidden=d=='iv'&&!TR.q.harm;
-  const A=$('#trAns');A.classList.toggle('wide',d=='sp');const gr=d=='rh'&&!TR.cfg.poly;A.classList.toggle('grid',gr);A.innerHTML=TR.q.opts.map((o,i)=>{const[l,sm]=optLabel(o);return`<button data-o="${esc(o)}" aria-keyshortcuts="${i+1}"${gr?` aria-label="${esc(l)}"`:''}>${gr?cellGrid(o):`<b>${esc(l)}</b>`}${sm?`<small>${esc(sm)}</small>`:''}</button>`}).join('');
+  $('#trPlays').hidden=d=='sp';$('#trSlow').textContent=TR.d.quiz?'Play slower':d=='iv'?'Play one after the other':'One note at a time';$('#trSlow').hidden=d=='iv'&&!TR.q.harm;
+  const A=$('#trAns');A.classList.toggle('wide',d=='sp');const gr=!!TR.cfg.n;A.classList.toggle('grid',gr);A.innerHTML=TR.q.opts.map((o,i)=>{const[l,sm]=optLabel(o);return`<button data-o="${esc(o)}" aria-keyshortcuts="${i+1}"${gr?` aria-label="${esc(l)}"`:''}>${gr?cellGrid(o):`<b>${esc(l)}</b>`}${sm?`<small>${esc(sm)}</small>`:''}</button>`}).join('');
   if(d!='sp')playQ()}
 function answer(o){if(!TR||TR.answered)return;TR.answered=true;const ok=o==TR.q.ans;if(ok)TR.score++;
   $$('#trAns button').forEach(b=>{b.disabled=true;if(b.dataset.o==TR.q.ans)b.classList.add('ok');else if(b.dataset.o==o)b.classList.add('no')});
@@ -1825,6 +1827,10 @@ addEventListener('keydown',e=>{if($('#v-train').hidden||!TR||TR.done||e.target.c
 const seqN=(n,step,from)=>Array.from({length:n},(_,i)=>(from||0)+i*step);
 const polyPat=(a,b)=>({bl:b,bars:[{a:seqN(a,b/a),b:seqN(b,1)}],poly:[a,b]});
 const BT4=[0,1,2,3],ryPat=(...bars)=>({bl:4,bars:bars.map(a=>({a,b:BT4}))}),gapPat=(...clicks)=>({bl:4,bars:clicks.map(b=>({a:BT4,b}))});
+/* time signatures: groups of beats, or bars of different lengths (a bar's own bl wins over the pattern's) */
+const sigPat=gs=>{let x=0;const a=gs.map(g=>(x+=g)-g);return{bl:x,bars:[{a,b:seqN(x,1)}]}},barsPat=(...ns)=>({bl:Math.max(...ns),bars:ns.map(n=>({a:[0],b:seqN(n,1),bl:n}))});
+/* grooves for the by-ear drill, counted in eighths: n in the bar, kick, snare */
+const GROOVE={'3/4':[6,[0],[2,4]],'4/4':[8,[0,4,5],[2,6]],'6/8':[6,[0],[3]],'5/4':[10,[0,6],[4,8]],'7/8':[7,[0],[2,4]],'2+2+3':[7,[0],[2,4]],'2+3+2':[7,[0],[2,5]],'3+2+2':[7,[0],[3,5]]};
 const RDRILLS=[
  {id:'py',name:'Polyrhythms',desc:'Two pulses at once. Tap one side against the other, then both hands.',lv:[
    ['3 against 2: tap the 3',{pat:polyPat(3,2),tap:'a',bpm:80,reps:8}],['3 against 2: both hands',{pat:polyPat(3,2),tap:'ab',bpm:80,reps:8}],
@@ -1842,6 +1848,13 @@ const RDRILLS=[
    ['3 bars of click, 1 bar without',{pat:gapPat(BT4,BT4,BT4,[]),tap:'a',bpm:90,reps:2,tol:.08}],['2 bars on, 2 bars off',{pat:gapPat(BT4,BT4,[],[]),tap:'a',bpm:90,reps:2,tol:.08}],
    ['Click on 2 and 4 only',{pat:gapPat([1,3]),tap:'a',bpm:90,reps:6,tol:.08}],['Click on beat 1 only',{pat:gapPat([0]),tap:'a',bpm:90,reps:6,tol:.08}],
    ['1 bar on, 3 bars off',{pat:gapPat(BT4,[],[],[]),tap:'a',bpm:90,reps:2,tol:.08}],['Slow: 2 bars on, 2 bars off',{pat:gapPat(BT4,BT4,[],[]),tap:'a',bpm:60,reps:2,tol:.08}]]},
+ {id:'ts',name:'Time signatures',desc:'Feel where each bar starts and how its beats group.',lv:[
+   ['3/4: tap the 1',{pat:sigPat([3]),tap:'a',bpm:100,reps:8}],['6/8: tap the two big beats',{pat:sigPat([3,3]),tap:'a',bpm:168,reps:8,unit:'eighths'}],['12/8: tap the four big beats',{pat:sigPat([3,3,3,3]),tap:'a',bpm:180,reps:4,unit:'eighths'}],
+   ['5/4 as 3 + 2: tap each group',{pat:sigPat([3,2]),tap:'a',bpm:120,reps:6}],['7/8 as 2 + 2 + 3: tap each group',{pat:sigPat([2,2,3]),tap:'a',bpm:180,reps:6,unit:'eighths'}],
+   ['4/4, 4/4, 3/4, 2/4: tap every 1',{pat:barsPat(4,4,3,2),tap:'a',bpm:100,reps:3}]]},
+ {id:'te',name:'Time signatures by ear',desc:'Hear a drum groove and name its time signature.',quiz:1,lv:[
+   ['3/4 or 4/4',{sig:['3/4','4/4']}],['Adds 6/8',{sig:['3/4','4/4','6/8']}],['Adds 5/4',{sig:['3/4','4/4','6/8','5/4']}],['Adds 7/8',{sig:['3/4','4/4','6/8','5/4','7/8']}],
+   ['7/8: where is the group of 3?',{sig:['2+2+3','2+3+2','3+2+2']}]]},
  {id:'rh',name:'Rhythms by ear',desc:'Hear one bar over the click and pick the grid that matches.',quiz:1,lv:[
    ['Quarters and eighths',{n:8,hits:[3,5],off:[1,2]}],['More off-beats',{n:8,hits:[3,5],off:[2,4]}],['Sixteenths',{n:16,hits:[4,7],off:[2,5]}],
    ['Which polyrhythm? 3:2, 4:3 or 5:4',{poly:['3:2','4:3','5:4']}],['Adds 5:3, 5:2 and 7:4',{poly:['3:2','4:3','5:4','5:3','5:2','7:4']}]]}];
@@ -1852,7 +1865,8 @@ const cellName=(i,n)=>{const per=n/4,b=Math.floor(i/per)+1,k=i%per;return k?b+(p
 const cellText=s=>'hits on '+cellHits(s).map(i=>cellName(i,s.length)).join(', ');
 const cellGrid=s=>`<span class="rygrid" aria-hidden="true">${[...s].map((c,i)=>`<i class="${c=='x'?'x':''}${i%(s.length/4)?'':' bt'}"></i>`).join('')}</span>`;
 function rndCells(c){const per=c.n/4;let s,k,o;do{s=Array.from({length:c.n},()=>Math.random()<(c.hits[0]+c.hits[1])/2/c.n?'x':'.').join('');const h=cellHits(s);k=h.length;o=h.filter(i=>i%per).length}while(k<c.hits[0]||k>c.hits[1]||o<c.off[0]||o>c.off[1]);return s}
-function makeRhQ(c){if(c.poly){let a;do{a=rnd(c.poly)}while(TR.q&&TR.q.ans==a&&Math.random()<.6);return{ans:a,opts:c.poly,prompt:'Which polyrhythm do you hear? (high against low)'}}
+function makeRhQ(c){if(c.sig){const a=rnd(c.sig);return{ans:a,opts:c.sig,e:.27*(.9+Math.random()*.2),prompt:c.sig[0].includes('+')?'How is this 7/8 bar grouped?':'Which time signature do you hear?'}}
+  if(c.poly){let a;do{a=rnd(c.poly)}while(TR.q&&TR.q.ans==a&&Math.random()<.6);return{ans:a,opts:c.poly,prompt:'Which polyrhythm do you hear? (high against low)'}}
   const ans=rndCells(c),opts=new Set([ans]);let g=0;
   /* wrong answers sit close to the right one: one or two hits moved to a neighbouring cell */
   while(opts.size<4&&g<200){g++;const a=[...ans];for(let m=ri(1,2);m>0;m--){const h=rnd(cellHits(a.join(''))),to=h+rnd([-1,1]);if(to>=0&&to<a.length&&a[to]!='x'){a[h]='.';a[to]='x'}}opts.add(a.join(''))}
@@ -1862,10 +1876,11 @@ function makeRhQ(c){if(c.poly){let a;do{a=rnd(c.poly)}while(TR.q&&TR.q.ans==a&&M
 let RQ=null;
 function ryBus(){const g=TP.ctx.createGain();g.connect(TP.bus.click);return g}
 function ryCut(){if(RQ){try{RQ.disconnect()}catch(e){}RQ=null}}
-function rySnd(t,k,out){const c=TP.ctx,o=c.createOscillator(),g=c.createGain(),[f1,f2,v,d,ty]={a:[1250,1000,.7,.07,'triangle'],b:[330,210,.95,.12,'triangle'],B:[440,280,1,.13,'triangle'],k:[1000,1000,.16,.04,'sine'],K:[1500,1500,.24,.04,'sine']}[k];
+function rySnd(t,k,out){const c=TP.ctx,o=c.createOscillator(),g=c.createGain(),[f1,f2,v,d,ty]={a:[1250,1000,.7,.07,'triangle'],b:[330,210,.95,.12,'triangle'],B:[440,280,1,.13,'triangle'],s:[900,600,.4,.06,'triangle'],k:[1000,1000,.16,.04,'sine'],K:[1500,1500,.24,.04,'sine']}[k];
   o.type=ty;o.frequency.setValueAtTime(f1,t);o.frequency.exponentialRampToValueAtTime(f2,t+.03);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.002);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(out);o.start(t);o.stop(t+d+.02)}
 function ryQuiet(){if(M.on)stopClk();if(TP.playing)tpPause()}
 function playRh(slow){ryCut();ryQuiet();RQ=ryBus();const q=TR.q,out=RQ;let t=TP.ctx.currentTime+.1;
+  if(TR.cfg.sig){const[n,kk,sn]=GROOVE[q.ans],e=q.e*(slow?1.4:1),bars=Math.ceil(28/n);for(let r=0;r<bars;r++){for(let i=0;i<n;i++)rySnd(t+i*e,i?'k':'K',out);kk.forEach(i=>rySnd(t+i*e,i?'b':'B',out));sn.forEach(i=>rySnd(t+i*e,'s',out));t+=n*e}rySnd(t,'B',out);rySnd(t,'K',out);return}
   if(TR.cfg.poly){const[a,b]=q.ans.split(':').map(Number),bt=60/(slow?70:105),p=polyPat(a,b).bars[0],n=Math.max(2,Math.round(8/b));for(let r=0;r<n;r++){p.a.forEach(x=>rySnd(t+x*bt,'a',out));p.b.forEach((x,i)=>rySnd(t+x*bt,i?'b':'B',out));t+=b*bt}return}
   const bt=60/(slow?60:88),h=cellHits(q.ans);for(let i=0;i<4;i++)rySnd(t+i*bt,i?'k':'K',out);t+=4*bt;
   for(let i=0;i<4;i++)rySnd(t+i*bt,i?'k':'K',out);h.forEach(i=>rySnd(t+i*4/q.ans.length*bt,'a',out))}
@@ -1884,7 +1899,7 @@ function ryDraw(){const P=RY.pat,p=P.poly,cap=s=>s[0].toUpperCase()+s.slice(1),[
   $('#ryQ').textContent=RY.d?RY.d.lv[RY.li][0]:p[0]+' against '+p[1];
   const dots=(xs,k)=>xs.map((x,i)=>`<i class="d${k}${x==0?' one':''}" style="left:${x/P.bl*100}%"></i>`).join('');
   const lcm=p?p[0]*p[1]/((x,y)=>{while(y)[x,y]=[y,x%y];return x})(p[0],p[1]):0;
-  $('#ryGrid').innerHTML=P.bars.map((b,i)=>`<div class="rybar" data-b="${i}">${['a','b'].map(k=>`<div class="ryrow"><span class="rl n${k}">${p?p[k=='a'?0:1]:k=='a'?'Tap':'Click'}</span><div class="rt">${seqN(p?lcm:P.bl,p?P.bl/lcm:1).map(x=>`<u style="left:${x/P.bl*100}%"></u>`).join('')}${dots(b[k],k)}<div class="rm" data-k="${k}"></div></div></div>`).join('')}<div class="rh" hidden></div></div>`).join('');
+  $('#ryGrid').innerHTML=P.bars.map((b,i)=>`<div class="rybar" data-b="${i}">${['a','b'].map(k=>`<div class="ryrow"><span class="rl n${k}">${p?p[k=='a'?0:1]:k=='a'?'Tap':'Click'}</span><div class="rt">${seqN(p?lcm:b.bl||P.bl,p?P.bl/lcm:1).map(x=>`<u style="left:${x/P.bl*100}%"></u>`).join('')}${dots(b[k],k)}<div class="rm" data-k="${k}"></div></div></div>`).join('')}<div class="rh" hidden></div></div>`).join('');
   $('#ryGrid').classList.toggle('many',P.bars.length>1);
   const say=p&&SAY[p.join(':')];$('#rySay').hidden=!say;if(say){const at=[...new Set([...P.bars[0].a,...P.bars[0].b].map(x=>x.toFixed(4)))].map(Number).sort((x,y)=>x-y);$('#rySay').innerHTML='Say it: '+say.map((w,i)=>`<span data-x="${at[i]}">${w}</span>`).join(' ')}
   $('#ryA').textContent='Hear '+na;$('#ryB').textContent='Hear '+nb;ryMuteUI();
@@ -1897,7 +1912,7 @@ function ryMsg(t){$('#ryMsg').textContent=t||(ryFree()?'Listen first. To play on
 function ryMuteUI(){for(const k of['a','b']){const b=$(k=='a'?'#ryA':'#ryB');b.setAttribute('aria-pressed',!RY.mute[k]);b.classList.toggle('on',!RY.mute[k])}}
 function ryUI(){const t=RY.mode=='test',l=RY.mode=='listen';$('#ryBpm').textContent=RY.bpm;$('#ryListen').textContent=l?'Stop':'Listen';$('#ryTest').textContent=t?'Stop':'Tap it';$('#ryListen').disabled=t;$('#ryTest').classList.toggle('pri',!l);$('#ryListen').classList.toggle('pri',!t);
   for(const s of['#rySlow','#ryFast','#ryRamp','#ryA','#ryB','#rySelA','#rySelB'])$(s).disabled=t;$$('#ryPre button').forEach(b=>{b.disabled=t;b.classList.toggle('on',b.dataset.p==RY.free.join(':'))});$('#rySelA').value=RY.free[0];$('#rySelB').value=RY.free[1];
-  $('#trRhy').classList.toggle('testing',t);$('#ryBeat').textContent=RY.d?'':'(the '+RY.free[1]+' side)'}
+  $('#trRhy').classList.toggle('testing',t);$('#ryBeat').textContent=RY.d?RY.cfg.unit?'('+RY.cfg.unit+')':'':'(the '+RY.free[1]+' side)'}
 /* the page clock and the audio clock drift and step differently: keep the smallest recent gap between them */
 function ryClkSample(){RY.clk.push(performance.now()/1000-TP.ctx.currentTime);if(RY.clk.length>60)RY.clk.shift()}
 const ryLat=()=>TP.ctx.outputLatency||TP.ctx.baseLatency||0;
@@ -1915,7 +1930,7 @@ function ryTick(){const c=TP.ctx,P=RY.pat,N=P.bars.length,total=RY.mode=='test'?
     const bt=60/RY.bpm,i=RY.n%N,b=P.bars[i],t0=RY.next,poly=P.poly;
     b.a.forEach(x=>rySnd(t0+x*bt,'a',RY.lanes.a));b.b.forEach(x=>rySnd(t0+x*bt,poly?(x?'b':'B'):x?'k':'K',RY.lanes.b));
     if(RY.mode=='test'){if(poly&&RY.cfg.tap=='ab')rySnd(t0,'K',RY.out);for(const k of RY.cfg.tap)b[k].forEach(x=>RY.exp.push({k,t:t0+x*bt}))}
-    RY.bars.push({t0,bt,i,n:RY.n});if(RY.mode=='listen'&&RY.bars.length>8)RY.bars.shift();RY.n++;RY.next+=P.bl*bt}
+    RY.bars.push({t0,bt,i,n:RY.n});if(RY.mode=='listen'&&RY.bars.length>8)RY.bars.shift();RY.n++;RY.next+=(b.bl||P.bl)*bt}
   if(RY.mode=='test'&&RY.n>=total&&c.currentTime-ryLat()>RY.next+.25+Math.max(0,TS.lat||0))ryScore()}
 function ryFrame(){if(!RY.mode)return;RY.raf=requestAnimationFrame(ryFrame);ryClkSample();const t=ryHeard(performance.now()),P=RY.pat;
   if(RY.count&&t<RY.startAt){const i=Math.floor((t-RY.count.t0)/RY.count.bt);if(i>=0)ryMsg('Count: '+(i%P.bl+1))}
