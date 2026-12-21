@@ -574,7 +574,7 @@ kbd{font:600 13px 'IBM Plex Mono',monospace;border:1px solid var(--line);border-
 <ol>
 <li>Open <b>Set lists</b> and tap <b>New set list</b>. It’s named “Sunday service” and dated this coming Sunday; change either.</li>
 <li>Add songs from the search box, or use <b>Add to set…</b> on any chart. Reorder with <b>↑ ↓</b>, set each song’s key, and add a note per song.</li>
-<li>Song not in the library, or a set that’s coming together on the spot? Type its name in the search box and tap <b>+ Add “…” as a title only</b>. It keeps its place in the order with no chart. When you play the set it shows as a card with its name, key and note, and once a chart with the same name is in the library the set uses it automatically.</li>
+<li>Song not in the library, or a set that’s coming together on the spot? Type its name in the search box and tap <b>+ Add “…” as a new song</b>. It goes into the library like any other song, with just its title, and keeps its place in the set. Open it in <b>Charts</b> and tap <b>Edit</b> whenever you want to add the chart, key and other details.</li>
 <li>Tap <b>Play set</b>. Each chart opens in its set key, with the song number, its note and a <b>Next</b> button at the top.</li>
 </ol>
 <p><b>Copy list</b> gives a WhatsApp-ready running order. <b>Copy all charts</b> copies every song in its set key. <b>Print set</b> prints one song per page. Band set lists are read-only; tap <b>Make my copy</b> to change one.</p>
@@ -1420,11 +1420,15 @@ $('#sTitle').oninput=e=>{SE.title=e.target.value;saveSetSoon()};
 $('#sDate').onchange=e=>{SE.date=e.target.value;renderSetEd();saveSetSoon()};
 $('#sNotes').oninput=e=>{SE.notes=e.target.value;saveSetSoon()};
 function showAdd(){const raw=$('#addQ').value.trim(),q=raw.toLowerCase(),r=$('#addRes');const arr=all().filter(c=>(c.title+' '+c.artist).toLowerCase().includes(q)).sort((a,b)=>a.title.localeCompare(b.title)).slice(0,12);
-  r.innerHTML=arr.map(c=>`<li><button data-id="${esc(c.id)}"><span>${esc(c.title)}${!db&&!isBand(c)?' <small style="color:var(--num)">· mine</small>':''}</span><span class="lk">${KEYS[prefKey(c)]}</span></button></li>`).join('')+(raw?`<li><button data-ph="1" class="phadd"><span>+ Add “${esc(raw)}” as a title only</span><span class="lk">no chart</span></button></li>`:arr.length?'':`<li class="hint" style="padding:10px">The library is empty. Type a song name to add it as a title only, or import songs in Charts.</li>`);r.hidden=false}
+  r.innerHTML=arr.map(c=>`<li><button data-id="${esc(c.id)}"><span>${esc(c.title)}${!db&&!isBand(c)?' <small style="color:var(--num)">· mine</small>':''}</span><span class="lk">${KEYS[prefKey(c)]}</span></button></li>`).join('')+(raw?`<li><button data-ph="1" class="phadd"><span>+ Add “${esc(raw)}” as a new song</span><span class="lk">title only</span></button></li>`:arr.length?'':`<li class="hint" style="padding:10px">The library is empty. Type a song name to add it as a title only, or import songs in Charts.</li>`);r.hidden=false}
 $('#addQ').oninput=showAdd;$('#addQ').onfocus=showAdd;$('#addQ').onblur=()=>setTimeout(()=>$('#addRes').hidden=true,200);
 $('#addQ').onkeydown=e=>{if(e.key=='Enter'){const b=$('#addRes button');if(b){e.preventDefault();b.click()}}else if(e.key=='Escape')$('#addRes').hidden=true};
 $('#addRes').onmousedown=e=>e.preventDefault();
-$('#addRes').onclick=e=>{const b=e.target.closest('[data-id],[data-ph]');if(!b)return;if(b.dataset.ph){const t=$('#addQ').value.trim().slice(0,120);if(!t)return;SE.items.push({id:'',title:t,key:null,note:''})}else SE.items.push({id:b.dataset.id,key:null,note:''});$('#addQ').value='';$('#addRes').hidden=true;renderSetEd();saveSetSoon();$('#addQ').focus()};
+$('#addRes').onclick=async e=>{const b=e.target.closest('[data-id],[data-ph]');if(!b)return;let id=b.dataset.id;
+  if(b.dataset.ph){const t=$('#addQ').value.trim().slice(0,120);if(!t)return;
+    /* a song not in the library goes in as a normal song with only its title, so its chart can be added later in Charts → Edit */
+    const ex=iSong({title:t});if(ex)id=ex.id;else{const c={id:newId(),title:t,artist:'',key:0,text:''};if(!await persist(c))return;id=c.id;renderList();toast('“'+t+'” added to the library with no chart yet. Add the chart any time in Charts.')}}
+  SE.items.push({id,key:null,note:''});$('#addQ').value='';$('#addRes').hidden=true;renderSetEd();saveSetSoon();$('#addQ').focus()};
 $('#sDel').onclick=async()=>{if(!SE)return;if(!await confirmBox('Delete “'+SE.title+'”?','The songs stay in the library. Only this set list is removed'+(sharedSets?' for everyone.':'.')))return;clearTimeout(seT);seT=null;if(await removeSet(SE.id)){toast('Set list deleted');showSetEmpty()}};
 const setHead=x=>(fmtDate(x.date)?fmtDate(x.date)+' — ':'')+x.title;
 $('#sCopy').onclick=async()=>{const L=[setHead(SE),''];SE.items.forEach((it,i)=>{const c=iSong(it),k=itemKey(it);L.push(`${i+1}. ${c?c.title:it.id?'(removed)':it.title}${k==null?'':' — '+KEYS[k]}${c&&c.ccli?' (CCLI '+c.ccli+')':''}`);if(it.note)L.push('   '+it.note)});if(SE.notes.trim())L.push('',SE.notes.trim());
