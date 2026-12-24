@@ -21,6 +21,10 @@ The song list has two sections:
 
 Tapping **Edit a copy** on a band song makes the musician's own copy under My charts. The band's version stays as it is and keeps updating. Changing the key on a band song (**Make … my key**) is saved for that person only, without making a copy. Band set lists work the same way: **Make my copy** to change one.
 
+## Building a set list from a list you already have
+
+**Set lists → Build from a list** takes pasted text, a text or CSV file, a PDF, a photo or a screenshot. It matches each line to a song, picks up keys and the date, and shows everything to check first. Songs that aren't in the library are saved as title-only songs. Everything is read on the device. MSP Vocalist has the same reader code in its `index.html`, so change it in both.
+
 ## For MSP: updating the band library
 
 1. Make your changes in the app: import songs (they go to My charts), or **Edit a copy** of band songs. To set the key the band plays a song in, use the **Band plays it in** field in the editor.
