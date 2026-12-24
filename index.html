@@ -57,12 +57,20 @@ button,input,select,textarea{font:inherit;color:inherit}
 @keyframes spIn{from{opacity:0;transform:scale(.94)}}@keyframes spBar{from{transform:scaleY(0)}}
 @media(prefers-reduced-motion:reduce){#splash .sp,#splash i{animation:none}}
 @media print{#splash{display:none}}
-</style><div class="sp"><img src="brand/msp-logo.png" alt=""><i></i><div class="w"><b>MUSICIAN</b><span>CHARTS · SET LISTS ·<br> CLICK · TRAINER</span></div></div></div>
+</style><div class="sp"><img src="brand/msp-logo.png" alt=""><i></i><div class="w"><b>MUSICIAN</b><span>CHARTS · SET LISTS ·<br> CLICK · TRAINER</span><span class="beta">Beta</span></div></div></div>
 <script>window.MSP_ERR=[];addEventListener('error',e=>{try{MSP_ERR.push(new Date().toTimeString().slice(0,8)+' '+(e.message||'error')+(e.filename?' @'+e.filename.split('/').pop()+':'+e.lineno:''));MSP_ERR.splice(0,MSP_ERR.length-5)}catch(x){}});addEventListener('unhandledrejection',e=>{try{MSP_ERR.push(new Date().toTimeString().slice(0,8)+' '+String(e.reason&&e.reason.message||e.reason).slice(0,200));MSP_ERR.splice(0,MSP_ERR.length-5)}catch(x){}});</script>
 <script>(()=>{const t0=Date.now(),el=document.getElementById('splash');let done=false;const hide=()=>{if(done)return;done=true;el.classList.add('out');setTimeout(()=>el.remove(),500)};
 el.onclick=hide;addEventListener('load',()=>setTimeout(hide,Math.max(0,1100-(Date.now()-t0))));setTimeout(hide,4000)})()</script>
 
 <style>
+.lstx{width:100%;min-height:190px;border:1px solid var(--line);border-radius:10px;background:var(--soft);color:inherit;padding:10px 12px;font:16px/1.5 Figtree,system-ui,sans-serif;white-space:pre-wrap;resize:vertical}
+label.off{opacity:.5;pointer-events:none}#lsMsg{margin:0;min-height:1.4em;font-size:14px;color:var(--mute)}#lsMsg.bad{color:var(--danger);font-weight:600}
+#lsRows{list-style:none;margin:10px 0;padding:0}.lsrow{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:8px;align-items:start;padding:10px 0;border-top:1px solid var(--line)}
+.lsn{font-weight:800;color:var(--mute);text-align:right;padding-top:9px}.lsm{display:grid;gap:5px}.lst,.lsp,.lsk{min-height:40px;border:1px solid var(--line);border-radius:9px;background:var(--paper);color:inherit;padding:0 9px;font-size:16px;width:100%}.lst{font-weight:700}.lsp{font-size:15px}.lsk{width:84px}
+.lsb{font-size:13px;font-weight:700;color:var(--mute)}.lsrow.ok .lsb{color:var(--acc)}.lsrow.ok .lsb::before{content:'✓ '}.lsrow.chk .lsp{border-color:var(--gold);border-width:2px}.lsrow.chk .lsb{color:var(--ink)}.lsrow.chk .lsb::before{content:'● ';color:var(--gold)}.lsrow.skip{opacity:.6}.lsnote{font-size:13px;color:var(--mute)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .lsrow.ok .lsb{color:#a9d46a}}:root[data-theme=dark] .lsrow.ok .lsb{color:#a9d46a}
+.beta{align-self:center;font:800 11px/1 Figtree,system-ui,sans-serif;letter-spacing:.06em;color:#151510;background:var(--gold);border-radius:5px;padding:4px 6px;flex:none}
+#splash .beta{align-self:flex-start;font-size:clamp(11px,2.6vw,15px);letter-spacing:.06em;color:#151510;background:#d4a800;padding:.35em .55em}
 .top{background:var(--brand);color:var(--ink);border-bottom:4px solid;border-image:linear-gradient(90deg,var(--gold),#7d8f00 55%,#2e5000) 1;display:flex;align-items:center;gap:18px;padding:env(safe-area-inset-top) max(2vw,14px) 0;min-height:calc(58px + env(safe-area-inset-top));flex-wrap:wrap;position:sticky;top:0;z-index:30}
 .brand{display:flex;flex-direction:column;align-items:center;gap:0;padding:4px 0}.brand .mlogo{height:34px;width:auto;display:block}.brand .lrule{width:64px;height:2px;margin:2px 0 3px}
 .lockA{display:flex;align-items:center;gap:12px}.lockA .vbar{display:block;width:2px;align-self:stretch;margin:6px 0;border-radius:2px;background:linear-gradient(#d4a800,#2e5000);-webkit-print-color-adjust:exact;print-color-adjust:exact}.lockA .aw{display:flex;flex-direction:column;gap:4px}.lockA .aw b{font:800 17px/1 Figtree,sans-serif;letter-spacing:6px;margin-right:-6px;color:var(--ch)}.lockA .aw span{font:600 8px/1 Figtree,sans-serif;letter-spacing:1.6px;color:var(--mute);white-space:nowrap}
@@ -73,7 +81,7 @@ el.onclick=hide;addEventListener('load',()=>setTimeout(hide,Math.max(0,1100-(Dat
 #status i{width:8px;height:8px;border-radius:50%;background:var(--line)}#status.live i{background:var(--acc)}
 </style>
 <header class="top">
-  <div class="brand" aria-label="MSP Musician"><img class="mlogo" src="brand/msp-logo.png" alt="" width="54" height="34"><i class="lrule"></i><span class="mword">MUSICIAN</span></div>
+  <div class="brand" aria-label="MSP Musician"><img class="mlogo" src="brand/msp-logo.png" alt="" width="54" height="34"><i class="lrule"></i><span class="mword">MUSICIAN</span></div><span class="beta">Beta</span>
   <span id="status"><i></i><span>Saved on this device</span></span>
   <button id="inst" class="btn pri inst" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Install</button>
   <button id="upd" class="gear upd" aria-label="Check for updates" title="Check for updates"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg><i class="updDot" hidden></i></button>
@@ -358,9 +366,9 @@ body.stage #stClock{display:block}@media print{#stClock{display:none!important}}
 @media(max-width:820px){#v-sets{grid-template-columns:minmax(0,1fr)}#setLib{border-right:0}body.setopen #setLib{display:none}body:not(.setopen) #setMain{display:none}#setMain{max-width:none}}
 </style>
 <main id="v-sets" class="view" hidden>
-  <aside id="setLib" aria-label="Set lists"><div class="libtop"><button class="btn pri" id="sNew">New set list</button></div><ul id="setList"></ul></aside>
+  <aside id="setLib" aria-label="Set lists"><div class="libtop"><button class="btn pri" id="sNew">New set list</button><button class="btn" id="sFrom">Build from a list</button></div><ul id="setList"></ul></aside>
   <section id="setMain">
-    <div id="setEmpty"><h2>Plan Sunday’s songs</h2><p>Make a set list, add songs from the library in order, pick each song’s key, then play through the set one chart at a time.</p><button class="btn pri" id="sNew2">New set list</button></div>
+    <div id="setEmpty"><h2>Plan Sunday’s songs</h2><p>Make a set list, add songs from the library in order, pick each song’s key, then play through the set one chart at a time.</p><div class="row" style="justify-content:center"><button class="btn pri" id="sNew2">New set list</button><button class="btn" id="sFrom2">Build from a list</button></div><p style="font-size:14px">Already have the list? Paste it, or use a text file, PDF, photo or screenshot.</p></div>
     <div id="setEd" class="setcard" hidden>
       <div><button class="btn only-m" id="sBackList">← All set lists</button></div>
       <p id="sRo" hidden><span>This set list comes from the band leader, so it can’t be changed here.</span><button class="btn" id="sCopyMine">Make my copy</button></p>
@@ -370,6 +378,7 @@ body.stage #stClock{display:block}@media print{#stClock{display:none!important}}
       </div>
       <ol class="items" id="items"></ol>
       <div class="addbox"><input id="addQ" placeholder="+ Add a song — search the library or type any title" autocomplete="off" aria-label="Add a song"><ul id="addRes" hidden></ul></div>
+      <div class="row" id="sFromRow"><button class="btn" id="sFromAdd">Add from a list or photo</button></div>
       <label class="fld">Notes for the band<textarea id="sNotes" rows="3" placeholder="e.g. Communion after song 3. Extend the bridge on song 4."></textarea></label>
       <div class="row"><button class="btn pri" id="sShare">Share…</button><button class="btn" id="sCopy">Copy list</button><button class="btn" id="sCopyAll">Copy all charts</button><button class="btn" id="sPrint">Print set</button><button class="btn danger end" id="sDel">Delete set list</button></div>
     </div>
@@ -573,6 +582,7 @@ kbd{font:600 13px 'IBM Plex Mono',monospace;border:1px solid var(--line);border-
 <section id="g-sets"><h2>Set lists</h2>
 <ol>
 <li>Open <b>Set lists</b> and tap <b>New set list</b>. It’s named “Sunday service” and dated this coming Sunday; change either.</li>
+<li>Already have the list? Tap <b>Build from a list</b> and paste it, or choose a text file, PDF, photo or screenshot. The app finds each song, picks up keys and the date, and shows you everything to check before it makes the set. Songs that aren’t in the library are saved with just the title. Clear print and screenshots read best; handwriting often needs fixing. To add to a set you’ve already started, use <b>Add from a list or photo</b>.</li>
 <li>Add songs from the search box, or use <b>Add to set…</b> on any chart. Reorder with <b>↑ ↓</b>, set each song’s key, and add a note per song.</li>
 <li>Song not in the library, or a set that’s coming together on the spot? Type its name in the search box and tap <b>+ Add “…” as a new song</b>. It goes into the library like any other song, with just its title, and keeps its place in the set. Open it in <b>Charts</b> and tap <b>Edit</b> whenever you want to add the chart, key and other details.</li>
 <li>Tap <b>Play set</b>. Each chart opens in its set key, with the song number, its note and a <b>Next</b> button at the top.</li>
@@ -885,7 +895,7 @@ kbd{font:600 13px 'IBM Plex Mono',monospace;border:1px solid var(--line);border-
 .nedit{display:grid;gap:6px;margin:0 0 .8em;max-width:70ch}.nedit textarea{width:100%;min-height:64px;border:1px solid var(--gold);border-radius:8px;background:var(--paper);color:var(--ink);padding:8px 10px;font:15px/1.4 Figtree,sans-serif}
 @media print{.nbtn,.nedit{display:none!important}.mynote{border:1px solid #bbb;border-left:4px solid #999;background:none}}
 
-.dlg textarea{width:100%;min-height:300px;border:1px solid var(--line);border-radius:9px;background:var(--soft);padding:10px;font:14px/1.4 'IBM Plex Mono',monospace;white-space:pre}
+.dlg textarea:not(.lstx){width:100%;min-height:300px;border:1px solid var(--line);border-radius:9px;background:var(--soft);padding:10px;font:14px/1.4 'IBM Plex Mono',monospace;white-space:pre}
 #toast{position:fixed;left:50%;bottom:calc(80px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--stand);color:#fff;padding:12px 18px;border-radius:10px;font-weight:600;z-index:60;max-width:min(560px,92vw);box-shadow:0 10px 30px #0005}
 #toast[hidden]{display:none}
 body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
@@ -911,6 +921,24 @@ body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
   <p class="hint" style="margin:0" id="expHint">This is every song and set list. Save it somewhere safe. To share it with the band, upload it to your GitHub repo as <b>library.json</b> (replacing the old one); everyone’s app picks it up next time they’re online.</p>
   <textarea id="expTx" spellcheck="false" readonly aria-label="Library data"></textarea>
   <div class="row"><button class="btn pri" id="expDl">Download library.json</button><button class="btn" id="expCopy">Copy</button><button class="btn" id="expNo">Close</button></div>
+</div></div>
+<div class="ov" id="lsDlg" hidden><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="lsT">
+ <h3 id="lsT">Build a set list</h3>
+ <div id="lsS1">
+  <p class="hint" style="margin:0 0 10px">Paste or type the list, one song on each line. Or choose a text file, a PDF, a photo or a screenshot. Numbers, keys and a date are fine to leave in.</p>
+  <textarea id="lsText" class="lstx" spellcheck="false" aria-label="Your list of songs" placeholder="Sunday 28 December&#10;1. Amazing Grace - G&#10;2. We Exalt Thee - F&#10;3. Way Maker - E"></textarea>
+  <div class="row" style="margin:10px 0"><label class="btn" style="cursor:pointer" tabindex="0">Choose photo or file<input type="file" class="lsfile" accept=".txt,.md,.csv,.tsv,.pdf,text/plain,text/csv,application/pdf,image/*" multiple hidden></label><label class="btn" id="lsCamL" style="cursor:pointer" tabindex="0">Take a photo<input type="file" class="lsfile" accept="image/*" capture="environment" hidden></label></div>
+  <p id="lsMsg" role="status"></p>
+  <div class="row" style="margin-top:10px"><button type="button" class="btn pri" id="lsNext">Find the songs</button><button type="button" class="btn" id="lsNo">Cancel</button></div>
+ </div>
+ <div id="lsS2" hidden>
+  <div id="lsMeta" class="row"><label class="fld" style="flex:1 1 200px">Set list name<input id="lsName" maxlength="120"></label><label class="fld">Date<input type="date" id="lsDate"></label></div>
+  <p style="margin:12px 0 0"><b id="lsSum"></b></p>
+  <p class="hint" style="margin:2px 0 0">Fix any title that was read wrong and it looks again. New songs are saved with just the title, so you can add the rest later.</p>
+  <ol id="lsRows"></ol>
+  <p class="hint" id="lsCut" style="margin:0"></p>
+  <div class="row" style="margin-top:10px"><button type="button" class="btn pri" id="lsGo">Make set list</button><button type="button" class="btn" id="lsBack">Back to the list</button></div>
+ </div>
 </div></div>
 <div class="ov" id="shDlg" hidden><div class="dlg shdlg">
   <h3>Share this set list</h3>
@@ -1233,16 +1261,18 @@ $('#pasteNo').onclick=()=>$('#pasteDlg').hidden=true;
 $('#pasteGo').onclick=()=>{const t=$('#pasteTx').value;$('#pasteDlg').hidden=true;if(t.trim())startImport(t,'')};
 addEventListener('dragover',e=>{e.preventDefault();document.body.classList.add('drag')});
 addEventListener('dragleave',e=>{if(!e.relatedTarget)document.body.classList.remove('drag')});
-addEventListener('drop',e=>{e.preventDefault();document.body.classList.remove('drag');const f=e.dataTransfer&&e.dataTransfer.files[0];if(f){go('charts');importFile(f)}});
+addEventListener('drop',e=>{e.preventDefault();document.body.classList.remove('drag');const f=e.dataTransfer&&e.dataTransfer.files[0];if(f&&!$('#lsDlg').hidden){lsFiles(e.dataTransfer.files);return}if(f){go('charts');importFile(f)}});
 const loadScript=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>no(new Error('Couldn’t load the PDF reader. Check your connection.'));document.head.appendChild(s)});
 const CDN={pdf:'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/',tess:'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/',core:'https://cdn.jsdelivr.net/npm/tesseract.js-core@5.1.1'};
 const LOCAL={pdf:new URL('lib/',location.href).href,tess:new URL('lib/',location.href).href,core:new URL('lib/core',location.href).href};
 let PDFB=null,TB=null;
 async function loadLib(file,kind){for(const b of [LOCAL,CDN]){try{await loadScript(b[kind]+file);return b}catch(e){}}throw new Error('Couldn’t load the PDF reader. Check your connection and try again.')}
-async function pdfText(buf){
+async function pdfOpen(buf){
   if(!window.pdfjsLib){PDFB=await loadLib('pdf.min.js','pdf');pdfjsLib.GlobalWorkerOptions.workerSrc=PDFB.pdf+'pdf.worker.min.js'}
   let doc;try{doc=await pdfjsLib.getDocument({data:new Uint8Array(buf.slice(0)),isEvalSupported:false}).promise}
   catch(e){if(!window.pdfjsWorker)await loadScript((PDFB||CDN).pdf+'pdf.worker.min.js');doc=await pdfjsLib.getDocument({data:new Uint8Array(buf.slice(0)),isEvalSupported:false}).promise}
+  return doc}
+async function pdfText(buf){const doc=await pdfOpen(buf);
   const pages=[];for(let p=1;p<=doc.numPages;p++){const pg=await doc.getPage(p);const tc=await pg.getTextContent();
     const st=tc.styles||{};pages.push(tc.items.filter(i=>i.str&&i.str.trim()).map(i=>({s:i.str,x:i.transform[4],y:i.transform[5],w:i.width,h:Math.abs(i.transform[3])||Math.abs(i.transform[0])||10,mono:/mono|courier/i.test(((st[i.fontName]||{}).fontFamily||'')+' '+i.fontName)})))}
   let txt=pdfItemsToText(pages);
@@ -1259,15 +1289,18 @@ function ocrClean(t){return t.split('\n').map(L=>{
       if(classify(f)=='chords')return f}}
   if(classify(s)=='lyric')s=s.replace(/(^|\s)\|(?=\s|$)/g,'$1I');
   return s}).join('\n')}
-async function ocrPdf(doc){
-  toast('This PDF is pictures of pages, so I’m reading it like a scan. This takes a few seconds per page…',60000);
+async function ocrWorker(){
   if(!window.Tesseract)TB=await loadLib('tesseract.min.js','tess');TB=TB||CDN;
   let w;try{
     if(!ocrData){const r=await fetch(new URL('ocr/eng-traineddata-b64.txt',location.href));if(!r.ok)throw 0;const b=atob((await r.text()).trim()),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);ocrData=URL.createObjectURL(new Blob([u]))}
     const src=`const __u=${JSON.stringify(ocrData)},__f=self.fetch.bind(self);self.fetch=(u,o)=>String(u).endsWith('eng.traineddata.gz')?__f(__u):__f(u,o);importScripts(${JSON.stringify(TB.tess+'worker.min.js')});`;
     w=await Tesseract.createWorker('eng',1,{workerPath:URL.createObjectURL(new Blob([src],{type:'application/javascript'})),workerBlobURL:false,corePath:TB.core,langPath:'https://ocr.local',gzip:true,cacheMethod:'none'})}
-  catch(e){throw new Error('Couldn’t start the scan reader. Copy the song text from the website and use Paste instead.')}
+  catch(e){throw new Error('Couldn’t start the scan reader. Paste the text instead.')}
   try{await w.setParameters({tessedit_pageseg_mode:'4'})}catch(e){}
+  return w}
+async function ocrPdf(doc){
+  toast('This PDF is pictures of pages, so I’m reading it like a scan. This takes a few seconds per page…',60000);
+  const w=await ocrWorker();
   const pages=[];
   try{for(let p=1;p<=doc.numPages;p++){toast('Reading page '+p+' of '+doc.numPages+'…',60000);
     const pg=await doc.getPage(p),vp=pg.getViewport({scale:2.2}),cv=document.createElement('canvas');cv.width=vp.width;cv.height=vp.height;
@@ -1402,7 +1435,7 @@ function enterSets(){renderSetList();if(SE&&getSet(SE.id))renderSetEd();else{con
 function openSet(id){const x=getSet(id);if(!x)return showSetEmpty();SE=JSON.parse(JSON.stringify(x));document.body.classList.add('setopen');renderSetEd();renderSetList()}
 function showSetEmpty(){SE=null;$('#setEd').hidden=true;$('#setEmpty').hidden=false;document.body.classList.remove('setopen');renderSetList()}
 function renderSetEd(){$('#setEmpty').hidden=true;$('#setEd').hidden=false;const ae=document.activeElement;const ro=isBandSet(getSet(SE.id));
-  $('#setEd').classList.toggle('ro',ro);$('#sRo').hidden=!ro;$('#sTitle').readOnly=ro;$('#sDate').disabled=ro;$('#sNotes').readOnly=ro;
+  $('#setEd').classList.toggle('ro',ro);$('#sRo').hidden=!ro;$('#sFromRow').hidden=ro;$('#sTitle').readOnly=ro;$('#sDate').disabled=ro;$('#sNotes').readOnly=ro;
   if(ae!==$('#sTitle'))$('#sTitle').value=SE.title;$('#sDate').value=SE.date;if(ae!==$('#sNotes'))$('#sNotes').value=SE.notes;
   $('#sMeta').textContent=SE.items.length+' song'+(SE.items.length==1?'':'s');
   $('#items').innerHTML=SE.items.map((it,i)=>{const c=iSong(it),k=itemKey(it),ph=!c&&!it.id;return`<li class="item${ph?' ph':''}" data-i="${i}"><span class="inum">${i+1}</span><div><button class="ititle" data-act="play" title="Play the set from here">${esc(iTitle(it))}</button>${ph?'<span class="phtag">Title only · no chart</span>':''}<input class="inote" data-act="note" value="${esc(it.note)}" placeholder="Note, e.g. keys only on verse 1" aria-label="Note for song ${i+1}"></div><div class="ictl"><select data-act="key" aria-label="Key for song ${i+1}">${c?'':`<option value=""${k==null?' selected':''}>Key —</option>`}${KEYS.map((n,j)=>`<option value="${j}"${j==k?' selected':''}>${n}</option>`).join('')}${c&&singers(c.singers).length?`<optgroup label="Singer keys">${singers(c.singers).map(x=>`<option value="${x.k}">${KEYS[x.k]} · ${esc(x.n)}</option>`).join('')}</optgroup>`:''}</select><button class="ib" data-act="up" aria-label="Move up"${i?'':' disabled'}>↑</button><button class="ib" data-act="dn" aria-label="Move down"${i<SE.items.length-1?'':' disabled'}>↓</button><button class="ib" data-act="rm" aria-label="Remove from set">✕</button></div></li>`}).join('')||'<li class="hint">No songs yet. Search below to add them in order. A song that isn’t in the library can go in by its title.</li>';
@@ -2016,6 +2049,200 @@ let WL=null;
 async function wlOn(){if(!('wakeLock' in navigator)||document.visibilityState!='visible'||!document.body.classList.contains('stage'))return;try{WL=await navigator.wakeLock.request('screen');WL.addEventListener('release',()=>{WL=null})}catch(e){}}
 function wlOff(){try{WL&&WL.release()}catch(e){}WL=null}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState=='visible'&&!WL)wlOn()});
+
+/* ---------- build a set list from text, a file or a photo ----------
+   This block (down to "end of shared list reader") is the same in MSP Musician and MSP Vocalist. Change it in both. */
+const LS_MAX=60;
+// one spelling for comparing titles: no accents, punctuation or case, and the usual hymn-book differences ironed out
+const lsFold=t=>String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/['’‘`´]/g,'').replace(/&/g,' and ').replace(/\bsaviour/g,'savior').replace(/\bpsalms\b/g,'psalm').replace(/\boh\b/g,'o').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+function lsLev(a,b){if(a===b)return 0;let p=Array.from({length:b.length+1},(_,i)=>i);for(let i=1;i<=a.length;i++){const c=[i];for(let j=1;j<=b.length;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[b.length]}
+const lsWords=s=>s?s.split(' ').length:0;
+// how well a line matches a song title: 0.97+ is the same title, 0.8+ is close enough to pick but worth a look
+function lsScore(line,title){const a=lsFold(line);if(!a)return 0;
+ const names=[[lsFold(title),1]],m=String(title).match(/^(.*?)\s*\(([^)]+)\)\s*$/);
+ if(m){names.push([lsFold(m[1]),.97]);if(lsWords(lsFold(m[2]))>1)names.push([lsFold(m[2]),.97])}
+ let best=0;for(const[n,w]of names){if(!n)continue;let s;
+  if(a===n)s=1;
+  else{const r=Math.min(a.length,n.length)/Math.max(a.length,n.length),lv=1-lsLev(a,n)/Math.max(a.length,n.length);s=lv>=.8?Math.min(.95,lv):lv*.8;
+   if((' '+n+' ').includes(' '+a+' '))s=Math.max(s,lsWords(a)>2||r>=.5?.8+.1*r:.6);
+   else if((' '+a+' ').includes(' '+n+' '))s=Math.max(s,r>=.65&&lsWords(n)>1?.8+.1*r:.5+.2*r)}
+  best=Math.max(best,s*w)}
+ return best}
+// songs: [{title,full,own}] best first; a song with its words or chart, then the person's own version, wins a tie
+function lsRank(line,songs){return songs.map((s,i)=>({i,s:lsScore(line,s.title)})).filter(x=>x.s>=.5).sort((x,y)=>Math.abs(y.s-x.s)>.001?y.s-x.s:(songs[y.i].full-songs[x.i].full)||(songs[y.i].own-songs[x.i].own)).slice(0,5)}
+const LS_K='([A-G])\\s?([#b♯♭]?)\\s*(m(?:in(?:or)?)?(?![a-z])|maj(?:or)?(?![a-z])|minor|major)?(?![\\w#♯♭])';
+const lsKeyOf=m=>{const pc={C:0,D:2,E:4,F:5,G:7,A:9,B:11}[m[1].toUpperCase()]+(/[#♯]/.test(m[2])?1:/[b♭]/i.test(m[2])?-1:0);return{pc:(pc+12)%12,minor:/^m(?!aj)/i.test(m[3]||'')}};
+const LS_MORE='(?:\\s*(?:[-–>→/]|to)\\s*[A-G][#b♯♭]?m?(?![\\w#♯♭]))*';// a key change such as G → A: keep the first key
+const LS_KEYS=[new RegExp('[(\\[]?\\s*(?<![\\p{L}])key\\s*(?:of|is|:|=|-)?\\s*'+LS_K+'\\s*[)\\]]?','iu'),
+ new RegExp('[(\\[]\\s*(?:in\\s+)?'+LS_K+LS_MORE+'\\s*[)\\]]'),
+ new RegExp('(?:\\s*[-–—|:,\\t]\\s*|\\s{2,}|\\s/\\s)(?:in\\s+)?'+LS_K+LS_MORE+'(?=\\s*$|\\s+[-–—|]|\\t|\\s*,|\\s{2,}|\\s*\\()'),
+ new RegExp('\\s+in\\s+'+LS_K+LS_MORE+'\\s*$')];
+function lsTakeKey(s){for(const re of LS_KEYS){const m=s.match(re);if(m&&(m.index>0||m[0].length===s.length))return{key:lsKeyOf(m),rest:(s.slice(0,m.index)+'   '+s.slice(m.index+m[0].length))}}
+ // a key on its own at the end, "Way Maker E". Not a plain "A", and not the "Am" in "I Am"
+ const m=s.match(new RegExp('\\s'+LS_K+'\\s*$'));if(m&&!/^A$/.test(m[0].trim())&&!/\bI\s+Am$/i.test(s.trim()))return{key:lsKeyOf(m),rest:s.slice(0,m.index)};
+ return null}
+const LS_SEC='(?:call to worship|opening|prelude|praise and worship|praise (?:&|n) worship|praise|worship|offering|offertory|communion|altar call|special(?: item| music)?|ministration|ministry|closing|benediction|prayer|sermon|message|word|welcome|announcements?|intermission|interlude|encore|(?:first|second|third|fast|slow) set|set \\d)';
+const LS_SECT=new RegExp('^'+LS_SEC+'(?:\\s+(?:songs?|set|hymns?|medley|time))?\\s*:?$','i');
+const LS_WHO=/^(?:(?:worship|song|praise|band|choir)\s+)?(?:leaders?|led by|team|band|singers?|vocals?|vocalists?|drums?|keys|bass|guitars?|piano|sound|time|venue|theme|scripture|date|bpm|tempo)\s*[:\-–]\s*\S/i;
+const LS_HEAD=/\b(?:set ?-?list|song ?-?list|service|rehearsal|programme|program|line-?up|running order|order of)\b|^(?:sun|mon|tues|wednes|thurs|fri|satur)day\b|^(?:songs?|list|songs? for\b.*)\s*:?$/i;
+const LS_MON='(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\\.?',LS_DAY='(?:(?:sun|mon|tue|wed|thu|fri|sat)[a-z]*\\.?,?\\s+)?';
+// finds a date in a heading: {iso, rest (the heading without it)}
+function lsDate(s,now=new Date()){let y,mo,d,m;const near=(mo,d)=>{let b=null;for(const Y of[-1,0,1]){const t=new Date(now.getFullYear()+Y,mo-1,d);if(!b||Math.abs(t-now)<Math.abs(b-now))b=t}return b.getFullYear()};
+ const mi=x=>'janfebmaraprmayjunjulaugsepoctnovdec'.indexOf(x.toLowerCase().slice(0,3))/3+1,yr=v=>v?(+v<100?2000+ +v:+v):0;
+ if(m=s.match(/\b(20\d\d)-(\d\d?)-(\d\d?)\b/))[y,mo,d]=[+m[1],+m[2],+m[3]];
+ else if(m=s.match(new RegExp(LS_DAY+'\\b(\\d{1,2})[/.-](\\d{1,2})[/.-](\\d{4}|\\d{2})\\b','i'))){y=yr(m[3]);const a=+m[1],b=+m[2];
+  // 5/12 or 12/5? Use the only one that works, then the one that falls on a Sunday, then day first
+  const sun=(M,D)=>new Date(y,M-1,D).getDay()===0;[d,mo]=b>12?[b,a]:a>12?[a,b]:!sun(b,a)&&sun(a,b)?[b,a]:[a,b]}
+ else if(m=s.match(new RegExp(LS_DAY+'\\b(\\d{1,2})(?:st|nd|rd|th)?\\s+(?:of\\s+)?'+LS_MON+'(?![a-z])(?:,?\\s*(20\\d\\d))?','i')))[d,mo,y]=[+m[1],mi(m[2]),+m[3]||0];
+ else if(m=s.match(new RegExp(LS_DAY+'\\b'+LS_MON+'\\s+(\\d{1,2})(?:st|nd|rd|th)?(?!\\d)(?:,?\\s*(20\\d\\d))?','i')))[mo,d,y]=[mi(m[1]),+m[2],+m[3]||0];
+ else return null;
+ if(mo<1||mo>12||d<1||d>31)return null;y=y||near(mo,d);if(new Date(y,mo-1,d).getDate()!==d)return null;
+ const tidy=t=>t.replace(/^[\s\-–—:,|·()]+|[\s\-–—:,|·()]+$/g,'');
+ return{iso:`${y}-${String(mo).padStart(2,'0')}-${String(d).padStart(2,'0')}`,rest:[s.slice(0,m.index),s.slice(m.index+m[0].length)].map(tidy).filter(Boolean).join(' ')}}
+const lsBest=(t,songs)=>{let b=0;for(const s of songs){const v=lsScore(t,s.title);if(v>b)b=v}return b};
+const lsTrim=t=>t.replace(/^[\s\-–—|:,;/]+|[\s\-–—|:,;/]+$/g,'').replace(/\s+/g,' ');
+// one line of the list -> {title,key,note,artist}
+function lsLine(raw,songs){const notes=[];let s=raw.trim(),key=null,artist='';const done=t=>({title:lsTrim(t).slice(0,120),key,artist,note:notes.map(lsTrim).filter(Boolean).join(' · ').slice(0,200)});
+ if(lsBest(s,songs)>=.97)return done(s);
+ let m=s.match(new RegExp('^('+LS_SEC+'(?:\\s+(?:songs?|hymns?))?)\\s*:\\s*(\\S.*)$','i'));if(m){notes.push(m[1]);s=m[2]}
+ s=s.replace(/[(\[]?\s*\bccli\s*(?:song)?\s*(?:#|no\.?|:)?\s*\d+\s*[)\]]?/i,'   ');
+ s=s.replace(/[(\[]?\s*\b(\d{2,3})\s*bpm\b\s*[)\]]?/i,(_,n)=>{notes.push(n+' bpm');return'   '});
+ const k=lsBest(lsTrim(s),songs)>=.97?null:lsTakeKey(s);if(k){key=k.key;s=k.rest}
+ s=s.replace(/[\s\-–—|:,;/]+$/,'').replace(/^[\s\-–—|:,;/]+/,'');
+ if(!s)return done('');
+ const full=lsBest(lsTrim(s),songs);if(full>=.97)return done(s);
+ // "Amazing Grace - John Newton", "Communion - Amazing Grace", "Amazing Grace by John Newton", "Amazing Grace (Marcia)"
+ const parts=s.split(/\s+[-–—|]\s+|\t|\s{3,}/).map(lsTrim).filter(Boolean);let best=null;const tryT=(t,rest,w,who)=>{const v=lsBest(t,songs)*w;if(v>=.8&&v>full&&(!best||v>best.v))best={v,t,rest,who}};
+ if(parts.length>1)parts.forEach((p,i)=>tryT(p,parts.filter((_,j)=>j!==i),1));
+ const by=s.match(/^(.+?)\s+by\s+(.+)$/i);if(by)tryT(lsTrim(by[1]),[by[2]],1);
+ const pr=s.match(/^(.+?)\s*[(\[]([^)\]]+)[)\]]\s*$/);if(pr)tryT(lsTrim(pr[1]),[pr[2]],.99,1);
+ if(best){notes.push(...best.rest);return{...done(best.t),chk:!!best.who}}
+ if(parts.length>1){notes.push(...parts.slice(1));return done(parts[0])}
+ if(by&&/^\p{Lu}/u.test(by[2])&&lsWords(by[1])>1){artist=lsTrim(by[2]);return done(by[1])}
+ return done(s)}
+// several songs on one line: "1. A 2. B 3. C", or "A, B, C" where the pieces are songs (without breaking up "Holy, Holy, Holy")
+function lsSplit(line,only,songs){
+ const nums=[...line.matchAll(/(?:^|\s)(\d{1,2})\s*[.)]\s+(?=\D)/g)];if(nums.length>1&&nums.every((m,i)=>!i||+m[1]===+nums[i-1][1]+1))return nums.map((m,i)=>line.slice(m.index,nums[i+1]?.index)).map(x=>x.trim());
+ if(!/[,;]/.test(line)||lsBest(lsLine(line,songs).title,songs)>=.8)return[line];
+ const p=line.split(/\s*;\s*|\s*,\s+/).filter(Boolean),out=[];let hit=0;
+ for(let i=0;i<p.length;){let n=1,b=0;for(let j=Math.min(4,p.length-i);j>0;j--){const v=lsBest(lsLine(p.slice(i,i+j).join(', '),songs).title,songs);if(v>=.8&&v>b){b=v;n=j}}if(b)hit++;
+  const one=p.slice(i,i+n).join(', ');if(!b&&out.length&&new RegExp('^'+LS_K+'$').test(one))out[out.length-1]+=' - '+one;else out.push(one);i+=n}
+ return hit>1||(only&&out.length>1)?out:[line]}
+// the whole list -> {heads:[...heading lines], items:[{title,key,note,artist,skip}]}
+function lsParse(text,songs){
+ let L=String(text||'').replace(/\r\n?/g,'\n').replace(/[\u200b-\u200f\u202a-\u202e\u2060-\u2069\ufeff\ufe0f\u20e3]/g,'').replace(/[\u00a0\u202f\u2007]/g,' ').split('\n')
+  .map(l=>l.replace(/^\s*\[?\d{1,4}[\/.-]\d{1,2}[\/.-]\d{2,4},?\s+\d{1,2}:\d{2}(?::\d{2})?\s*(?:[ap]\.?\s?m\.?)?\]?\s*(?:-\s*)?[^:]{1,40}:\s*/i,'').replace(/https?:\/\/\S+/g,'').replace(/(^|[\s(])[*_~]+(?=\S)|(\S)[*_~]+(?=$|[\s).,:-])/g,'$1$2').replace(/\s+$/,''))
+  .filter(l=>/[\p{L}\p{N}]/u.test(l)&&!/^\s*(?:sent from my\b.*|<media omitted>|page \d+.*)$/i.test(l));
+ if(/^\W*(?:#\W+|no\W+)?(?:songs?|title|song title)\s*(?:\t|\s-\s|\||\s{2,})/i.test(L[0]||''))L.shift();// a table's heading row
+ L=L.flatMap(l=>lsSplit(l,L.length===1,songs));
+ const rows=[];let last=0;
+ for(const l of L){let t=l.trim(),mark=false,m;const ind=/^\s{2,}|^\t/.test(l);
+  if(m=t.match(/^#?\s*\(?(\d{1,2})\s*[.):\]]+(?:\s+|(?=[^\d\s]))(.+)$/)||t.match(/^#?(\d{1,2})\s*[-–—]\s*(?=[^\d\s])(.+)$/)||t.match(/^(\d{1,2})\s*,\s+(.+)$/)){mark=true;last=+m[1];t=m[2]}
+  else if(m=t.match(/^[lI|]\s*[.)]\s+(.+)$/)){mark=true;last=1;t=m[1]}
+  else if((m=t.match(/^(\d{1,2})\s+(?=["'“‘(]?\p{L})(.+)$/u))&&+m[1]===last+1&&!(rows.length===0&&lsDate(t))){mark=true;last=+m[1];t=m[2]}
+  if(m=t.match(/^(?:\[[ xX]?\]|[-–—•*·▪◦●○►▶➤✓✔☐☑+>]+)\s*(.+)$/)){mark=true;t=m[1]}
+  rows.push({t,mark,ind})}
+ const listy=rows.filter(r=>r.mark).length>1,first=listy?rows.findIndex(r=>r.mark):-1,heads=[],items=[];
+ rows.forEach((r,i)=>{const exact=lsBest(r.t,songs)>=.93,lead=!items.length;
+  if(!r.mark&&!exact){
+   if(lead&&(i<first&&lsBest(lsLine(r.t,songs).title,songs)<.8||lsDate(r.t)||LS_HEAD.test(r.t)||LS_WHO.test(r.t))){heads.push(r.t);return}
+   if(lead&&/:$/.test(r.t)){heads.push(r.t.replace(/\s*:$/,''));return}
+   const p=items[items.length-1];
+   if(p&&!p.key&&new RegExp('^\\(?(?:key\\s*(?:of|:)?\\s*)?'+LS_K+'\\)?$').test(r.t)){p.key=lsKeyOf(r.t.match(new RegExp(LS_K+'\\)?$')));return}
+   if(p&&listy&&r.ind&&lsBest(lsLine(r.t,songs).title,songs)<.8){p.note=[p.note,r.t].filter(Boolean).join(' · ').slice(0,200);return}
+   if(LS_SECT.test(r.t)||LS_WHO.test(r.t)||/:$/.test(r.t)){items.push({title:lsTrim(r.t).slice(0,120),key:null,note:'',artist:'',skip:true});return}}
+  const x=lsLine(r.t,songs);if(x.title&&/\p{L}|\d{2}/u.test(x.title))items.push(x)});
+ // "Goodness of God A": only trust a bare A when the rest of the list ends in keys too
+ if(items.filter(x=>x.key).length>=Math.max(2,items.length/2))for(const x of items)if(!x.key&&/\S\s+A$/.test(x.title)&&lsBest(x.title,songs)<.97){x.key={pc:9,minor:false};x.title=x.title.replace(/\s+A$/,'')}
+ return{heads,items}}
+/* reading files */
+async function lsTextFile(f){const u=new Uint8Array(await f.arrayBuffer());let t;
+ if(u[0]===0xff&&u[1]===0xfe)t=new TextDecoder('utf-16le').decode(u);else if(u[0]===0xfe&&u[1]===0xff)t=new TextDecoder('utf-16be').decode(u);
+ else{if(u.subarray(0,4000).includes(0))throw new Error('Can’t read “'+f.name+'”. Use a text file, a PDF or a picture, or copy the list and paste it.');
+  try{t=new TextDecoder('utf-8',{fatal:true}).decode(u)}catch(e){t=new TextDecoder('windows-1252').decode(u)}}
+ if(/^\s*\{\\rtf/.test(t))throw new Error('Can’t read “'+f.name+'”. Copy the list from it and paste it instead.');
+ if(/\.csv$/i.test(f.name))t=t.split(/\r?\n/).map(l=>[...l.matchAll(/(?:^|,)(?:"((?:[^"]|"")*)"|([^,]*))/g)].map(m=>(m[1]!=null?m[1].replace(/""/g,'"'):m[2]).trim()).filter(Boolean).join('\t')).join('\n');
+ return t}
+// pieces of text with positions (y down the page) -> lines, keeping wide gaps so a key column stays apart from the title
+function lsLines(items){items=items.filter(i=>i.s.trim()).sort((a,b)=>a.y-b.y);const rows=[];
+ for(const it of items){const L=rows.find(r=>r.every(o=>Math.abs(o.y-it.y)<Math.min(o.h,it.h)*.55&&(it.x>=o.x+o.w-2||it.x+it.w<=o.x+2)));if(L)L.push(it);else rows.push([it])}
+ return rows.map(r=>{r.sort((a,b)=>a.x-b.x);let t='',end=0;for(const i of r){const g=i.x-end;t+=(t?g>i.h*1.5?'   ':g>i.h*.12?' ':'':'')+i.s;end=i.x+i.w}return t})}
+// photo -> an evenly lit grey picture for the scan reader (shadows taken out, dark-mode screenshots turned to dark on light)
+async function lsPhoto(f){const im=new Image(),u=URL.createObjectURL(f);try{im.src=u;await im.decode()}catch(e){throw new Error('Can’t open “'+f.name+'”. Try a JPEG or PNG picture, or a screenshot of it.')}finally{setTimeout(()=>URL.revokeObjectURL(u),1000)}
+ const big=Math.max(im.naturalWidth,im.naturalHeight),k=Math.min(2400/big,im.naturalWidth<1000?2:1),W=Math.round(im.naturalWidth*k),H=Math.round(im.naturalHeight*k);
+ const mk=(w,h)=>{const c=document.createElement('canvas');c.width=Math.max(1,w);c.height=Math.max(1,h);return c};
+ const cv=mk(W,H),x=cv.getContext('2d',{willReadFrequently:true});x.fillStyle='#fff';x.fillRect(0,0,W,H);x.imageSmoothingQuality='high';x.drawImage(im,0,0,W,H);
+ const id=x.getImageData(0,0,W,H),p=id.data,g=new Uint8Array(W*H);let sum=0;for(let i=0;i<g.length;i++)sum+=g[i]=(p[i*4]*77+p[i*4+1]*150+p[i*4+2]*29)>>8;
+ if(sum/g.length<110)for(let i=0;i<g.length;i++)g[i]=255-g[i];
+ // paper brightness: the bright end of each block, smoothed between blocks
+ const B=Math.max(24,Math.round(Math.max(W,H)/32)),bw=Math.ceil(W/B),bh=Math.ceil(H/B),bg=new Float32Array(bw*bh);
+ for(let by=0;by<bh;by++)for(let bx=0;bx<bw;bx++){const hs=new Uint32Array(256);let n=0;for(let y=by*B;y<Math.min(H,by*B+B);y+=2)for(let X=bx*B;X<Math.min(W,bx*B+B);X+=2){hs[g[y*W+X]]++;n++}let c=0,v=255;for(;v>0;v--){c+=hs[v];if(c>=n*.15)break}bg[by*bw+bx]=Math.max(40,v)}
+ for(let y=0;y<H;y++){const fy=Math.min(bh-1,Math.max(0,y/B-.5)),y0=fy|0,y1=Math.min(bh-1,y0+1),ty=fy-y0;for(let X=0;X<W;X++){const fx=Math.min(bw-1,Math.max(0,X/B-.5)),x0=fx|0,x1=Math.min(bw-1,x0+1),tx=fx-x0;
+  const b=(bg[y0*bw+x0]*(1-tx)+bg[y0*bw+x1]*tx)*(1-ty)+(bg[y1*bw+x0]*(1-tx)+bg[y1*bw+x1]*tx)*ty,i=y*W+X,v=Math.min(255,g[i]/b*262);p[i*4]=p[i*4+1]=p[i*4+2]=v}}
+ x.putImageData(id,0,0);return cv}
+const lsOcr=data=>lsLines((data.lines||[]).map(l=>{const ws=(l.words||[]).filter(w=>w.text.trim()&&(w.confidence??100)>=20),h=l.bbox.y1-l.bbox.y0;let t='',end=0;for(const w of ws){t+=(t?w.bbox.x0-end>h*1.5?'   ':' ':'')+w.text;end=w.bbox.x1}
+  const cf=ws.reduce((a,w)=>a+(w.confidence??100),0)/(ws.length||1);return{s:cf>=35?t:'',x:l.bbox.x0,y:(l.bbox.y0+l.bbox.y1)/2,w:l.bbox.x1-l.bbox.x0,h}}))
+ .map(t=>t.replace(/^(\d{1,2})\s?\.\s?0(?=\s+[A-Z])/,'$1. O').replace(/^0(?=\s+[A-Z])/,'O').replace(/([-–—]\s*)([€680])(?=\s*$)/,(_,d,c)=>d+{'€':'E',6:'G',8:'B',0:'D'}[c]).replace(/^[e¢«©°»o]\s+(?=[A-Z0-9])/,'• ').replace(/\s+[|_~=]+$/,'')).filter(t=>/\p{L}{2}|^[A-G][#b♭]?m?$/u.test(t));
+async function lsRead(f,say,app){let w=null;const ocr=async cv=>{if(!w){w=await app.worker();try{await w.setParameters({tessedit_pageseg_mode:'6'})}catch(e){}/* one block of text: keeps a column of single-letter keys */}return lsOcr((await w.recognize(cv)).data)};
+ try{let out=[];
+  if(/^image\//.test(f.type)||/\.(jpe?g|png|webp|heic|heif|gif|bmp)$/i.test(f.name)){say('Reading the picture… this takes a few seconds.');out=await ocr(await lsPhoto(f))}
+  else if(/pdf$/i.test(f.type)||/\.pdf$/i.test(f.name)){say('Opening the PDF…');const doc=await app.pdf(await f.arrayBuffer()),n=Math.min(doc.numPages,10);
+   for(let p=1;p<=n;p++){const pg=await doc.getPage(p),vp=pg.getViewport({scale:1}),tc=await pg.getTextContent();out.push(...lsLines(tc.items.filter(i=>i.str&&i.str.trim()).map(i=>{const h=Math.abs(i.transform[3])||10;return{s:i.str,x:i.transform[4],y:vp.height-i.transform[5]-h/2,w:i.width,h}})))}
+   if(out.join('').replace(/\s/g,'').length<10){out=[];for(let p=1;p<=n;p++){say(`Reading page ${p} of ${n}…`);const pg=await doc.getPage(p),vp=pg.getViewport({scale:2.2}),cv=document.createElement('canvas');cv.width=vp.width;cv.height=vp.height;await pg.render({canvasContext:cv.getContext('2d'),viewport:vp}).promise;out.push(...await ocr(cv))}}}
+  else return await lsTextFile(f);
+  if(!out.length)throw new Error('Couldn’t find any words in “'+f.name+'”. Try a closer, straighter photo in good light, or type the list.');
+  return out.join('\n')}
+ finally{if(w)try{await w.terminate()}catch(e){}}}
+/* the two steps on screen: 1 the list as text, 2 check each song */
+let lsR=[],lsSongs=[],lsBusy=0;
+const lsSay=(t,bad)=>{const e=$('#lsMsg');e.textContent=t||'';e.classList.toggle('bad',!!bad)};
+function lsStep(n){$('#lsS1').hidden=n!==1;$('#lsS2').hidden=n!==2}
+function lsOpenList(){lsBusy++;lsR=[];$('#lsText').value='';lsSay('');lsWait(false);lsStep(1);$('#lsCamL').hidden=!matchMedia('(pointer:coarse)').matches}
+function lsWait(on){$('#lsNext').disabled=on;$$('.lsfile').forEach(i=>{i.disabled=on;i.parentElement.classList.toggle('off',on)})}
+async function lsFiles(files){files=[...files];if(!files.length||$('#lsNext').disabled)return;const me=++lsBusy,had=$('#lsText').value.trim();lsWait(true);let bad='';
+ for(const f of files){try{const t=await lsRead(f,m=>{if(me===lsBusy)lsSay(m)},lsApp);if(me!==lsBusy)return;const e=$('#lsText');e.value=(e.value.trim()?e.value.trimEnd()+'\n':'')+t.trim()}
+  catch(e){if(me!==lsBusy)return;bad=e&&e.message||'Couldn’t read “'+f.name+'”.'}}
+ lsWait(false);lsSay(bad,true);if(!bad&&!had)lsFind()}
+function lsAuto(r){r.c=lsRank(r.title,lsSongs);r.pick=r.c[0]&&r.c[0].s>=.8?r.c[0].i:'new'}
+function lsFind(){lsSongs=lsApp.songs();const p=lsParse($('#lsText').value,lsSongs);if(!p.items.length){lsSay('No songs found in that list. Put one song on each line.',true);lsStep(1);return}
+ const room=lsApp.room();lsR=p.items.slice(0,room);for(const r of lsR){r.read=r.title;r.kv=r.key?lsApp.keyVal(r.key):'';lsAuto(r);if(r.skip)r.pick='skip'}
+ lsApp.heads(p.heads);lsSay('');$('#lsCut').textContent=p.items.length>room?`Only the first ${room} songs are shown. A set list can hold ${LS_MAX}.`:'';lsStep(2);lsDraw()}
+function lsRowState(r){if(r.pick==='skip')return['skip','Left out'];if(r.pick==='new')return['new','New song, title only'];const c=r.c.find(x=>x.i===r.pick);return c&&c.s>=.93&&!r.chk?['ok','In the app']:['chk','Check this one']}
+function lsDraw(){$('#lsRows').innerHTML=lsR.map((r,i)=>{const[st,lab]=lsRowState(r),n=lsR.slice(0,i+1).filter(x=>x.pick!=='skip').length;
+  return`<li class="lsrow ${st}" data-i="${i}"><span class="lsn">${st==='skip'?'–':n}</span><div class="lsm"><input class="lst" value="${esc(r.title)}" maxlength="120" aria-label="Title on line ${i+1}"><select class="lsp" aria-label="Song for ${esc(r.title)}">`+
+   r.c.map(c=>`<option value="${c.i}"${c.i===r.pick?' selected':''}>${esc(lsSongs[c.i].title)}${lsSongs[c.i].sub?' · '+esc(lsSongs[c.i].sub):''}</option>`).join('')+
+   `<option value="new"${r.pick==='new'?' selected':''}>+ New song: ${esc(r.title)}</option><option value="skip"${r.pick==='skip'?' selected':''}>Leave out</option></select><span class="lsb">${lab}</span>${r.note&&lsApp.notes?`<span class="lsnote">Note: ${esc(r.note)}</span>`:''}</div>`+
+   `<select class="lsk" aria-label="Key for ${esc(r.title)}"><option value="">Key</option>${lsApp.keys.map(([v,t])=>`<option value="${esc(v)}"${String(v)===String(r.kv)?' selected':''}>${esc(t)}</option>`).join('')}</select></li>`}).join('');
+ const c={ok:0,chk:0,new:0,skip:0};lsR.forEach(r=>c[lsRowState(r)[0]]++);const n=lsR.length-c.skip;
+ $('#lsSum').textContent=`${n} song${n===1?'':'s'}: `+[c.ok&&c.ok+' in the app',c.chk&&c.chk+' to check',c.new&&c.new+' new',c.skip&&c.skip+' left out'].filter(Boolean).join(', ')+'.';$('#lsGo').disabled=!n}
+$('#lsRows').addEventListener('change',e=>{const r=lsR[+e.target.closest('[data-i]').dataset.i],v=e.target.value;
+ if(e.target.matches('.lst')){r.title=v.trim()||r.read;r.chk=false;lsAuto(r)}else if(e.target.matches('.lsp'))r.pick=v==='new'||v==='skip'?v:+v;else{r.kv=v;return}lsDraw()});
+$('#lsRows').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('.lst')){e.preventDefault();e.target.blur()}});
+$$('.lsfile').forEach(i=>i.addEventListener('change',e=>{const f=[...e.target.files];e.target.value='';lsFiles(f)}));
+$('#lsText').addEventListener('paste',e=>{const f=[...(e.clipboardData?.files||[])].filter(x=>/^image\//.test(x.type));if(f.length&&!e.clipboardData.getData('text/plain')){e.preventDefault();lsFiles(f)}});
+$('#lsNext').onclick=lsFind;$('#lsBack').onclick=()=>lsStep(1);
+$('#lsGo').onclick=async()=>{const b=$('#lsGo');b.disabled=true;try{await lsApp.make(lsR.filter(r=>r.pick!=='skip').map(r=>({...r,song:r.pick==='new'?null:lsSongs[r.pick]})))}finally{b.disabled=false}};
+/* ---------- end of shared list reader ---------- */
+const lsApp={notes:true,keys:KEYS.map((k,i)=>[i,k]),keyVal:k=>k.minor?md(k.pc+3):k.pc,pdf:pdfOpen,worker:ocrWorker,add:false,
+  songs:()=>all().map(c=>({ref:c,title:c.title,sub:[c.artist,!db&&!isBand(c)?'mine':''].filter(Boolean).join(' · '),full:c.text.trim()?1:0,own:isBand(c)?0:1})),
+  room:()=>LS_MAX-(lsApp.add&&SE?SE.items.length:0),
+  heads(h){let title='',date='';lsApp.extra=[];for(const x of h){const d=lsDate(x);if(d&&!date)date=d.iso;const t=(d?d.rest:x).trim();if(!t||/^(?:set ?-?list|song ?-?list|songs?|list)\s*:?$/i.test(t))continue;if(!title&&!LS_WHO.test(t))title=t.slice(0,120);else lsApp.extra.push(t)}
+    $('#lsName').value=title||'Sunday service';$('#lsDate').value=date||nextSunday()},
+  async make(rows){const items=[],made=[];
+    for(const r of rows){let c=r.song&&r.song.ref;const key=r.kv===''?null:+r.kv;
+      /* not in the app: save a normal song with only its title (and key), once even if the list repeats it */
+      if(!c)c=made.find(x=>lsFold(x.title)==lsFold(r.title));
+      if(!c){c={id:newId(),title:r.title,artist:r.artist||'',key:key??0,text:''};if(!await persist(c))return;made.push(c)}
+      items.push({id:c.id,key,note:[r.key&&r.key.minor&&key===lsApp.keyVal(r.key)?KEYS[r.key.pc]+'m':'',r.note].filter(Boolean).join(' · ').slice(0,200)})}
+    if(made.length)renderList();
+    const n=items.length,msg=`${n} song${n==1?'':'s'} added`+(made.length?`. ${made.length} new one${made.length==1?'':'s'} saved with just the title`:'');
+    if(lsApp.add){SE.items.push(...items);SE.notes=[SE.notes.trim(),...lsApp.extra].filter(Boolean).join('\n');renderSetEd();if(!await persistSetCopy(SE))return}
+    else{const x={id:newId(),title:$('#lsName').value.trim()||'Sunday service',date:$('#lsDate').value,notes:lsApp.extra.join('\n'),items};if(!await persistSet(x))return;openSet(x.id)}
+    lsClose();toast(msg,5000)}};
+function lsClose(){lsBusy++;$('#lsDlg').hidden=true}
+function lsStart(add){lsApp.add=add;if(lsApp.room()<1){toast('This set list is full ('+LS_MAX+' songs).');return}$('#lsT').textContent=add?'Add songs from a list':'Build a set list';$('#lsGo').textContent=add?'Add to set list':'Make set list';$('#lsMeta').hidden=add;lsOpenList();$('#lsDlg').hidden=false;if(!matchMedia('(pointer:coarse)').matches)$('#lsText').focus()}
+$('#sFrom').onclick=$('#sFrom2').onclick=()=>lsStart(false);$('#sFromAdd').onclick=()=>lsStart(true);$('#lsNo').onclick=lsClose;
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#lsDlg').hidden)lsClose()});
 
 /* ---------- share a set list ---------- */
 const setText=()=>{const L=[setHead(SE),''];SE.items.forEach((it,i)=>{const c=iSong(it),k=itemKey(it);L.push(`${i+1}. ${c?c.title:it.id?'(removed)':it.title}${k==null?'':' — '+KEYS[k]}`);if(it.note)L.push('   '+it.note)});if(SE.notes.trim())L.push('',SE.notes.trim());return L.join('\n')};
