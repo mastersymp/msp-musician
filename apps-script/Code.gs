@@ -12,6 +12,8 @@
 const SHEET_ID = '';
 // Most reports one device can send in an hour (stops accidental floods).
 const MAX_PER_HOUR = 5;
+// Most reports from everyone together in an hour (a sender can fake the device name).
+const MAX_ALL_PER_HOUR = 20;
 
 function doPost(e) {
   try {
@@ -25,7 +27,11 @@ function doPost(e) {
     const key = 'n_' + clip_(d.device || 'x', 80).replace(/\W/g, '');
     const n = +(cache.get(key) || 0);
     if (n >= MAX_PER_HOUR) return out_({ ok: false, error: 'too many reports, try later' });
+    const allKey = 'all_' + Utilities.formatDate(new Date(), 'GMT', 'yyyyMMddHH');
+    const total = +(cache.get(allKey) || 0);
+    if (total >= MAX_ALL_PER_HOUR) return out_({ ok: false, error: 'too many reports, try later' });
     cache.put(key, String(n + 1), 3600);
+    cache.put(allKey, String(total + 1), 3700);
 
     const where = clip_(d.where, 60) || 'Not given';
     const body = [
