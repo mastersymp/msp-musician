@@ -900,36 +900,20 @@
    "check": "Chords follow MSP's chord sheet (G, C, Am, D). Verse 3 uses Edmunds' original \"on the Word\" where the sheet had \"on his Word\". Send any fixes with Suggest a correction."
   },
   {
-   "id": "hymn-jesus-i-my-cross-have-taken",
-   "title": "Jesus, I My Cross Have Taken (I Will Follow Thee)",
-   "artist": "Henry F. Lyte (public domain)",
-   "key": 3,
-   "bandKey": null,
-   "bpm": "",
-   "time": "4/4",
-   "map": "V1, Refrain, V2, Refrain, V3, Refrain, V4, Refrain, V5, Refrain, V6, Refrain",
-   "notes": "Words: Henry F. Lyte, 1824. Music: FREETOWN, composer unknown, the version with the refrain at no. 558a in Redemption Songs (in E flat). Words only for now: we haven't been able to get the music, so there are no chords. For a version with chords, open \"Jesus, I My Cross Have Taken (Ellesdie)\". Public domain.",
-   "singers": "",
-   "link": "",
-   "ccli": "",
-   "text": "[Verse 1]\nJesus, I my cross have taken,\nAll to leave and follow Thee;\nDestitute, despised, forsaken,\nThou from hence my all shalt be.\n\n[Refrain]\nI will follow Thee, my Savior,\nThou didst shed Thy blood for me;\nAnd though all the world forsake Thee,\nBy Thy grace I'll follow Thee.\n\n[Verse 2]\nPerish every fond ambition,\nAll I've sought, or hoped, or known;\nYet how rich is my condition,\nGod and heaven are still my own!\n\n[Verse 3]\nLet the world despise and leave me,\nThey have left my Savior, too;\nHuman hearts and looks deceive me;\nThou art not, like man, untrue.\n\n[Verse 4]\nAnd while Thou shalt smile upon me,\nGod of wisdom, love, and might,\nFoes may hate and friends may shun me;\nShow Thy face, and all is bright.\n\n[Verse 5]\nMan may trouble and distress me,\n'Twill but drive me to Thy breast;\nLife with trials hard may press me,\nHeaven will bring me sweeter rest.\n\n[Verse 6]\nO 'tis not in grief to harm me\nWhile Thy love is left to me;\nO 'twere not in joy to charm me,\nWere that joy unmixed with Thee.\n",
-   "check": "Words only: chords still to be added."
-  },
-  {
    "id": "hymn-jesus-i-my-cross-have-taken-ellesdie",
    "title": "Jesus, I My Cross Have Taken (Ellesdie)",
    "artist": "Henry F. Lyte & Mozart melody (public domain)",
-   "key": 2,
+   "key": 7,
    "bandKey": null,
    "bpm": "",
    "time": "4/4",
    "map": "V1, V2, V3",
-   "notes": "Words: Henry F. Lyte, 1824. Music: ELLESDIE, attributed to W. A. Mozart, the version without a refrain at no. 558b in Redemption Songs. Public domain. Chords arranged for MSP Musician.",
+   "notes": "Words: Henry F. Lyte, 1824. Music: ELLESDIE, attributed to W. A. Mozart, the version without a refrain at no. 558b in Redemption Songs. Public domain. Chords simplified from a printed score.",
    "singers": "",
    "link": "",
    "ccli": "",
-   "text": "[Verse 1]\nD           G          D\nJesus, I my cross have taken,\nD                A7\nAll to leave and follow Thee;\nD            G          D\nDestitute, despised, forsaken,\nD         A7                 D\nThou from hence my all shalt be.\nD            G      D\nPerish every fond ambition,\nD                   A7\nAll I've sought, or hoped, or known;\nD               G     D\nYet how rich is my condition,\nD       A7                  D\nGod and heaven are still my own!\n\n[Verse 2]\nD               G         D\nLet the world despise and leave me,\nD                 A7\nThey have left my Savior, too;\nD                G       D\nHuman hearts and looks deceive me;\nD        A7               D\nThou art not, like man, untrue.\nD                    G      D\nAnd while Thou shalt smile upon me,\nD              A7\nGod of wisdom, love, and might,\nD                 G           D\nFoes may hate and friends may shun me;\nD        A7               D\nShow Thy face, and all is bright.\n\n[Verse 3]\nD               G      D\nMan may trouble and distress me,\nD                   A7\n'Twill but drive me to Thy breast;\nD                G        D\nLife with trials hard may press me,\nD           A7               D\nHeaven will bring me sweeter rest.\nD             G        D\nO 'tis not in grief to harm me\nD                 A7\nWhile Thy love is left to me;\nD               G      D\nO 'twere not in joy to charm me,\nD         A7               D\nWere that joy unmixed with Thee.\n",
-   "check": "The chords are MSP Musician's own arrangement of this hymn tune and haven't been checked against a hymnal yet: play it through once. Send any fixes with Suggest a correction."
+   "text": "[Verse 1]\nG           G/D   D7   G\nJesus, I my cross have taken,\nD                D7 G   D\nAll to leave and follow Thee;\nG            G/D     D7 G\nDestitute, despised, forsaken,\nD    A7   D7       G/D D7    G\nThou from hence my all shalt be.\nD      D7    G/D    D7\nPerish every fond ambition,\nG                   D7     G  D\nAll I've sought, or hoped, or known;\nG               G/D D7 G\nYet how rich is my condition,\nD   A7  D7         G/D   D7 G\nGod and heaven are still my own!\n\n[Verse 2]\nG               G/D   D7  G\nLet the world despise and leave me,\nD                 D7 G    D\nThey have left my Savior, too;\nG                G/D   D7 G\nHuman hearts and looks deceive me;\nD    A7  D7        G/D  D7 G\nThou art not, like man, untrue.\nD         D7         G/D     D7\nAnd while Thou shalt smile upon me,\nG              D7    G   D\nGod of wisdom, love, and might,\nG                 G/D     D7  G\nFoes may hate and friends may shun me;\nD    A7  D7        G/D D7 G\nShow Thy face, and all is bright.\n\n[Verse 3]\nG               G/D D7 G\nMan may trouble and distress me,\nD                   D7 G   D\n'Twill but drive me to Thy breast;\nG                G/D  D7  G\nLife with trials hard may press me,\nD      A7   D7       G/D  D7 G\nHeaven will bring me sweeter rest.\nD      D7     G/D      D7\nO 'tis not in grief to harm me\nG                 D7   G  D\nWhile Thy love is left to me;\nG               G/D D7 G\nO 'twere not in joy to charm me,\nD    A7   D7    G/D   D7   G\nWere that joy unmixed with Thee.\n",
+   "check": "The chords follow the harmony of a printed hymnal score, simplified for band use. Send any fixes with Suggest a correction."
   },
   {
    "id": "hymn-praise-him-praise-him",
@@ -940,44 +924,28 @@
    "bpm": "",
    "time": "6/8",
    "map": "V1, Chorus, V2, Chorus, V3, Chorus",
-   "notes": "Words: Fanny J. Crosby, 1869. Music: JOYFUL SONG, Chester G. Allen, 1869. Public domain. Chords arranged for MSP Musician.",
+   "notes": "Words: Fanny J. Crosby, 1869. Music: JOYFUL SONG, Chester G. Allen, 1869. Public domain. Chords simplified from a printed score.",
    "singers": "",
    "link": "",
    "ccli": "",
-   "text": "[Verse 1]\nG                       C                    G\nPraise Him! praise Him! Jesus, our blessed Redeemer!\nG                  A7                D\nSing, O earth, His wonderful love proclaim!\nG                   C                     G\nHail Him! hail Him! highest archangels in glory;\nG                  D7               G\nStrength and honor give to His holy name!\nD                G\nLike a shepherd, Jesus will guard His children,\nD              A7                   D\nIn His arms He carries them all day long:\n\n[Chorus]\nG                       C                     G\nPraise Him! praise Him! tell of His excellent greatness;\nG                       D7             G\nPraise Him! praise Him! ever in joyful song!\n\n[Verse 2]\nG                       C                    G\nPraise Him! praise Him! Jesus, our blessed Redeemer!\nG               A7                      D\nFor our sins He suffered, and bled, and died;\nG                C                  G\nHe our Rock, our hope of eternal salvation,\nG                   D7             G\nHail Him! hail Him! Jesus the Crucified.\nD                  G\nSound His praises! Jesus who bore our sorrows;\nD               A7                  D\nLove unbounded, wonderful, deep and strong:\n\n[Verse 3]\nG                       C                    G\nPraise Him! praise Him! Jesus, our blessed Redeemer!\nG                A7                 D\nHeavenly portals loud with hosannas ring!\nG              C                     G\nJesus, Savior, reigneth for ever and ever;\nG                     D7                       G\nCrown Him! crown Him! Prophet, and Priest, and King!\nD                 G\nChrist is coming! over the world victorious,\nD               A7              D\nPower and glory unto the Lord belong:\n",
-   "check": "The chords are MSP Musician's own arrangement of this hymn tune and haven't been checked against a hymnal yet: play it through once. Send any fixes with Suggest a correction."
-  },
-  {
-   "id": "hymn-speak-to-my-soul",
-   "title": "Speak to My Soul",
-   "artist": "L. L. Pickett (public domain)",
-   "key": 2,
-   "bandKey": null,
-   "bpm": "",
-   "time": "6/8",
-   "map": "V1, Chorus, V2, Chorus, V3, Chorus",
-   "notes": "Words and music: L. L. Pickett, 1897. Public domain. Chords arranged for MSP Musician.",
-   "singers": "",
-   "link": "",
-   "ccli": "",
-   "text": "[Verse 1]\nD                      A7\nSpeak to my soul, dear Jesus,\nA7                     D\nSpeak now in tenderest tone;\nD                 G\nWhisper in loving kindness,\nA7                  D\n\"Thou art not left alone.\"\nD                A7\nOpen my heart to hear Thee,\nA7                  D\nQuickly to hear Thy voice;\nD                      G\nFill Thou my soul with praises,\nA7               D\nLet me in Thee rejoice.\n\n[Chorus]\nD                     A7\nSpeak Thou in softest whispers,\nA7                  D\nWhispers of love to me;\nD                     B7\n\"Thou shalt be always conqueror,\nEm            A7     D\nThou shalt be always free.\"\nD                     A7\nSpeak Thou to me each day, Lord,\nA7                  D\nAlways in tenderest tone;\nD                   B7\nLet me now hear Thy whisper,\nEm            A7    D\n\"Thou art not left alone.\"\n\n[Verse 2]\nD                     A7\nSpeak to Thy children ever,\nA7               D\nLead in the holy way;\nD                      G\nFill them with joy and gladness,\nA7                      D\nTeach them to watch and pray;\nD                A7\nMay they in consecration\nA7                         D\nYield their whole lives to Thee;\nD                 G\nHasten Thy coming kingdom,\nA7                    D\nTill our dear Lord we see.\n\n[Verse 3]\nD                   A7\nSpeak now as in the old time\nA7                    D\nThou didst reveal Thy will;\nD                  G\nLet me know all my duty,\nA7                D\nLet me Thy law fulfill;\nD               A7\nLead me to glorify Thee,\nA7                  D\nHelp me to show Thy praise,\nD                G\nGladly to do Thy bidding,\nA7                D\nHonor Thee all my days.\n",
-   "check": "The chords are MSP Musician's own arrangement of this hymn tune and haven't been checked against a hymnal yet: play it through once. Send any fixes with Suggest a correction."
+   "text": "[Verse 1]\nG                       C                    G\nPraise Him! praise Him! Jesus, our blessed Redeemer!\nG       Em         A7                D\nSing, O earth, His wonderful love proclaim!\nG                   C                     G\nHail Him! hail Him! highest archangels in glory;\nG            C     G/D           D7 G\nStrength and honor give to His holy name!\nD                D7                   D\nLike a shepherd, Jesus will guard His children,\nG      Em      A7                   D\nIn His arms He carries them all day long:\n\n[Chorus]\nG\nPraise Him! praise Him!\nC                     G\nTell of His excellent greatness;\nG           C           G/D        D7  G\nPraise Him! praise Him! ever in joyful song!\n\n[Verse 2]\nG                       C                    G\nPraise Him! praise Him! Jesus, our blessed Redeemer!\nG       Em      A7                      D\nFor our sins He suffered, and bled, and died;\nG                C                  G\nHe our Rock, our hope of eternal salvation,\nG         C         G/D          D7 G\nHail Him! hail Him! Jesus the Crucified.\nD                  D7                 D\nSound His praises! Jesus who bore our sorrows;\nG      Em       A7                  D\nLove unbounded, wonderful, deep and strong:\n\n[Verse 3]\nG                       C                    G\nPraise Him! praise Him! Jesus, our blessed Redeemer!\nG        Em      A7                 D\nHeavenly portals loud with hosannas ring!\nG              C                     G\nJesus, Savior, reigneth for ever and ever;\nG          C          G/D                  D7  G\nCrown Him! crown Him! Prophet, and Priest, and King!\nD                 D7                D\nChrist is coming! over the world victorious,\nG         Em    A7              D\nPower and glory unto the Lord belong:\n",
+   "check": "The chords follow the harmony of a printed hymnal score, simplified for band use. Send any fixes with Suggest a correction."
   },
   {
    "id": "hymn-my-hope-is-built",
    "title": "My Hope Is Built on Nothing Less",
    "artist": "Edward Mote & William B. Bradbury (public domain)",
-   "key": 7,
+   "key": 5,
    "bandKey": null,
    "bpm": "",
    "time": "3/4",
    "map": "V1, Chorus, V2, Chorus, V3, Chorus, V4, Chorus",
-   "notes": "Words: Edward Mote, 1834. Music: SOLID ROCK, William B. Bradbury, 1863. Public domain. Chords arranged for MSP Musician.",
+   "notes": "Words: Edward Mote, 1834. Music: SOLID ROCK, William B. Bradbury, 1863. Public domain. Chords simplified from a printed score.",
    "singers": "",
    "link": "",
    "ccli": "",
-   "text": "[Verse 1]\n   G                C       G\nMy hope is built on nothing less\n     G                D        G\nThan Jesus' blood and righteousness;\n  G                  C        G\nI dare not trust the sweetest frame,\n    G              D      G\nBut wholly lean on Jesus' name.\n\n[Chorus]\n   G                 C       G\nOn Christ, the solid Rock, I stand;\n    G                       D\nAll other ground is sinking sand,\n    G               D       G\nAll other ground is sinking sand.\n\n[Verse 2]\n     G                  C      G\nWhen darkness veils His lovely face,\n  G             D        G\nI rest on His unchanging grace;\n   G              C      G\nIn every high and stormy gale,\n   G                D      G\nMy anchor holds within the veil.\n\n[Verse 3]\n    G             C         G\nHis oath, His covenant, His blood\n   G              D        G\nSupport me in the whelming flood;\n     G             C          G\nWhen all around my soul gives way,\n   G              D        G\nHe then is all my hope and stay.\n\n[Verse 4]\n     G                  C       G\nWhen He shall come with trumpet sound,\n  G             D      G\nO may I then in Him be found;\n        G               C     G\nDressed in His righteousness alone,\n     G               D        G\nFaultless to stand before the throne.\n",
-   "check": "The chords are MSP Musician's own arrangement of this hymn tune and haven't been checked against a hymnal yet: play it through once. Send any fixes with Suggest a correction."
+   "text": "[Verse 1]\nC  F                C\nMy hope is built on nothing less\nF    Bb               F/C  C   F\nThan Jesus' blood and righteousness;\nC F                  C\nI dare not trust the sweetest frame,\nF   Bb             F/C C  F\nBut wholly lean on Jesus' name.\n\n[Chorus]\n   F                 Bb\nOn Christ, the solid Rock, I stand;\n    F                       C\nAll other ground is sinking sand,\n    F     Bb     F  C       F\nAll other ground is sinking sand.\n\n[Verse 2]\nC    F                  C\nWhen darkness veils His lovely face,\nF Bb            F/C  C   F\nI rest on His unchanging grace;\nC  F              C\nIn every high and stormy gale,\nF  Bb               F/C C  F\nMy anchor holds within the veil.\n\n[Verse 3]\nC   F             C\nHis oath, His covenant, His blood\nF  Bb             F/C  C   F\nSupport me in the whelming flood;\nC    F             C\nWhen all around my soul gives way,\nF  Bb             F/C  C   F\nHe then is all my hope and stay.\n\n[Verse 4]\nC    F                  C\nWhen He shall come with trumpet sound,\nF Bb            F/C C  F\nO may I then in Him be found;\nC       F               C\nDressed in His righteousness alone,\nF    Bb              F/C  C   F\nFaultless to stand before the throne.\n",
+   "check": "The chords follow the harmony of a printed hymnal score, simplified for band use. Send any fixes with Suggest a correction."
   },
   {
    "id": "hymn-i-am-thine-o-lord",
@@ -988,28 +956,12 @@
    "bpm": "",
    "time": "4/4",
    "map": "V1, Chorus, V2, Chorus, V3, Chorus, V4, Chorus",
-   "notes": "Words: Fanny J. Crosby, 1875. Music: I AM THINE, William H. Doane, 1875. Public domain. Chords arranged for MSP Musician.",
+   "notes": "Words: Fanny J. Crosby, 1875. Music: I AM THINE, William H. Doane, 1875. Public domain. Chords simplified from a printed score.",
    "singers": "",
    "link": "",
    "ccli": "",
-   "text": "[Verse 1]\n     G                     C         G\nI am Thine, O Lord, I have heard Thy voice,\n                        D\nAnd it told Thy love to me;\n      G                   C       G\nBut I long to rise in the arms of faith,\n       D               G\nAnd be closer drawn to Thee.\n\n[Chorus]\n        D       G\nDraw me nearer, nearer, blessed Lord,\n       C           G         D\nTo the cross where Thou hast died;\n        G               C\nDraw me nearer, nearer, nearer, blessed Lord,\n       G         D        G\nTo Thy precious, bleeding side.\n\n[Verse 2]\n     G                   C        G\nConsecrate me now to Thy service, Lord,\n                        D\nBy the power of grace divine;\n       G                   C         G\nLet my soul look up with a steadfast hope,\n       D               G\nAnd my will be lost in Thine.\n\n[Verse 3]\n      G                 C      G\nO the pure delight of a single hour\n                         D\nThat before Thy throne I spend,\n       G                         C        G\nWhen I kneel in prayer, and with Thee, my God,\n     D                   G\nI commune as friend with friend!\n\n[Verse 4]\n          G                     C      G\nThere are depths of love that I cannot know\n                        D\nTill I cross the narrow sea;\n          G                     C       G\nThere are heights of joy that I may not reach\n       D                  G\nTill I rest in peace with Thee.\n",
-   "check": "The chords are MSP Musician's own arrangement of this hymn tune and haven't been checked against a hymnal yet: play it through once. Send any fixes with Suggest a correction."
-  },
-  {
-   "id": "hymn-the-comforter-has-come",
-   "title": "The Comforter Has Come (O Spread the Tidings)",
-   "artist": "Francis Bottome & William J. Kirkpatrick (public domain)",
-   "key": 0,
-   "bandKey": null,
-   "bpm": "",
-   "time": "3/4",
-   "map": "V1, Chorus, V2, Chorus, V3, Chorus, V4, Chorus",
-   "notes": "Words: Francis Bottome, 1890. Music: COMFORTER, William J. Kirkpatrick, 1890. Public domain. Chords arranged for MSP Musician.",
-   "singers": "",
-   "link": "",
-   "ccli": "",
-   "text": "[Verse 1]\n  C                             F\nO spread the tidings round, wherever man is found,\n    C                     D7          G7\nWherever human hearts and human woes abound;\n    C                         F\nLet every Christian tongue proclaim the joyful sound:\n    C      G7     C\nThe Comforter has come!\n\n[Chorus]\n    C                       F\nThe Comforter has come, the Comforter has come!\n    C                           D7               G7\nThe Holy Ghost from heaven, the Father's promise given!\n  C                             F\nO spread the tidings round, wherever man is found:\n    C      G7     C\nThe Comforter has come!\n\n[Verse 2]\n    C                             F\nThe long, long night is past, the morning breaks at last,\n    C                            D7          G7\nAnd hushed the dreadful wail and fury of the blast,\n   C                         F\nAs o'er the golden hills the day advances fast!\n    C      G7     C\nThe Comforter has come!\n\n[Verse 3]\n        C                         F\nLo, the great King of kings, with healing in His wings,\n   C                    D7               G7\nTo every captive soul a full deliverance brings;\n    C                            F\nAnd through the vacant cells the song of triumph rings:\n    C      G7     C\nThe Comforter has come!\n\n[Verse 4]\n  C                          F\nO boundless love divine! How shall this tongue of mine\n   C                          D7                G7\nTo wondering mortals tell the matchless grace divine,\n     C                          F\nThat I, a child of hell, should in His image shine!\n    C      G7     C\nThe Comforter has come!\n",
-   "check": "The chords are MSP Musician's own arrangement of this hymn tune and haven't been checked against a hymnal yet: play it through once. Send any fixes with Suggest a correction."
+   "text": "[Verse 1]\n     G      D7                   G\nI am Thine, O Lord, I have heard Thy voice,\n       C                G\nAnd it told Thy love to me;\n      G    D7                  G\nBut I long to rise in the arms of faith,\n       C      D        G\nAnd be closer drawn to Thee.\n\n[Chorus]\n        G       C               G\nDraw me nearer, nearer, blessed Lord,\n       C     G/B   D7   G    D\nTo the cross where Thou hast died;\n        G               C\nDraw me nearer, nearer, nearer, blessed Lord,\n       G              D7  G\nTo Thy precious, bleeding side.\n\n[Verse 2]\n     G     D7               G\nConsecrate me now to Thy service, Lord,\n       C                G\nBy the power of grace divine;\n       G    D7                  G\nLet my soul look up with a steadfast hope,\n       C       D       G\nAnd my will be lost in Thine.\n\n[Verse 3]\n      G    D7              G\nO the pure delight of a single hour\n       C                 G\nThat before Thy throne I spend,\n       G     D7                        G\nWhen I kneel in prayer, and with Thee, my God,\n     C       D           G\nI commune as friend with friend!\n\n[Verse 4]\n          G      D7                G\nThere are depths of love that I cannot know\n       C                G\nTill I cross the narrow sea;\n          G       D7                G\nThere are heights of joy that I may not reach\n       C       D          G\nTill I rest in peace with Thee.\n",
+   "check": "The chords follow the harmony of a printed hymnal score, simplified for band use. Send any fixes with Suggest a correction."
   },
   {
    "id": "hymn-i-know-whom-i-have-believed",
@@ -1020,12 +972,12 @@
    "bpm": "",
    "time": "4/4",
    "map": "V1, Chorus, V2, Chorus, V3, Chorus, V4, Chorus, V5, Chorus",
-   "notes": "Words: Daniel W. Whittle, 1883. Music: EL NATHAN, James McGranahan, 1883. Public domain. Chords arranged for MSP Musician.",
+   "notes": "Words: Daniel W. Whittle, 1883. Music: EL NATHAN, James McGranahan, 1883. Public domain. Chords simplified from a printed score.",
    "singers": "",
    "link": "",
    "ccli": "",
-   "text": "[Verse 1]\n  D                  G        D\nI know not why God's wondrous grace\n                   A7\nTo me He hath made known,\n    D              G         D\nNor why, unworthy, Christ in love\n            A7      D\nRedeemed me for His own.\n\n[Chorus]\n       D                  G   D\nBut \"I know Whom I have believed,\n                            A7\nAnd am persuaded that He is able\n   D                       G\nTo keep that which I've committed\n     D    A7          D\nUnto Him against that day.\"\n\n[Verse 2]\n  D                 G      D\nI know not how this saving faith\n               A7\nTo me He did impart,\n    D             G      D\nNor how believing in His Word\n                  A7    D\nWrought peace within my heart.\n\n[Verse 3]\n  D                G      D\nI know not how the Spirit moves,\n                  A7\nConvincing men of sin,\n  D             G           D\nRevealing Jesus through the Word,\n         A7       D\nCreating faith in Him.\n\n[Verse 4]\n  D                G       D\nI know not what of good or ill\n                    A7\nMay be reserved for me,\n   D             G      D\nOf weary ways or golden days,\n           A7     D\nBefore His face I see.\n\n[Verse 5]\n  D                G        D\nI know not when my Lord may come,\n                    A7\nAt night or noonday fair,\n    D                G         D\nNor if I'll walk the vale with Him,\n             A7     D\nOr \"meet Him in the air.\"\n",
-   "check": "The chords are MSP Musician's own arrangement of this hymn tune and haven't been checked against a hymnal yet: play it through once. Send any fixes with Suggest a correction."
+   "text": "[Verse 1]\n  D                  G  D\nI know not why God's wondrous grace\nD                  A\nTo me He hath made known,\n    D              G      D\nNor why, unworthy, Christ in love\n  A7                D\nRedeemed me for His own.\n\n[Chorus]\n       G                  D\nBut \"I know Whom I have believed,\n          A7                D\nAnd am persuaded that He is able\n   G                       D\nTo keep that which I've committed\n     A7               D\nUnto Him against that day.\"\n\n[Verse 2]\n  D                 G  D\nI know not how this saving faith\nD              A\nTo me He did impart,\n    D             G  D\nNor how believing in His Word\n        A7              D\nWrought peace within my heart.\n\n[Verse 3]\n  D                G   D\nI know not how the Spirit moves,\nD                 A\nConvincing men of sin,\n  D             G       D\nRevealing Jesus through the Word,\n   A7             D\nCreating faith in Him.\n\n[Verse 4]\n  D                G    D\nI know not what of good or ill\nD                   A\nMay be reserved for me,\n   D             G   D\nOf weary ways or golden days,\n  A7              D\nBefore His face I see.\n\n[Verse 5]\n  D                G    D\nI know not when my Lord may come,\nD                   A\nAt night or noonday fair,\n    D                G    D\nNor if I'll walk the vale with Him,\n    A7              D\nOr \"meet Him in the air.\"\n",
+   "check": "The chords follow the harmony of a printed hymnal score, simplified for band use. Send any fixes with Suggest a correction."
   },
   {
    "id": "hymn-hark-hark-my-soul",
@@ -1036,12 +988,12 @@
    "bpm": "",
    "time": "4/4",
    "map": "V1, Chorus, V2, Chorus, V3, Chorus, V4, Chorus, V5, Chorus",
-   "notes": "Words: Frederick W. Faber, 1854. Music: PILGRIMS, Henry T. Smart, 1868. Public domain. Chords arranged for MSP Musician.",
+   "notes": "Words: Frederick W. Faber, 1854. Music: PILGRIMS, Henry T. Smart, 1868. Public domain. Chords simplified from a printed score.",
    "singers": "",
    "link": "",
    "ccli": "",
-   "text": "[Verse 1]\nD              A       Bm              D    A\nHark! hark, my soul! Angelic songs are swelling\nD                  G          D                 A\nO'er earth's green fields and ocean's wave-beat shore;\nD                         Bm                  E7  A\nHow sweet the truth those blessed strains are telling\nD           A         D         A  E7 A\nOf that new life when sin shall be no more!\n\n[Chorus]\nA7        D      G      A7 Bm\nAngels of Jesus, angels of light,\nG          D           G  D     A7     D\nSinging to welcome the pilgrims of the night!\n\n[Verse 2]\nD         A       Bm                 D   A\nOnward we go, for still we hear them singing,\nD            G          D              A\n\"Come, weary souls, for Jesus bids you come\";\nD                         Bm             E7  A\nAnd through the dark, its echoes sweetly ringing,\nD         A      D      A     E7 A\nThe music of the gospel leads us home.\n\n[Verse 3]\nD         A         Bm               D   A\nFar, far away, like bells at evening pealing,\nD            G     D                    A\nThe voice of Jesus sounds o'er land and sea;\nD                  Bm               E7   A\nAnd laden souls by thousands meekly stealing,\nD              A          D     A     E7 A\nKind Shepherd, turn their weary steps to Thee.\n\n[Verse 4]\nD             A              Bm               D   A\nRest comes at length; though life be long and dreary,\nD            G         D                 A\nThe day must dawn, and darksome night be past;\nD                       Bm             E7 A\nFaith's journey ends in welcome to the weary,\nD               A            D          A    E7 A\nAnd heaven, the heart's true home, will come at last.\n\n[Verse 5]\nD            A        Bm               D   A\nAngels, sing on, your faithful watches keeping;\nD             G         D             A\nSing us sweet fragments of the songs above;\nD                        Bm               E7  A\nTill morning's joy shall end the night of weeping,\nD               A       D        A    E7   A\nAnd life's long shadows break in cloudless love.\n",
-   "check": "The chords are MSP Musician's own arrangement of this hymn tune and haven't been checked against a hymnal yet: play it through once. Send any fixes with Suggest a correction."
+   "text": "[Verse 1]\nD     A        D       Bm          Em  D/A  A\nHark! hark, my soul! Angelic songs are swelling\nD                  G          D A7    D    Em   A\nO'er earth's green fields and ocean's wave-beat shore;\nD                   F#7   Bm              E7  A\nHow sweet the truth those blessed strains are telling\nD  A    E7  A         D   Bm    A/E E7 A\nOf that new life when sin shall be no more!\n\n[Chorus]\nA7        D      G A7      Bm\nAngels of Jesus, angels of light,\nG   A7     D       G   Em D/A      A7  D\nSinging to welcome the pilgrims of the night!\n\n[Verse 2]\nD A       D       Bm            Em   D/A A\nOnward we go, for still we hear them singing,\n D           G          D A7  D    Em  A\n\"Come, weary souls, for Jesus bids you come\";\nD                     F#7 Bm          E7 A\nAnd through the dark, its echoes sweetly ringing,\nD   A E7  A      D  Bm  A/E   E7 A\nThe music of the gospel leads us home.\n\n[Verse 3]\nD    A    D         Bm          Em   D/A A\nFar, far away, like bells at evening pealing,\nD            G     D      A7   D    Em  A\nThe voice of Jesus sounds o'er land and sea;\nD               F#7 Bm           E7 A\nAnd laden souls by thousands meekly stealing,\nD    A   E7    A          D  Bm A/E   E7 A\nKind Shepherd, turn their weary steps to Thee.\n\n[Verse 4]\nD    A        D              Bm           Em  D/A  A\nRest comes at length; though life be long and dreary,\nD            G         D   A7   D     Em A\nThe day must dawn, and darksome night be past;\nD                    F#7 Bm        E7  A\nFaith's journey ends in welcome to the weary,\nD   A       E7  A            D     Bm   A/E  E7 A\nAnd heaven, the heart's true home, will come at last.\n\n[Verse 5]\nD A          D        Bm            Em D/A A\nAngels, sing on, your faithful watches keeping;\nD             G         D  A7  D     Em A\nSing us sweet fragments of the songs above;\nD                  F#7   Bm            E7 A\nTill morning's joy shall end the night of weeping,\nD   A      E7   A       D     Bm A/E  E7   A\nAnd life's long shadows break in cloudless love.\n",
+   "check": "The chords follow the harmony of a printed hymnal score, simplified for band use. Send any fixes with Suggest a correction."
   },
   {
    "id": "hymn-ye-must-be-born-again",
@@ -1052,12 +1004,12 @@
    "bpm": "",
    "time": "6/8",
    "map": "V1, Chorus, V2, Chorus, V3, Chorus, V4, Chorus",
-   "notes": "Words: William T. Sleeper, 1877. Music: BORN AGAIN, George C. Stebbins, 1877. Public domain. Chords arranged for MSP Musician.",
+   "notes": "Words: William T. Sleeper, 1877. Music: BORN AGAIN, George C. Stebbins, 1877. Public domain. Chords simplified from a printed score.",
    "singers": "",
    "link": "",
    "ccli": "",
-   "text": "[Verse 1]\n  D                  G D\nA ruler once came to Jesus by night\n                         A7         D\nTo ask Him the way of salvation and light;\n    D                     G     D\nThe Master made answer in words true and plain,\n    A7           E7 A\n\"Ye must be born again.\"\n\n[Chorus]\n    A7            D\n\"Ye must be born again,\n                 G\nYe must be born again;\n  D       A7     D        G\nI verily, verily say unto thee,\n   D       A7    D\nYe must be born again.\"\n\n[Verse 2]\n   D                  G    D\nYe children of men, attend to the word\n                       A7        D\nSo solemnly uttered by Jesus the Lord;\n    D                       G   D\nAnd let not this message to you be in vain,\n    A7           E7 A\n\"Ye must be born again.\"\n\n[Verse 3]\n  D                      G  D\nO ye who would enter the glorious rest,\n                               A7          D\nAnd sing with the ransomed the song of the blest,\n    D                   G  D\nThe life everlasting if ye would obtain,\n    A7           E7 A\n\"Ye must be born again.\"\n\n[Verse 4]\n  D                      G     D\nA dear one in heaven thy heart yearns to see,\n                             A7           D\nAt the beautiful gate may be watching for thee;\n     D                        G D\nThen list to the note of this solemn refrain,\n    A7           E7 A\n\"Ye must be born again.\"\n",
-   "check": "The chords are MSP Musician's own arrangement of this hymn tune and haven't been checked against a hymnal yet: play it through once. Send any fixes with Suggest a correction."
+   "text": "[Verse 1]\n  D                  G/D D\nA ruler once came to Jesus by night\n   D/A A7                D\nTo ask Him the way of salvation and light;\n    D                     G/D   D\nThe Master made answer in words true and plain,\n D  A/E     E7    A\n\"Ye must be born again.\"\n\n[Chorus]\n    D             G\n\"Ye must be born again,\n   A7            D\nYe must be born again;\n  D       A7     D        G\nI verily, verily say unto thee,\n   D/A          A7 D\nYe must be born again.\"\n\n[Verse 2]\n   D                  G/D  D\nYe children of men, attend to the word\n   D/A A7              D\nSo solemnly uttered by Jesus the Lord;\n    D                       G/D D\nAnd let not this message to you be in vain,\n D  A/E     E7    A\n\"Ye must be born again.\"\n\n[Verse 3]\n  D                      G/D D\nO ye who would enter the glorious rest,\n    D/A  A7                    D\nAnd sing with the ransomed the song of the blest,\n    D                   G/D D\nThe life everlasting if ye would obtain,\n D  A/E     E7    A\n\"Ye must be born again.\"\n\n[Verse 4]\n  D                      G/D   D\nA dear one in heaven thy heart yearns to see,\n       D/A A7                D\nAt the beautiful gate may be watching for thee;\n     D                        G/D D\nThen list to the note of this solemn refrain,\n D  A/E     E7    A\n\"Ye must be born again.\"\n",
+   "check": "The chords follow the harmony of a printed hymnal score, simplified for band use. Send any fixes with Suggest a correction."
   },
   {
    "id": "hymn-all-the-way-my-saviour-leads-me",
@@ -1068,12 +1020,12 @@
    "bpm": "",
    "time": "3/4",
    "map": "V1, V2, V3",
-   "notes": "Words: Fanny J. Crosby, 1875. Music: ALL THE WAY, Robert Lowry, 1875. The last two lines of each verse are sung twice. Redemption Songs no. 445 uses the tune DIJON instead: open \"All the Way My Savior Leads Me (Dijon)\" for that. Public domain. Chords arranged for MSP Musician.",
+   "notes": "Words: Fanny J. Crosby, 1875. Music: ALL THE WAY, Robert Lowry, 1875. The last two lines of each verse are sung twice. Redemption Songs no. 445 uses the tune DIJON instead: open \"All the Way My Savior Leads Me (Dijon)\" for that. Public domain. Chords simplified from a printed score.",
    "singers": "",
    "link": "",
    "ccli": "",
-   "text": "[Verse 1]\nG\nAll the way my Savior leads me;\nG         D          G\nWhat have I to ask beside?\n      C                G\nCan I doubt His tender mercy,\n            A7               D\nWho through life has been my Guide?\nD7       G\nHeavenly peace, divinest comfort,\n        G               D\nHere by faith in Him to dwell!\n      G                C\nFor I know, whate'er befall me,\nD7    G     D          G\nJesus doeth all things well.\n\n[Verse 2]\nG\nAll the way my Savior leads me,\nG           D              G\nCheers each winding path I tread,\n         C               G\nGives me grace for every trial,\n         A7              D\nFeeds me with the living Bread.\nD7        G\nThough my weary steps may falter,\n       G                D\nAnd my soul athirst may be,\n        G               C\nGushing from the Rock before me,\nD7    G         D     G\nLo! a spring of joy I see.\n\n[Verse 3]\nG\nAll the way my Savior leads me;\nG       D               G\nOh, the fullness of His love!\n        C             G\nPerfect rest to me is promised\n      A7              D\nIn my Father's house above.\nD7      G\nWhen my spirit, clothed immortal,\n          G                   D\nWings its flight to realms of day,\n        G                    C\nThis my song through endless ages:\nD7    G      D       G\nJesus led me all the way.\n",
-   "check": "The chords are MSP Musician's own arrangement of this hymn tune and haven't been checked against a hymnal yet: play it through once. Send any fixes with Suggest a correction."
+   "text": "[Verse 1]\nG\nAll the way my Savior leads me;\nG         D          G\nWhat have I to ask beside?\nG     C                G/D D\nCan I doubt His tender mercy,\nD           A7               D\nWho through life has been my Guide?\nD7       G\nHeavenly peace, divinest comfort,\nG                       D\nHere by faith in Him to dwell!\nG                      Am7  C\nFor I know, whate'er befall me,\nD7    G/D       D7     G\nJesus doeth all things well.\n\n[Verse 2]\nG\nAll the way my Savior leads me,\nG           D              G\nCheers each winding path I tread,\nG        C               G/D D\nGives me grace for every trial,\nD        A7              D\nFeeds me with the living Bread.\nD7        G\nThough my weary steps may falter,\nG                       D\nAnd my soul athirst may be,\nG                       Am7  C\nGushing from the Rock before me,\nD7    G/D           D7 G\nLo! a spring of joy I see.\n\n[Verse 3]\nG\nAll the way my Savior leads me;\nG       D               G\nOh, the fullness of His love!\nG       C             G/D D\nPerfect rest to me is promised\nD     A7              D\nIn my Father's house above.\nD7      G\nWhen my spirit, clothed immortal,\nG                             D\nWings its flight to realms of day,\nG                            Am7 C\nThis my song through endless ages:\nD7    G/D        D7  G\nJesus led me all the way.\n",
+   "check": "The chords follow the harmony of a printed hymnal score, simplified for band use. Send any fixes with Suggest a correction."
   },
   {
    "id": "hymn-all-the-way-my-saviour-leads-me-dijon",
@@ -1084,12 +1036,12 @@
    "bpm": "",
    "time": "4/4",
    "map": "V1, V2, V3",
-   "notes": "Words: Fanny J. Crosby, 1875. Music: DIJON, J. G. Bitthauer, 1794, the tune at no. 445 in Redemption Songs. It is played twice through for each verse. For the better-known tune, open \"All the Way My Savior Leads Me\". Public domain. Chords arranged for MSP Musician.",
+   "notes": "Words: Fanny J. Crosby, 1875. Music: DIJON, J. G. Bitthauer, 1794, the tune at no. 445 in Redemption Songs. It is played twice through for each verse. For the better-known tune, open \"All the Way My Savior Leads Me\". Public domain. Chords simplified from a printed score.",
    "singers": "",
    "link": "",
    "ccli": "",
-   "text": "[Verse 1]\nF                           C\nAll the way my Savior leads me;\nC7                   F\nWhat have I to ask beside?\nDm              A7 Dm  Bb Am\nCan I doubt His tender mercy,\nC   F            Bb  F    C7 F\nWho through life has been my Guide?\nF                           C\nHeavenly peace, divinest comfort,\nC7                      F\nHere by faith in Him to dwell!\nDm              A7   Dm Bb  Am\nFor I know, whate'er befall me,\nC F     Bb  F   C7     F\nJesus doeth all things well.\n\n[Verse 2]\nF                           C\nAll the way my Savior leads me,\nC7                         F\nCheers each winding path I tread,\nDm                 A7 Dm Bb Am\nGives me grace for every trial,\nC     F       Bb  F  C7  F\nFeeds me with the living Bread.\nF                            C\nThough my weary steps may falter,\nC7                      F\nAnd my soul athirst may be,\nDm               A7   Dm Bb  Am\nGushing from the Rock before me,\nC   F        Bb F   C7 F\nLo! a spring of joy I see.\n\n[Verse 3]\nF                           C\nAll the way my Savior leads me;\nC7                      F\nOh, the fullness of His love!\nDm              A7 Dm Bb  Am\nPerfect rest to me is promised\nC  F    Bb     F     C7 F\nIn my Father's house above.\nF                            C\nWhen my spirit, clothed immortal,\nC7                            F\nWings its flight to realms of day,\nDm                   A7 Dm   Bb Am\nThis my song through endless ages:\nC F       Bb F   C7  F\nJesus led me all the way.\n",
-   "check": "The chords are MSP Musician's own arrangement of this hymn tune and haven't been checked against a hymnal yet: play it through once. Send any fixes with Suggest a correction."
+   "text": "[Verse 1]\nF              C7 F   F/C   C\nAll the way my Savior leads me;\nC                    F\nWhat have I to ask beside?\nDm              A7 Dm  Gm Am\nCan I doubt His tender mercy,\nC/E F            Bb       C7 F\nWho through life has been my Guide?\nF                 C7 F   F/C C\nHeavenly peace, divinest comfort,\nC                       F\nHere by faith in Him to dwell!\nDm              A7   Dm Gm  Am\nFor I know, whate'er befall me,\nC/E F   Bb      C7     F\nJesus doeth all things well.\n\n[Verse 2]\nF              C7 F   F/C   C\nAll the way my Savior leads me,\nC                          F\nCheers each winding path I tread,\nDm                 A7 Dm Gm Am\nGives me grace for every trial,\nC/E   F       Bb     C7  F\nFeeds me with the living Bread.\nF               C7    F   F/C C\nThough my weary steps may falter,\nC                       F\nAnd my soul athirst may be,\nDm               A7   Dm Gm  Am\nGushing from the Rock before me,\nC/E F        Bb     C7 F\nLo! a spring of joy I see.\n\n[Verse 3]\nF              C7 F   F/C   C\nAll the way my Savior leads me;\nC                       F\nOh, the fullness of His love!\nDm              A7 Dm Gm  Am\nPerfect rest to me is promised\nC/E F   Bb           C7 F\nIn my Father's house above.\nF               C7      F F/C C\nWhen my spirit, clothed immortal,\nC                             F\nWings its flight to realms of day,\nDm                   A7 Dm   Gm Am\nThis my song through endless ages:\nC/E F     Bb     C7  F\nJesus led me all the way.\n",
+   "check": "The chords follow the harmony of a printed hymnal score, simplified for band use. Send any fixes with Suggest a correction."
   },
   {
    "id": "hymn-down-at-the-cross",
@@ -1100,12 +1052,12 @@
    "bpm": "",
    "time": "4/4",
    "map": "V1, Chorus, V2, Chorus, V3, Chorus, V4, Chorus",
-   "notes": "Words: Elisha A. Hoffman, 1878. Music: GLORY TO HIS NAME, John H. Stockton, 1878. Public domain. Chords arranged for MSP Musician.",
+   "notes": "Words: Elisha A. Hoffman, 1878. Music: GLORY TO HIS NAME, John H. Stockton, 1878. Public domain. Chords simplified from a printed score.",
    "singers": "",
    "link": "",
    "ccli": "",
-   "text": "[Verse 1]\nG                          C      G\nDown at the cross where my Savior died,\nG                                   D\nDown where for cleansing from sin I cried,\nG                         C       G\nThere to my heart was the blood applied;\nG     D      G\nGlory to His name!\n\n[Chorus]\nC            G\nGlory to His name,\nG            D\nGlory to His name;\nG                         C       G\nThere to my heart was the blood applied;\nG     D      G\nGlory to His name!\n\n[Verse 2]\nG                  C          G\nI am so wondrously saved from sin,\nG                           D\nJesus so sweetly abides within,\nG                           C       G\nThere at the cross where He took me in;\nG     D      G\nGlory to His name!\n\n[Verse 3]\nG                        C          G\nO precious fountain that saves from sin,\nG                           D\nI am so glad I have entered in;\nG                        C        G\nThere Jesus saves me and keeps me clean;\nG     D      G\nGlory to His name!\n\n[Verse 4]\nG                        C        G\nCome to this fountain so rich and sweet;\nG                                  D\nCast thy poor soul at the Savior's feet;\nG                       C       G\nPlunge in today, and be made complete;\nG     D      G\nGlory to His name!\n",
-   "check": "The chords are MSP Musician's own arrangement of this hymn tune and haven't been checked against a hymnal yet: play it through once. Send any fixes with Suggest a correction."
+   "text": "[Verse 1]\nG                          C      G\nDown at the cross where my Savior died,\nG                                   D\nDown where for cleansing from sin I cried,\nG                         C       G\nThere to my heart was the blood applied;\nG/D      D7  G\nGlory to His name!\n\n[Chorus]\nC            G\nGlory to His name,\nG            D\nGlory to His name;\nG                         C       G\nThere to my heart was the blood applied;\nG/D      D7  G\nGlory to His name!\n\n[Verse 2]\nG                  C          G\nI am so wondrously saved from sin,\nG                           D\nJesus so sweetly abides within,\nG                           C       G\nThere at the cross where He took me in;\nG/D      D7  G\nGlory to His name!\n\n[Verse 3]\nG                        C          G\nO precious fountain that saves from sin,\nG                           D\nI am so glad I have entered in;\nG                        C        G\nThere Jesus saves me and keeps me clean;\nG/D      D7  G\nGlory to His name!\n\n[Verse 4]\nG                        C        G\nCome to this fountain so rich and sweet;\nG                                  D\nCast thy poor soul at the Savior's feet;\nG                       C       G\nPlunge in today, and be made complete;\nG/D      D7  G\nGlory to His name!\n",
+   "check": "The chords follow the harmony of a printed hymnal score, simplified for band use. Send any fixes with Suggest a correction."
   },
   {
    "id": "hymn-behold-what-love",
@@ -1116,12 +1068,12 @@
    "bpm": "",
    "time": "4/4",
    "map": "V1, Chorus, V2, Chorus, V3, Chorus, V4, Chorus",
-   "notes": "Words: M. S. Sullivan, 1879. Music: James McGranahan. The chorus moves to a 12/8 feel. Public domain. Chords arranged for MSP Musician.",
+   "notes": "Words: M. S. Sullivan, 1879. Music: James McGranahan. The chorus moves to a 12/8 feel. Public domain. Chords simplified from a printed score.",
    "singers": "",
    "link": "",
    "ccli": "",
-   "text": "[Verse 1]\n  D\nBehold, what love, what boundless love,\n    D             A   D\nThe Father hath bestowed\n   G                  D\nOn sinners lost, that we should be\n    A          E7      A\nNow called the sons of God!\n\n[Chorus]\n  D\nBehold, what manner of love!\n     D         A7       D\nWhat manner of love the Father\n               G   D\nHath bestowed upon us,\n     D\nThat we, that we should be called,\n          Em         A7      D\nShould be called the sons of God!\n\n[Verse 2]\n   D\nNo longer far from Him, but now\n   D              A    D\nBy precious blood made nigh,\n  G             D\nAccepted in the Well-beloved,\n     A        E7       A\nNear to God's heart we lie.\n\n[Verse 3]\n     D\nWhat we in glory soon shall be,\n   D            A D\nIt doth not yet appear;\n    G                 D\nBut when our precious Lord we see,\n   A         E7    A\nWe shall His image bear.\n\n[Verse 4]\n     D\nWith such a blessed hope in view,\n   D               A   D\nWe would more holy be,\n     G               D\nMore like our risen, glorious Lord,\n      A       E7         A\nWhose face we soon shall see.\n",
-   "check": "The chords are MSP Musician's own arrangement of this hymn tune and haven't been checked against a hymnal yet: play it through once. Send any fixes with Suggest a correction."
+   "text": "[Verse 1]\n  D\nBehold, what love, what boundless love,\n    D      D/A  A7 D\nThe Father hath bestowed\n   G                  D\nOn sinners lost, that we should be\n    A          A/E  E7 A\nNow called the sons of God!\n\n[Chorus]\n  D\nBehold, what manner of love!\n     G         D        A\nWhat manner of love the Father\n       A7       G  D\nHath bestowed upon us,\n     D   G                 D\nThat we, that we should be called,\n          Em         D/A  A7 D\nShould be called the sons of God!\n\n[Verse 2]\n   D\nNo longer far from Him, but now\n   D        D/A   A7   D\nBy precious blood made nigh,\n  G             D\nAccepted in the Well-beloved,\n     A        A/E   E7 A\nNear to God's heart we lie.\n\n[Verse 3]\n     D\nWhat we in glory soon shall be,\n   D        D/A A7 D\nIt doth not yet appear;\n    G                 D\nBut when our precious Lord we see,\n   A         A/E E7 A\nWe shall His image bear.\n\n[Verse 4]\n     D\nWith such a blessed hope in view,\n   D          D/A A7 D\nWe would more holy be,\n     G               D\nMore like our risen, glorious Lord,\n      A       A/E  E7    A\nWhose face we soon shall see.\n",
+   "check": "The chords follow the harmony of a printed hymnal score, simplified for band use. Send any fixes with Suggest a correction."
   },
   {
    "id": "hymn-theres-a-great-day-coming",
@@ -1132,12 +1084,12 @@
    "bpm": "",
    "time": "4/4",
    "map": "V1, Chorus, V2, Chorus, V3, Chorus",
-   "notes": "Words and music: Will L. Thompson, 1887. Public domain. Chords arranged for MSP Musician.",
+   "notes": "Words and music: Will L. Thompson, 1887. Public domain. Chords simplified from a printed score.",
    "singers": "",
    "link": "",
    "ccli": "",
    "text": "[Verse 1]\n          F\nThere's a great day coming, a great day coming,\n                                  C\nThere's a great day coming by and by;\n         F\nWhen the saints and the sinners\n         Bb               F\nShall be parted right and left,\n                       C7     F\nAre you ready for that day to come?\n\n[Chorus]\n        F\nAre you ready? Are you ready?\n                      G7       C\nAre you ready for the judgment day?\n        F\nAre you ready? Are you ready\n        C7       F\nFor the judgment day?\n\n[Verse 2]\n          F\nThere's a bright day coming, a bright day coming,\n                                   C\nThere's a bright day coming by and by;\n        F\nBut its brightness shall only come\n   Bb                 F\nTo them that love the Lord,\n                       C7     F\nAre you ready for that day to come?\n\n[Verse 3]\n          F\nThere's a sad day coming, a sad day coming,\n                                C\nThere's a sad day coming by and by;\n         F\nWhen the sinner shall hear his doom,\n   Bb              F\n\"Depart, I know ye not!\"\n                       C7     F\nAre you ready for that day to come?\n",
-   "check": "The chords are MSP Musician's own arrangement of this hymn tune and haven't been checked against a hymnal yet: play it through once. Send any fixes with Suggest a correction."
+   "check": "The chords follow the harmony of a printed hymnal score, simplified for band use. Send any fixes with Suggest a correction."
   },
   {
    "id": "hymn-nailed-to-the-cross",
@@ -1148,28 +1100,12 @@
    "bpm": "",
    "time": "4/4",
    "map": "V1, Chorus, V2, Chorus, V3, Chorus",
-   "notes": "Words: Carrie E. Breck, 1899. Music: Grant C. Tullar, 1899. Public domain. Chords arranged for MSP Musician.",
+   "notes": "Words: Carrie E. Breck, 1899. Music: Grant C. Tullar, 1899. Public domain. Chords simplified from a printed score.",
    "singers": "",
    "link": "",
    "ccli": "",
-   "text": "[Verse 1]\n          F                      Bb        F\nThere was One who was willing to die in my stead,\n                 C7           F\nThat a soul so unworthy might live;\n        F                        Bb         F\nAnd the path to the cross He was willing to tread,\n                   C7         F\nAll the sins of my life to forgive.\n\n[Chorus]\n         F\nThey are nailed to the cross,\n         F\nThey are nailed to the cross,\n                  G7         C\nO how much He was willing to bear!\n          F                      Bb          F\nWith what anguish and loss Jesus went to the cross!\n       Dm         F         C7  F\nBut He carried my sins with Him there.\n\n[Verse 2]\n      F                     Bb           F\nHe is tender and loving and patient with me,\n                     C7           F\nWhile He cleanses my heart of its dross;\n             F                   Bb        F\nBut \"there's no condemnation,\" I know I am free,\n                    C7            F\nFor my sins are all nailed to the cross.\n\n[Verse 3]\n       F                      Bb      F\nI will cling to my Savior and never depart,\n                C7           F\nI will joyfully journey each day\n       F                     Bb         F\nWith a song on my lips and a song in my heart,\n                       C7     F\nThat my sins have been taken away.\n",
-   "check": "The chords are MSP Musician's own arrangement of this hymn tune and haven't been checked against a hymnal yet: play it through once. Send any fixes with Suggest a correction."
-  },
-  {
-   "id": "hymn-i-never-will-cease-to-praise-him",
-   "title": "I Never Will Cease to Praise Him (For All the Lord Has Done)",
-   "artist": "Charles H. Gabriel (public domain)",
-   "key": 4,
-   "bandKey": null,
-   "bpm": "",
-   "time": "2/4",
-   "map": "V1, Chorus, V2, Chorus, V3, Chorus, V4, Chorus, V5, Chorus",
-   "notes": "Words and music: Charles H. Gabriel, 1894. Also sung as \"I Never Will Cease to Love Him\". Called \"Ceaseless Praise\" in Redemption Songs. Public domain. Chords arranged for MSP Musician.",
-   "singers": "",
-   "link": "",
-   "ccli": "",
-   "text": "[Verse 1]\n    E                B7\nFor all the Lord has done for me,\n                      E\nI never will cease to praise Him;\n    E                B7\nAnd for His grace so rich and free,\n  F#7                 B7\nI never will cease to praise Him.\n\n[Chorus]\n  E\nI never will cease to praise Him,\n   B7         E\nMy Savior, my Savior;\n  E\nI never will cease to praise Him,\n             B7       E\nHe's done so much for me.\n\n[Verse 2]\n   E                     B7\nHe gives me strength for every day,\n                      E\nI never will cease to praise Him;\n   E                   B7\nHe leads and guides me all the way,\n  F#7                 B7\nI never will cease to praise Him.\n\n[Verse 3]\n  E                    B7\nAlthough the world His love neglect,\n                      E\nI never will cease to praise Him;\n  E                B7\nI could not such a friend reject,\n  F#7                 B7\nI never will cease to praise Him.\n\n[Verse 4]\n   E              B7\nHe saves me every day and hour,\n                      E\nI never will cease to praise Him;\n     E              B7\nJust now I feel His cleansing power,\n  F#7                 B7\nI never will cease to praise Him.\n\n[Verse 5]\n      E             B7\nWhile on my journey here below,\n                      E\nI never will cease to praise Him;\n    E                   B7\nAnd when to that bright world I go,\n  F#7                 B7\nI never will cease to praise Him.\n",
-   "check": "The chords are MSP Musician's own arrangement of this hymn tune and haven't been checked against a hymnal yet: play it through once. Send any fixes with Suggest a correction."
+   "text": "[Verse 1]\n          F                      Bb        F\nThere was One who was willing to die in my stead,\n       F/C  C7                F\nThat a soul so unworthy might live;\n        F                        Bb         F\nAnd the path to the cross He was willing to tread,\n        F/C  C7               F\nAll the sins of my life to forgive.\n\n[Chorus]\n         F\nThey are nailed to the cross,\n         F\nThey are nailed to the cross,\n      G7                     C\nO how much He was willing to bear!\nC7        F                      Bb          F\nWith what anguish and loss Jesus went to the cross!\n       Bb         F/C  C        F\nBut He carried my sins with Him there.\n\n[Verse 2]\n      F                     Bb           F\nHe is tender and loving and patient with me,\n         F/C   C7                 F\nWhile He cleanses my heart of its dross;\n             F                   Bb        F\nBut \"there's no condemnation,\" I know I am free,\n       F/C  C7                    F\nFor my sins are all nailed to the cross.\n\n[Verse 3]\n       F                      Bb      F\nI will cling to my Savior and never depart,\n       F/C C7                F\nI will joyfully journey each day\n       F                     Bb         F\nWith a song on my lips and a song in my heart,\n        F/C  C7               F\nThat my sins have been taken away.\n",
+   "check": "The chords follow the harmony of a printed hymnal score, simplified for band use. Send any fixes with Suggest a correction."
   },
   {
    "id": "hymn-since-i-have-been-redeemed",
@@ -1180,12 +1116,12 @@
    "bpm": "",
    "time": "4/4",
    "map": "V1, Chorus, V2, Chorus, V3, Chorus, V4, Chorus",
-   "notes": "Words and music: Edwin O. Excell, 1884. Public domain. Chords arranged for MSP Musician.",
+   "notes": "Words and music: Edwin O. Excell, 1884. Public domain. Chords simplified from a printed score.",
    "singers": "",
    "link": "",
    "ccli": "",
-   "text": "[Verse 1]\n         G\nI have a song I love to sing,\n             G      D\nSince I have been redeemed,\n   G\nOf my Redeemer, Savior, King,\n      Am     G      D7      G\nSince I have been redeemed.\n\n[Chorus]\n      G\nSince I have been redeemed,\n      D\nSince I have been redeemed,\n       G\nI will glory in His name;\n      G\nSince I have been redeemed,\n       D7          G  D7    G\nI will glory in my Savior's name.\n\n[Verse 2]\n         G\nI have a Christ who satisfies,\n             G      D\nSince I have been redeemed,\n   G\nTo do His will my highest prize,\n      Am     G      D7      G\nSince I have been redeemed.\n\n[Verse 3]\n         G\nI have a witness bright and clear,\n             G      D\nSince I have been redeemed,\n   G\nDispelling every doubt and fear,\n      Am     G      D7      G\nSince I have been redeemed.\n\n[Verse 4]\n         G\nI have a home prepared for me,\n             G      D\nSince I have been redeemed,\n      G\nWhere I shall dwell eternally,\n      Am     G      D7      G\nSince I have been redeemed.\n",
-   "check": "The chords are MSP Musician's own arrangement of this hymn tune and haven't been checked against a hymnal yet: play it through once. Send any fixes with Suggest a correction."
+   "text": "[Verse 1]\n       G\nI have a song I love to sing,\nD7    G/D G         D7\nSince I have been redeemed,\nD7    G                 G/D\nOf my Redeemer, Savior, King,\nD7    G Am   G/D  D7 G\nSince I have been redeemed.\n\n[Chorus]\n      G\nSince I have been redeemed,\n      D\nSince I have been redeemed,\n       D7           G\nI will glory in His name;\n      G             D\nSince I have been redeemed,\n       D7          G/D D7   G\nI will glory in my Savior's name.\n\n[Verse 2]\n       G\nI have a Christ who satisfies,\nD7    G/D G         D7\nSince I have been redeemed,\nD7    G                   G/D\nTo do His will my highest prize,\nD7    G Am   G/D  D7 G\nSince I have been redeemed.\n\n[Verse 3]\n       G\nI have a witness bright and clear,\nD7    G/D G         D7\nSince I have been redeemed,\nD7    G                    G/D\nDispelling every doubt and fear,\nD7    G Am   G/D  D7 G\nSince I have been redeemed.\n\n[Verse 4]\n       G\nI have a home prepared for me,\nD7    G/D G         D7\nSince I have been redeemed,\nD7      G                  G/D\nWhere I shall dwell eternally,\nD7    G Am   G/D  D7 G\nSince I have been redeemed.\n",
+   "check": "The chords follow the harmony of a printed hymnal score, simplified for band use. Send any fixes with Suggest a correction."
   },
   {
    "id": "hymn-that-man-of-calvary",
@@ -1196,76 +1132,28 @@
    "bpm": "",
    "time": "6/8",
    "map": "V1, Chorus, V2, Chorus, V3, Chorus, V4, Chorus, V5, Chorus, V6, Chorus",
-   "notes": "Words and music: Manie P. Ferguson, 1894. All six verses found in different hymnals are here. Some books print verses 1, 3, 4 and 5; others print 1, 2, 3, 5 and 6. Alexander's version has a different refrain and tune: open \"That Man of Calvary (Alexander's Version)\". Public domain. Chords arranged for MSP Musician.",
+   "notes": "Words and music: Manie P. Ferguson, 1894. All six verses found in different hymnals are here. Some books print verses 1, 3, 4 and 5; others print 1, 2, 3, 5 and 6. Public domain. Chords simplified from a printed score.",
    "singers": "",
    "link": "",
    "ccli": "",
-   "text": "[Verse 1]\nBb\nFairest of all the earth beside,\nEb                F7     Bb\nChiefest of all unto Thy bride,\nBb                 Gm     Eb\nFullness divine in Thee I see,\nBb        F7          Bb\nBeautiful Man of Calvary!\n\n[Chorus]\n     Eb          Bb\nThat Man of Calvary\n    Eb     F7         Bb\nHas won my heart from me,\n    Bb      Gm     Bb\nAnd died to set me free,\n      Bb     F7   Bb\nBlest Man of Calvary!\n\n[Verse 2]\nBb\nDrinking a dire and dreadful cup,\nEb          F7         Bb\nCrucified Jesus lifted up,\nBb                    Gm  Eb\nBearing our guilt and misery,\nBb        F7          Bb\nSorrowful Man of Calvary!\n\n[Verse 3]\nBb\nGranting the sinner life and peace,\nEb                   F7      Bb\nGranting the captive sweet release,\nBb                    Gm      Eb\nShedding His blood to make us free,\nBb       F7          Bb\nMerciful Man of Calvary!\n\n[Verse 4]\nBb\nGiving the gifts obtained for men,\nEb                 F7       Bb\nPouring out love beyond our ken,\nBb                 Gm  Eb\nGiving us spotless purity,\nBb        F7          Bb\nBountiful Man of Calvary!\n\n[Verse 5]\nBb\nComfort of all my earthly way,\nEb                    F7         Bb\nJesus, I'll meet Thee some sweet day;\nBb               Gm        Eb\nCenter of glory, Thee I'll see,\nBb        F7          Bb\nWonderful Man of Calvary!\n\n[Verse 6]\nBb\nGathered with Thee eternally,\nEb                  F7     Bb\nSharing Thy love by glassy sea,\nBb                Gm      Eb\nLike Thee forever I shall be,\nBb        F7          Bb\nGlorified Man of Calvary!\n",
-   "check": "The chords are MSP Musician's own arrangement of this hymn tune and haven't been checked against a hymnal yet: play it through once. Send any fixes with Suggest a correction."
-  },
-  {
-   "id": "hymn-that-man-of-calvary-alexanders-version",
-   "title": "That Man of Calvary (Alexander's Version)",
-   "artist": "Manie P. Ferguson; tune by Robert Harkness (public domain)",
-   "key": 10,
-   "bandKey": null,
-   "bpm": "",
-   "time": "6/8",
-   "map": "V1, Refrain, V2, Refrain, V3, Refrain, V4, Refrain",
-   "notes": "Words: Manie P. Ferguson, as printed with a different refrain in Alexander's New Revival Hymns, 1922, no. 62. Music: Robert Harkness. Words only for now: we haven't been able to get the music, so there are no chords. Public domain.",
-   "singers": "",
-   "link": "",
-   "ccli": "",
-   "text": "[Verse 1]\nFairest of all the earth beside,\nChiefest of all unto Thy bride,\nFullness divine in Thee I see;\nBeautiful Man of Calvary!\n\n[Refrain]\nThat Man who died on Calvary\nHas cleansed my heart and set me free;\nSin's power no more can fetter me\nSince Jesus died on Calvary.\n\n[Verse 2]\nDrinking a dire and dreadful cup,\nCrucified Jesus lifted up,\nBearing our guilt and misery;\nSorrowful Man of Calvary!\n\n[Verse 3]\nGranting the sinner life and peace,\nGranting the captive sweet release,\nShedding His blood to make us free;\nMerciful Man of Calvary!\n\n[Verse 4]\nGathered with Thee eternally,\nSharing Thy love by glassy sea,\nLike Thee forever I shall be;\nGlorified Man of Calvary!\n",
-   "check": "Words only: chords still to be added."
-  },
-  {
-   "id": "hymn-only-a-sinner",
-   "title": "Only a Sinner (Naught Have I Gotten)",
-   "artist": "James M. Gray & Daniel B. Towner (public domain)",
-   "key": 0,
-   "bandKey": null,
-   "bpm": "",
-   "time": "4/4",
-   "map": "V1, Chorus, V2, Chorus, V3, Chorus, V4, Chorus",
-   "notes": "Words: James M. Gray, 1905. Music: Daniel B. Towner, 1905. Public domain. Chords arranged for MSP Musician.",
-   "singers": "",
-   "link": "",
-   "ccli": "",
-   "text": "[Verse 1]\nC                        F        C\nNaught have I gotten but what I received;\nG7                                    C\nGrace hath bestowed it since I have believed;\nC                  F        D7\nBoasting excluded, pride I abase;\n    G7     C      F     G7 C\nI'm only a sinner saved by grace!\n\n[Chorus]\nC             C     G7 C\nOnly a sinner saved by grace!\nC             Am    F  E7\nOnly a sinner saved by grace!\nC                    F          C\nThis is my story, to God be the glory,\n    F      C      F     G7 C\nI'm only a sinner saved by grace!\n\n[Verse 2]\nC                       F            C\nOnce I was foolish, and sin ruled my heart,\nG7                                 C\nCausing my footsteps from God to depart;\nC                    F        D7\nJesus hath found me, happy my case;\n  G7       C      F     G7 C\nI now am a sinner saved by grace!\n\n[Verse 3]\nC                    F         C\nTears unavailing, no merit had I;\nG7                                 C\nMercy had saved me, or else I must die;\nC                   F             D7\nSin had alarmed me, fearing God's face;\n    G7        C      F     G7 C\nBut now I'm a sinner saved by grace!\n\n[Verse 4]\nC                     F         C\nSuffer a sinner whose heart overflows,\nG7                                C\nLoving his Savior to tell what he knows;\nC                    F         D7\nOnce more to tell it would I embrace;\n    G7     C      F     G7 C\nI'm only a sinner saved by grace!\n",
-   "check": "The chords are MSP Musician's own arrangement of this hymn tune and haven't been checked against a hymnal yet: play it through once. Send any fixes with Suggest a correction."
+   "text": "[Verse 1]\nBb\nFairest of all the earth beside,\nEb                F7     Bb\nChiefest of all unto Thy bride,\nBb              D7 Eb\nFullness divine in Thee I see,\nBb/F      F7        Bb\nBeautiful Man of Calvary!\n\n[Chorus]\n     Eb          Bb\nThat Man of Calvary\n    Eb     F7         Bb\nHas won my heart from me,\n    Bb   D7 Eb     Bb\nAnd died to set me free,\nEb    Bb/F   F7   Bb\nBlest Man of Calvary!\n\n[Verse 2]\nBb\nDrinking a dire and dreadful cup,\nEb              F7     Bb\nCrucified Jesus lifted up,\nBb                D7  Eb\nBearing our guilt and misery,\nBb/F      F7        Bb\nSorrowful Man of Calvary!\n\n[Verse 3]\nBb\nGranting the sinner life and peace,\nEb                   F7      Bb\nGranting the captive sweet release,\nBb                 D7 Eb\nShedding His blood to make us free,\nBb/F     F7        Bb\nMerciful Man of Calvary!\n\n[Verse 4]\nBb\nGiving the gifts obtained for men,\nEb                 F7       Bb\nPouring out love beyond our ken,\nBb            D7   Eb\nGiving us spotless purity,\nBb/F      F7        Bb\nBountiful Man of Calvary!\n\n[Verse 5]\nBb\nComfort of all my earthly way,\nEb                    F7         Bb\nJesus, I'll meet Thee some sweet day;\nBb           D7  Eb\nCenter of glory, Thee I'll see,\nBb/F      F7        Bb\nWonderful Man of Calvary!\n\n[Verse 6]\nBb\nGathered with Thee eternally,\nEb                  F7     Bb\nSharing Thy love by glassy sea,\nBb             D7 Eb\nLike Thee forever I shall be,\nBb/F      F7        Bb\nGlorified Man of Calvary!\n",
+   "check": "The chords follow the harmony of a printed hymnal score, simplified for band use. Send any fixes with Suggest a correction."
   },
   {
    "id": "hymn-im-not-ashamed-to-own-my-lord",
    "title": "I'm Not Ashamed to Own My Lord (At the Cross)",
    "artist": "Isaac Watts & Ralph E. Hudson (public domain)",
-   "key": 7,
+   "key": 2,
    "bandKey": null,
    "bpm": "",
    "time": "4/4",
    "map": "V1, Chorus, V2, Chorus, V3, Chorus, V4, Chorus",
-   "notes": "Words: Isaac Watts, 1709. Refrain and music: HUDSON, Ralph E. Hudson, 1885, the \"At the cross\" tune used at no. 611 in Redemption Songs. Public domain. Chords arranged for MSP Musician.",
+   "notes": "Words: Isaac Watts, 1709. Refrain and music: HUDSON, Ralph E. Hudson, 1885, the \"At the cross\" tune used at no. 611 in Redemption Songs. Public domain. Chords simplified from a printed score.",
    "singers": "",
    "link": "",
    "ccli": "",
-   "text": "[Verse 1]\n    G                     C\nI'm not ashamed to own my Lord,\n   D7            G\nOr to defend His cause,\n    G                     C\nMaintain the honor of His Word,\n    D7           G\nThe glory of His cross.\n\n[Chorus]\n       G                            C             G\nAt the cross, at the cross, where I first saw the light,\n        G                          D\nAnd the burden of my heart rolled away,\n       G                  C         G\nIt was there by faith I received my sight,\n             D7            G\nAnd now I am happy all the day!\n\n[Verse 2]\nG                         C\nJesus, my God! I know His name,\n    D7             G\nHis name is all my trust;\n    G                      C\nNor will He put my soul to shame,\n    D7             G\nNor let my hope be lost.\n\n[Verse 3]\nG                              C\nFirm as His throne His promise stands,\n    D7            G\nAnd He can well secure\n     G                     C\nWhat I've committed to His hands\n     D7           G\nTill the decisive hour.\n\n[Verse 4]\n     G                        C\nThen will He own my worthless name\n  D7                G\nBefore His Father's face,\n    G                C\nAnd in the new Jerusalem\n  D7              G\nAppoint my soul a place.\n",
-   "check": "The chords are MSP Musician's own arrangement of this hymn tune and haven't been checked against a hymnal yet: play it through once. Send any fixes with Suggest a correction."
-  },
-  {
-   "id": "hymn-jesus-is-all-the-world-to-me",
-   "title": "Jesus Is All the World to Me",
-   "artist": "Will L. Thompson (public domain)",
-   "key": 7,
-   "bandKey": null,
-   "bpm": "",
-   "time": "6/8",
-   "map": "V1, V2, V3, V4",
-   "notes": "Words and music: ELIZABETH, Will L. Thompson, 1904. Public domain. Chords arranged for MSP Musician.",
-   "singers": "",
-   "link": "",
-   "ccli": "",
-   "text": "[Verse 1]\nG\nJesus is all the world to me,\n   C                G\nMy life, my joy, my all;\nG\nHe is my strength from day to day,\n    A7              D\nWithout Him I would fall.\nD7                G\nWhen I am sad, to Him I go,\nD7               G\nNo other one can cheer me so;\n                  C\nWhen I am sad, He makes me glad,\n     G  D7      G\nHe's my Friend.\n\n[Verse 2]\nG\nJesus is all the world to me,\n   C                G\nMy Friend in trials sore;\nG\nI go to Him for blessings, and\n   A7                  D\nHe gives them o'er and o'er.\nD7                    G\nHe sends the sunshine and the rain,\nD7                     G\nHe sends the harvest's golden grain;\n                   C\nSunshine and rain, harvest of grain,\n     G  D7      G\nHe's my Friend.\n\n[Verse 3]\nG\nJesus is all the world to me,\n    C                G\nAnd true to Him I'll be;\nG\nOh, how could I this Friend deny,\n     A7              D\nWhen He's so true to me?\nD7              G\nFollowing Him I know I'm right,\nD7                 G\nHe watches o'er me day and night;\n                 C\nFollowing Him by day and night,\n     G  D7      G\nHe's my Friend.\n\n[Verse 4]\nG\nJesus is all the world to me,\n  C              G\nI want no better friend;\nG\nI trust Him now, I'll trust Him when\n       A7                  D\nLife's fleeting days shall end.\nD7                  G\nBeautiful life with such a Friend,\nD7                  G\nBeautiful life that has no end;\n               C\nEternal life, eternal joy,\n     G  D7      G\nHe's my Friend.\n",
-   "check": "The chords are MSP Musician's own arrangement of this hymn tune and haven't been checked against a hymnal yet: play it through once. Send any fixes with Suggest a correction."
+   "text": "[Verse 1]\n    D\nI'm not ashamed to own my Lord,\n   G    A7   D   A\nOr to defend His cause,\n    D\nMaintain the honor of His Word,\n    G     D/A A7 D\nThe glory of His cross.\n\n[Chorus]\n       D\nAt the cross, at the cross,\n        A\nWhere I first saw the light,\n        A7                         D\nAnd the burden of my heart rolled away,\n       G                  D\nIt was there by faith I received my sight,\n    Em/G     A7            D\nAnd now I am happy all the day!\n\n[Verse 2]\n  D\nJesus, my God! I know His name,\n    G       A7  D  A\nHis name is all my trust;\n    D\nNor will He put my soul to shame,\n    G      D/A  A7 D\nNor let my hope be lost.\n\n[Verse 3]\n     D\nFirm as His throne His promise stands,\n    G      A7   D A\nAnd He can well secure\n     D\nWhat I've committed to His hands\n     G     D/A A7 D\nTill the decisive hour.\n\n[Verse 4]\n     D\nThen will He own my worthless name\n  G        A7 D     A\nBefore His Father's face,\n    D\nAnd in the new Jerusalem\n  G        D/A  A7 D\nAppoint my soul a place.\n",
+   "check": "The chords follow the harmony of a printed hymnal score, simplified for band use. Send any fixes with Suggest a correction."
   },
   {
    "id": "hymn-look-ye-saints",
@@ -1276,28 +1164,12 @@
    "bpm": "",
    "time": "4/4",
    "map": "V1, V2, V3, V4",
-   "notes": "Words: Thomas Kelly, 1809. Music: REGENT SQUARE, Henry T. Smart, 1867, the tune at no. 33 in Redemption Songs. \"Crown Him! crown Him!\" is sung twice to fit the tune. Public domain. Chords arranged for MSP Musician.",
+   "notes": "Words: Thomas Kelly, 1809. Music: REGENT SQUARE, Henry T. Smart, 1867, the tune at no. 33 in Redemption Songs. \"Crown Him! crown Him!\" is sung twice to fit the tune. Public domain. Chords simplified from a printed score.",
    "singers": "",
    "link": "",
    "ccli": "",
-   "text": "[Verse 1]\nG                             C  G\nLook, ye saints, the sight is glorious;\nG              D       G\nSee the Man of Sorrows now;\n         D       Em        B7\nFrom the fight returned victorious,\nEm            A7        D\nEvery knee to Him shall bow:\nD7         G          C          D\nCrown Him! crown Him! Crown Him! crown Him!\nG        C        D7       G\nCrowns become the Victor's brow.\n\n[Verse 2]\nG                         C     G\nCrown the Savior, angels, crown Him;\nG                 D     G\nRich the trophies Jesus brings;\n       D       Em      B7\nIn the seat of power enthrone Him,\nEm                 A7     D\nWhile the vault of heaven rings:\nD7         G          C          D\nCrown Him! crown Him! Crown Him! crown Him!\nG         C      D7      G\nCrown the Savior King of kings.\n\n[Verse 3]\nG                   C       G\nSinners in derision crowned Him,\nG                D        G\nMocking thus the Savior's claim;\n           D      Em     B7\nSaints and angels crowd around Him,\nEm             A7         D\nOwn His title, praise His name:\nD7         G          C          D\nCrown Him! crown Him! Crown Him! crown Him!\nG       C         D7       G\nSpread abroad the Victor's fame!\n\n[Verse 4]\nG                          C G\nHark! those bursts of acclamation!\nG                   D       G\nHark! those loud triumphant chords!\n      D         Em      B7\nJesus takes the highest station;\nEm             A7      D\nO what joy the sight affords!\nD7         G          C          D\nCrown Him! crown Him! Crown Him! crown Him!\nG       C          D7      G\nKing of kings, and Lord of lords!\n",
-   "check": "The chords are MSP Musician's own arrangement of this hymn tune and haven't been checked against a hymnal yet: play it through once. Send any fixes with Suggest a correction."
-  },
-  {
-   "id": "hymn-never-alone-fear-not-i-am-with-thee",
-   "title": "Never Alone (Fear Not, I Am with Thee)",
-   "artist": "Eliza E. Hewitt; music credited to J. C. H. & V. A. White (public domain)",
-   "key": 7,
-   "bandKey": null,
-   "bpm": "",
-   "time": "6/8",
-   "map": "V1, Chorus, V2, Chorus, V3, Chorus",
-   "notes": "Words: Eliza E. Hewitt, 1898. Music: NEVER ALONE, credited to J. C. H. and V. A. White at no. 325 in Redemption Songs. These chords were worked out by ear, so check them against the hymnal first. Public domain. Chords arranged for MSP Musician.",
-   "singers": "",
-   "link": "",
-   "ccli": "",
-   "text": "[Verse 1]\nG               C    G                     D\n\"Fear not, I am with thee,\" blessed golden ray,\nG              C  G   D7             G\nLike a star of glory, lighting up my way!\nC                              G                   D\nThrough the clouds of midnight this bright promise shone:\nG             C     G\n\"I will never leave thee,\nD7                     G\nNever will leave thee alone.\"\n\n[Chorus]\nG          C     G          D7\nNo, never alone, no, never alone;\n   G                 C     G\nHe promised never to leave me,\nD7                 G\nNever to leave me alone.\nG          C     G          D7\nNo, never alone, no, never alone;\n   G                 C     G\nHe promised never to leave me,\nD7                 G\nNever to leave me alone.\n\n[Verse 2]\nG           C     G                    D\nRoses fade around me, lilies bloom and die,\nG                C  G    D7                G\nEarthly sunbeams vanish, radiant still the sky!\nC                      G                D\nJesus, Rose of Sharon, blooming for His own,\nG               C  G      D7                   G\nJesus, heaven's sunshine, never will leave me alone.\n\n[Verse 3]\nG              C    G                  D\nSteps unseen before me, hidden dangers near;\nG               C  G    D7                 G\nNearer still my Savior, whispering, \"Be of cheer\";\nC                               G                D\nJoys, like birds of springtime, to my heart have flown,\nG              C    G   D7                     G\nSinging all so sweetly, \"He will not leave me alone.\"\n",
-   "check": "The chords are MSP Musician's own arrangement of this hymn tune and haven't been checked against a hymnal yet: play it through once. Send any fixes with Suggest a correction."
+   "text": "[Verse 1]\nG                          D7 G\nLook, ye saints, the sight is glorious;\nC       G/B Em D7      G\nSee the Man of Sorrows now;\nG                       D7 Em B\nFrom the fight returned victorious,\nEm B  Em      D/A A7    D\nEvery knee to Him shall bow:\nD                     G     G7   C\nCrown Him! crown Him! Crown Him! crown Him!\nAm     G/B C  Em  G/D D7   G\nCrowns become the Victor's brow.\n\n[Verse 2]\nG                   D7    G\nCrown the Savior, angels, crown Him;\nC        G/B Em   D7    G\nRich the trophies Jesus brings;\nG                    D7 Em    B\nIn the seat of power enthrone Him,\nEm    B   Em       D/A A7 D\nWhile the vault of heaven rings:\nD                     G     G7   C\nCrown Him! crown Him! Crown Him! crown Him!\nAm    G/B C  Em  G/D  D7 G\nCrown the Savior King of kings.\n\n[Verse 3]\nG              D7   G\nSinners in derision crowned Him,\nC       G/B  Em  D7       G\nMocking thus the Savior's claim;\nG                       D7 Em  B\nSaints and angels crowd around Him,\nEm  B   Em     D/A    A7  D\nOwn His title, praise His name:\nD                     G     G7   C\nCrown Him! crown Him! Crown Him! crown Him!\nAm     G/B C  Em  G/D D7   G\nSpread abroad the Victor's fame!\n\n[Verse 4]\nG                       D7 G\nHark! those bursts of acclamation!\nC           G/B  Em D7      G\nHark! those loud triumphant chords!\nG                   D7  Em B\nJesus takes the highest station;\nEm B   Em      D/A   A7 D\nO what joy the sight affords!\nD                     G     G7   C\nCrown Him! crown Him! Crown Him! crown Him!\nAm   G/B C     Em  G/D  D7 G\nKing of kings, and Lord of lords!\n",
+   "check": "The chords follow the harmony of a printed hymnal score, simplified for band use. Send any fixes with Suggest a correction."
   },
   {
    "id": "hymn-jesus-is-coming-sing-the-glad-word",
@@ -1308,12 +1180,12 @@
    "bpm": "",
    "time": "6/8",
    "map": "V1, Chorus, V2, Chorus, V3, Chorus, V4, Chorus",
-   "notes": "Words: Daniel W. Whittle (1840-1901). Music: James McGranahan (1840-1907). Public domain. Chords arranged for MSP Musician.",
+   "notes": "Words: Daniel W. Whittle (1840-1901). Music: James McGranahan (1840-1907). Public domain. Chords simplified from a printed score.",
    "singers": "",
    "link": "",
    "ccli": "",
-   "text": "[Verse 1]\nBb                    F7       Bb\nJesus is coming! sing the glad word!\nBb                                  F\nComing for those He redeemed by His blood,\nBb                     Eb   Bb\nComing to reign as the glorified Lord!\nF7               Bb\nJesus is coming again!\n\n[Chorus]\nEb                  Bb\nJesus is coming, is coming again!\nBb               F\nJesus is coming again!\nBb                          Bb7          Eb\nShout the glad tidings o'er mountain and plain!\nF7               Bb\nJesus is coming again!\n\n[Verse 2]\nBb                   F7          Bb\nJesus is coming! the dead shall arise,\nBb                                   F\nLoved ones shall meet in a joyful surprise,\nBb                    Eb         Bb\nCaught up together to Him in the skies,\nF7               Bb\nJesus is coming again!\n\n[Verse 3]\nBb                   F7          Bb\nJesus is coming! His saints to release;\nBb                                  F\nComing to give to the warring earth peace;\nBb                      Eb           Bb\nSinning and sighing and sorrow shall cease,\nF7               Bb\nJesus is coming again!\n\n[Verse 4]\nBb                   F7         Bb\nJesus is coming! the promise is true;\nBb                                    F\nWho are the chosen, the faithful, the few,\nBb                       Eb          Bb\nWaiting and watching, prepared for review?\nF7               Bb\nJesus is coming again!\n",
-   "check": "The chords are MSP Musician's own arrangement of this hymn tune and haven't been checked against a hymnal yet: play it through once. Send any fixes with Suggest a correction."
+   "text": "[Verse 1]\nBb               F7            Bb\nJesus is coming! sing the glad word!\nBb                                  F\nComing for those He redeemed by His blood,\nBb        Eb           Bb\nComing to reign as the glorified Lord!\nF7               Bb\nJesus is coming again!\n\n[Chorus]\nEb                  Bb\nJesus is coming, is coming again!\nBb               F\nJesus is coming again!\nBb                          Bb7          Eb\nShout the glad tidings o'er mountain and plain!\nF7               Bb\nJesus is coming again!\n\n[Verse 2]\nBb                   F7          Bb\nJesus is coming! the dead shall arise,\nBb                                   F\nLoved ones shall meet in a joyful surprise,\nBb          Eb        Bb\nCaught up together to Him in the skies,\nF7               Bb\nJesus is coming again!\n\n[Verse 3]\nBb                   F7          Bb\nJesus is coming! His saints to release;\nBb                                  F\nComing to give to the warring earth peace;\nBb          Eb          Bb\nSinning and sighing and sorrow shall cease,\nF7               Bb\nJesus is coming again!\n\n[Verse 4]\nBb                   F7         Bb\nJesus is coming! the promise is true;\nBb                                    F\nWho are the chosen, the faithful, the few,\nBb          Eb           Bb\nWaiting and watching, prepared for review?\nF7               Bb\nJesus is coming again!\n",
+   "check": "The chords follow the harmony of a printed hymnal score, simplified for band use. Send any fixes with Suggest a correction."
   }
  ],
  "sets": []
