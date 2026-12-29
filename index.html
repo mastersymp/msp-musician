@@ -105,9 +105,17 @@ label.off{opacity:.5;pointer-events:none}#lsMsg{margin:0;min-height:1.4em;font-s
 #libnote:empty{display:none}
 .only-m{display:none}
 @media(max-width:820px){#v-charts{grid-template-columns:minmax(0,1fr)}#lib{position:fixed;inset:calc(58px + env(safe-area-inset-top)) auto calc(64px + env(safe-area-inset-bottom)) 0;width:min(320px,88vw);max-height:none;z-index:25;transform:translateX(-105%);transition:transform .2s;box-shadow:0 10px 40px #0006}body.libopen #lib{transform:none}.only-m{display:inline-flex}}
+/* while a set is playing, the sidebar lists the set's songs instead of the library */
+body.setplay #lib>:not(#playLib),body:not(.setplay) #playLib,body.setplay #bLib{display:none!important}
+#playLib{display:flex;flex-direction:column;min-height:0;flex:1}#playLib .libtop{gap:2px}#plTitle{font-size:17px;overflow-wrap:anywhere}
+#playList{list-style:none;margin:0;padding:6px;overflow:auto;flex:1;position:relative}
+#playList button{width:100%;min-height:44px;text-align:left;background:none;border:0;border-radius:8px;padding:9px 10px;cursor:pointer;display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:0 8px;align-items:center}
+#playList button:hover{background:var(--soft)}#playList button.on{background:color-mix(in srgb,var(--acc) 12%,var(--paper))}
+#playList .pn{font:600 14px 'IBM Plex Mono',monospace;color:var(--mute);text-align:right}#playList .la{grid-column:2/-1}
 </style>
 <main id="v-charts" class="view">
   <aside id="lib" aria-label="Song library">
+    <div id="playLib"><div class="libtop"><b id="plTitle"></b><span class="la" id="plMeta"></span></div><ol id="playList"></ol></div>
     <div class="libtop">
       <input id="q" type="search" placeholder="Search songs" aria-label="Search songs">
       <div class="row">
@@ -587,7 +595,7 @@ kbd{font:600 13px 'IBM Plex Mono',monospace;border:1px solid var(--line);border-
 <li>Already have the list written down? Use <b>Build from a list</b> instead; the steps are below.</li>
 <li>Add songs from the search box, or use <b>Add to set…</b> on any chart. Reorder with <b>↑ ↓</b>, set each song’s key, and add a note per song.</li>
 <li>Song not in the library, or a set that’s coming together on the spot? Type its name in the search box and tap <b>+ Add “…” as a new song</b>. It goes into the library like any other song, with just its title, and keeps its place in the set. Open it in <b>Charts</b> and tap <b>Edit</b> whenever you want to add the chart, key and other details.</li>
-<li>Tap <b>Play set</b>. Each chart opens in its set key, with the song number, its note and a <b>Next</b> button at the top.</li>
+<li>Tap <b>Play set</b>. You stay in the <b>Set lists</b> tab: each chart opens in its set key, with the song number, its note and a <b>Next</b> button at the top, and the set’s songs are listed in the sidebar in place of the library (on a phone, tap <b>Songs</b>). Tap a song to jump to it, or <b>Set list</b> to go back to the list. If you open another tab, <b>Set lists</b> brings you back to the song you were on.</li>
 </ol>
 <p><b>Copy list</b> gives a WhatsApp-ready running order. <b>Copy all charts</b> copies every song in its set key. <b>Print set</b> prints one song per page. Band set lists are read-only; tap <b>Make my copy</b> to change one.</p>
 <p><b>Share…</b> sends the set list as a message (song names and keys, for WhatsApp) or as a file that includes the charts. Someone else opens that file with <b>Charts → Restore / import</b>.</p>
@@ -1138,8 +1146,9 @@ keyOpts($('#kSel'));keyOpts($('#fKey'));keyOpts($('#fBand'),true);
 
 /* ---------- views ---------- */
 function go(v){location.hash=v}
-function route(){const h=location.hash.slice(1),v=['builder','sets','guide','settings','train','stems'].includes(h)?h:'charts';$('#v-charts').hidden=v!='charts';$('#v-builder').hidden=v!='builder';$('#v-sets').hidden=v!='sets';$('#v-guide').hidden=v!='guide';$('#v-settings').hidden=v!='settings';$('#v-train').hidden=v!='train';$('#v-stems').hidden=v!='stems';$('#gear').classList.toggle('on',v=='settings');$('#toTop').hidden=true;if(v=='guide'){lsSet('dpga-guide-seen',1);$('#hello').hidden=true}if(typeof asStop=='function'&&v!='charts')asStop();$$('.tabbar button').forEach(b=>{b.classList.toggle('on',b.dataset.v==v);b.setAttribute('aria-current',b.dataset.v==v?'page':'false')});scrollTo(0,0);if(v=='builder')renderBuilder();if(v=='sets')enterSets();if(v=='settings'&&typeof enterSettings=='function')enterSettings();if(v!='train'&&typeof ryStop=='function')ryStop();if(v=='train'&&typeof enterTrain=='function')enterTrain();if(v=='stems'&&typeof enterStems=='function')enterStems()}
-$$('.tabbar button').forEach(b=>b.onclick=()=>go(b.dataset.v));
+function route(){let h=location.hash.slice(1);const play=h=='setplay'&&!!PS&&!!getSet(PS.id);if(h=='setplay'&&!play){h='sets';history.replaceState(null,'','#sets')}
+  const v=play?'sets':['builder','sets','guide','settings','train','stems'].includes(h)?h:'charts';$('#v-charts').hidden=v!='charts'&&!play;$('#v-builder').hidden=v!='builder';$('#v-sets').hidden=v!='sets'||play;$('#v-guide').hidden=v!='guide';$('#v-settings').hidden=v!='settings';$('#v-train').hidden=v!='train';$('#v-stems').hidden=v!='stems';$('#gear').classList.toggle('on',v=='settings');$('#toTop').hidden=true;document.body.classList.toggle('setplay',play);document.body.classList.remove('libopen');$('#lib').setAttribute('aria-label',play?'Songs in this set':'Song library');if(v=='guide'){lsSet('dpga-guide-seen',1);$('#hello').hidden=true}if(typeof asStop=='function'&&$('#v-charts').hidden)asStop();$$('.tabbar button').forEach(b=>{b.classList.toggle('on',b.dataset.v==v);b.setAttribute('aria-current',b.dataset.v==v?'page':'false')});scrollTo(0,0);if(v=='builder')renderBuilder();if(play)enterPlay();else if(v=='sets'){endPlay();enterSets()}else if(v=='charts')leavePlay();if(v=='settings'&&typeof enterSettings=='function')enterSettings();if(v!='train'&&typeof ryStop=='function')ryStop();if(v=='train'&&typeof enterTrain=='function')enterTrain();if(v=='stems'&&typeof enterStems=='function')enterStems()}
+$$('.tabbar button').forEach(b=>b.onclick=()=>go(b.dataset.v=='sets'&&PS&&!inPlay()?'setplay':b.dataset.v));
 addEventListener('hashchange',route);
 
 /* ---------- library ---------- */
@@ -1156,7 +1165,7 @@ function renderList(){const q=$('#q').value.trim().toLowerCase();
   const u=$('#upAll');if(u)u.onclick=uploadLocal}
 async function uploadLocal(){let ok=0;for(const x of [...localSets]){try{await db.collection('sets').doc(x.id).set(cleanSet(x));localSets=localSets.filter(y=>y.id!=x.id)}catch(e){break}}lsSet(LSS,localSets);for(const c of [...local]){try{await db.collection('charts').doc(c.id).set(clean(c));ok++;local=local.filter(x=>x.id!=c.id)}catch(e){toast('Stopped: couldn’t save to the band library.');break}}lsSet(LS,local);if(ok)toast(ok+' song'+(ok>1?'s':'')+' added to the band library');renderList()}
 $('#q').oninput=renderList;
-$('#list').onclick=e=>{const b=e.target.closest('[data-id]');if(b){PS=null;openChart(b.dataset.id);document.body.classList.remove('libopen')}};
+$('#list').onclick=e=>{const b=e.target.closest('[data-id]');if(b){openChart(b.dataset.id);document.body.classList.remove('libopen')}};
 
 /* ---------- chart view ---------- */
 function openChart(id){document.body.classList.remove('phsong');const c=get(id);if(!c){showEmpty();return}if(S.cur!=id&&typeof stopClk=='function'){stopClk(true);M.taps=[]}S.cur=id;S.show=prefKey(c);saveView();if(typeof songTempo=='function')songTempo();
@@ -1237,10 +1246,10 @@ $('#bStage').onclick=async()=>{const on=document.body.classList.toggle('stage');
 document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&document.body.classList.contains('stage')){document.body.classList.remove('stage');$('#bStage').textContent='Stage';wlOff()}});
 $('#body').onclick=e=>{const b=e.target.closest('[data-c]');if(b){fromChart=true;setChordName(b.dataset.c);B.key=S.show;go('builder')}};
 $('#bLib').onclick=$('#eLib').onclick=()=>document.body.classList.toggle('libopen');
-document.addEventListener('click',e=>{if(document.body.classList.contains('libopen')&&!e.target.closest('#lib,#bLib,#eLib'))document.body.classList.remove('libopen')},true);
+document.addEventListener('click',e=>{if(document.body.classList.contains('libopen')&&!e.target.closest('#lib,#bLib,#eLib,#spSongs'))document.body.classList.remove('libopen')},true);
 addEventListener('keydown',e=>{if(e.key=='Escape')document.body.classList.remove('libopen')});
 addEventListener('keydown',e=>{if(e.target.closest('input,textarea,select')||e.ctrlKey||e.metaKey||e.altKey)return;
-  if(e.key=='/'&&!$('#v-charts').hidden){e.preventDefault();document.body.classList.add('libopen');$('#q').focus();return}
+  if(e.key=='/'&&!$('#v-charts').hidden&&!inPlay()){e.preventDefault();document.body.classList.add('libopen');$('#q').focus();return}
   if($('#viewer').hidden||$('#v-charts').hidden)return;const k=e.key;
   if(k=='ArrowRight'||k=='ArrowLeft'){songStep(k=='ArrowRight'?1:-1);e.preventDefault()}
   else if(k=='PageDown'||k=='PageUp'){secStep(k=='PageDown'?1:-1);e.preventDefault()}
@@ -1258,12 +1267,12 @@ $('#bEdit').onclick=()=>{const c=get(S.cur);if(!c)return;if(!isBand(c))return op
   if(cp){openChart(cp.id);openEditor({...cp},'You already have your own copy of this song, so you’re editing that. The band’s version stays as it is.');return}
   openEditor({...c,id:null,src:'mine',origin:c.id,bandKey:myKeys[c.id]??c.bandKey},'You’re making your own copy. It saves under My charts on this device; the band’s version stays as it is and keeps updating.')};
 $('#fDetect').onclick=()=>{const k=guessKey($('#fText').value);$('#fKey').value=k;toast('Looks like '+KEYS[k]+' — change it if that’s wrong')};
-$('#fCancel').onclick=()=>{editing=null;S.cur&&get(S.cur)?openChart(S.cur):showEmpty()};
-$('#fDel').onclick=async()=>{if(!editing||!editing.id)return;if(!await confirmBox('Delete “'+$('#fTitle').value+'”?',shared?'It will be removed from the band library for everyone.':'It will be removed from this device.'))return;if(await remove(editing.id)){editing=null;toast('Song deleted');const f=all()[0];f?openChart(f.id):showEmpty()}};
+$('#fCancel').onclick=()=>{editing=null;if(inPlay())return showSetSong();S.cur&&get(S.cur)?openChart(S.cur):showEmpty()};
+$('#fDel').onclick=async()=>{if(!editing||!editing.id)return;if(!await confirmBox('Delete “'+$('#fTitle').value+'”?',shared?'It will be removed from the band library for everyone.':'It will be removed from this device.'))return;if(await remove(editing.id)){editing=null;toast('Song deleted');if(inPlay())return showSetSong();const f=all()[0];f?openChart(f.id):showEmpty()}};
 $('#editor').onsubmit=async e=>{e.preventDefault();const{text,meta}=normalize($('#fText').value);
   const c={...editing,id:editing.id||newId(),title:$('#fTitle').value.trim()||meta.title||'Untitled',artist:$('#fArtist').value.trim()||meta.artist||'',key:+$('#fKey').value,bandKey:$('#fBand').value===''?null:+$('#fBand').value,bpm:$('#fBpm').value.trim()||meta.bpm||'',time:$('#fTime').value.trim()||meta.time||'',text,map:$('#fMap').value.trim(),singers:$('#fSing').value.trim(),check:$('#fCheck').value.trim(),notes:$('#fNotes').value.trim(),link:$('#fLink').value.trim(),ccli:$('#fCcli').value.trim()};
   if(c.link&&!httpsUrl(c.link)){toast('The reference link needs to start with https://');return}
-  delete c.sample;if(await persist(c)){editing=null;toast('Saved');openChart(c.id)}};
+  delete c.sample;if(await persist(c)){editing=null;toast('Saved');inPlay()?showSetSong():openChart(c.id)}};
 $('#bNew').onclick=()=>openEditor({title:'',key:7,text:''},'Type or paste the chart below.');
 
 /* ---------- import ---------- */
@@ -1421,12 +1430,12 @@ $('#dia').onclick=e=>{const b=e.target.closest('[data-n]');if(b){setChordName(b.
 $('#piano').onclick=e=>{const k=e.target.closest('[data-m]');if(!k)return;const m=+k.dataset.m;if(B.mode=='notes'){B.sel.has(m)?B.sel.delete(m):B.sel.add(m);renderBuilder()}play([m])};
 $('#bClear').onclick=()=>{B.sel.clear();renderBuilder()};
 $('#bPlay').onclick=()=>play(B.mode=='name'?(chordData()?.mids||[]):[...B.sel]);
-$('#bBack').onclick=()=>{fromChart=false;go('charts')};
+$('#bBack').onclick=()=>{fromChart=false;go(PS&&viewFor=='set'?'setplay':'charts')};
 let ac;function play(mids){try{ac=tctx();ac.resume();const t0=ac.currentTime+.02;
   [...mids].sort((a,b)=>a-b).forEach((m,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=t0+i*.045;o.type='triangle';o.frequency.value=440*2**((m-69)/12);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.16,t+.012);g.gain.exponentialRampToValueAtTime(.001,t+2);o.connect(g).connect(TP.bus.piano);o.start(t);o.stop(t+2.05)})}catch(e){}}
 
 /* ---------- set lists ---------- */
-const LSS='dpga-sets-v1';let localSets=lsGet(LSS,[]).map(x=>x.src=='band'&&x.edited?{...x,origin:x.id,id:'s'+Date.now().toString(36)+Math.random().toString(36).slice(2,7),src:'mine'}:x.src=='band'?x:{...x,src:'mine'}),sharedSets=null,SE=null,seT=null,seQ=Promise.resolve(),PS=null;
+const LSS='dpga-sets-v1';let localSets=lsGet(LSS,[]).map(x=>x.src=='band'&&x.edited?{...x,origin:x.id,id:'s'+Date.now().toString(36)+Math.random().toString(36).slice(2,7),src:'mine'}:x.src=='band'?x:{...x,src:'mine'}),sharedSets=null,SE=null,seT=null,seQ=Promise.resolve(),PS=location.hash=='#setplay'?lsGet('dpga-play',null):null,viewFor='charts';
 const allSets=()=>sharedSets??localSets,getSet=id=>allSets().find(x=>x.id==id);
 const cleanSet=d=>({title:String(d.title||'Sunday service').slice(0,120),date:String(d.date||''),notes:String(d.notes||'').slice(0,4000),items:(Array.isArray(d.items)?d.items:[]).filter(i=>i&&(i.id||String(i.title||'').trim())).slice(0,60).map(i=>({id:String(i.id||''),...(i.id?{}:{title:String(i.title).trim().slice(0,120)}),key:i.key==null||i.key===''||!Number.isFinite(+i.key)?null:md(+i.key),note:String(i.note||'').slice(0,200)})),origin:String(d.origin||''),updated:+d.updated||0});
 async function persistSet(x,keep){if(!keep)x.updated=Date.now();const body=cleanSet(x);
@@ -1489,18 +1498,31 @@ $('#sCopy').onclick=async()=>{const L=[setHead(SE),''];SE.items.forEach((it,i)=>
 $('#sCopyAll').onclick=async()=>{const keep=S.show,parts=[setHead(SE)+(S.mode=='num'?' (Nashville numbers)':'')];SE.items.forEach((it,i)=>{const c=iSong(it);if(!c){if(!it.id)parts.push(`${i+1}. ${it.title}${it.key==null?'':' — '+KEYS[it.key]} (no chart)${it.note?'\n'+it.note:''}`);return}S.show=itemKey(it);parts.push(`${i+1}. ${c.title} — ${S.mode=='num'?'1 = ':'Key: '}${KEYS[S.show]}${it.note?'\n'+it.note:''}\n\n${renderChart(c).txt.trim()}`)});S.show=keep;
   try{await navigator.clipboard.writeText(parts.join('\n\n—————\n\n')+'\n');toast('All charts copied in their set keys')}catch(e){toast('Copy was blocked by the browser')}};
 $('#sPlay').onclick=()=>playSet(0);
-function curPlay(){return PS?(SE&&SE.id==PS.id?SE:getSet(PS.id)):null}
-function playSet(i){if(!SE||!SE.items.length){toast('Add some songs first');return}if(seT)persistSetCopy(SE);PS={id:SE.id,i};go('charts');showSetSong()}
-function showSetSong(){const x=curPlay();if(!x||!x.items.length){PS=null;renderSetBar();return}PS.i=Math.max(0,Math.min(PS.i,x.items.length-1));const it=x.items[PS.i];
-  const c=iSong(it);if(!c){if(it.id){toast('Song '+(PS.i+1)+' is no longer in the library');return}showPh(it);return}const cp=!db&&copyOf(c.id);openChart(cp?cp.id:c.id);S.show=itemKey(it);renderViewer();scrollTo(0,0)}
-/* a title-only song while playing a set: a card with its name, key and note in place of the chart */
+/* Playing a set happens in the Set lists tab (#setplay). It borrows the chart view from Charts, so viewFor says which tab the chart on show belongs to.
+   PS (set id + song number) is kept while other tabs are open, so Set lists comes back to the same song. */
+const inPlay=()=>!!PS&&document.body.classList.contains('setplay');
+function curPlay(){return inPlay()?(SE&&SE.id==PS.id?SE:getSet(PS.id)):null}
+function playSet(i){if(!SE||!SE.items.length){toast('Add some songs first');return}if(seT)persistSetCopy(SE);PS={id:SE.id,i};viewFor='charts';$('#editor').hidden=true;go('setplay')}
+function enterPlay(){if(!$('#editor').hidden){renderPlayList();return}if(viewFor=='set')refreshPlay();else showSetSong()}
+function leavePlay(){if(viewFor!='set')return;viewFor='charts';if(!$('#editor').hidden)return;S.cur&&get(S.cur)?openChart(S.cur):showEmpty()}
+function endPlay(){if(!PS)return;const id=PS.id;PS=null;if(getSet(id))openSet(id)}
+function setShown(it){const c=iSong(it),ph=document.body.classList.contains('phsong');return c?!ph&&(c.id==S.cur||!!get(S.cur)&&get(S.cur).origin==c.id):ph}
+/* the library or the set changed underneath: keep the chart and its key if it's still the right song */
+function refreshPlay(){const x=curPlay(),it=x&&x.items[PS.i];if(it&&iSong(it)&&setShown(it))renderViewer();else showSetSong()}
+function showSetSong(){const x=curPlay();if(!x||!x.items.length){PS=null;go('sets');return}viewFor='set';PS.i=Math.max(0,Math.min(PS.i,x.items.length-1));const it=x.items[PS.i];
+  const c=iSong(it);if(!c){showPh(it);return}const cp=!db&&copyOf(c.id);openChart(cp?cp.id:c.id);S.show=itemKey(it);renderViewer();scrollTo(0,0)}
+function renderPlayList(){const x=curPlay();if(!x)return;lsSet('dpga-play',PS);$('#plTitle').textContent=x.title;$('#plMeta').textContent=[fmtDate(x.date),x.items.length+' song'+(x.items.length==1?'':'s')].filter(Boolean).join(' · ');
+  const l=$('#playList');l.innerHTML=x.items.map((it,i)=>{const k=itemKey(it);return`<li><button data-i="${i}"${i==PS.i?' class="on" aria-current="true"':''}><span class="pn">${i+1}</span><span class="lt">${esc(iTitle(it))}</span><span class="lk">${k==null||!iSong(it)&&it.id?'':esc(KEYS[k])}</span>${it.note?`<span class="la">${esc(it.note)}</span>`:''}</button></li>`}).join('');
+  const on=l.querySelector('.on');if(on){const t=on.offsetTop,b=t+on.offsetHeight;if(t<l.scrollTop)l.scrollTop=t-6;else if(b>l.scrollTop+l.clientHeight)l.scrollTop=b-l.clientHeight+6}}
+$('#playList').onclick=e=>{const b=e.target.closest('[data-i]');if(!b||!PS)return;PS.i=+b.dataset.i;document.body.classList.remove('libopen');showSetSong()};
+/* a title-only song (or one since deleted) while playing a set: a card with its name, key and note in place of the chart */
 function showPh(it){document.body.classList.add('phsong');$('#editor').hidden=true;$('#empty').hidden=true;$('#viewer').hidden=false;
-  $('#phCard').innerHTML=`<small>No chart in the library</small><h1>${esc(it.title)}</h1>${it.key==null?'':`<p class="phk">Key of <b>${KEYS[it.key]}</b></p>`}${it.note?`<p><i>${esc(it.note)}</i></p>`:''}`;renderSetBar();scrollTo(0,0)}
+  $('#phCard').innerHTML=`<small>No chart in the library</small><h1>${esc(iTitle(it))}</h1>${it.key==null?'':`<p class="phk">Key of <b>${KEYS[it.key]}</b></p>`}${it.note?`<p><i>${esc(it.note)}</i></p>`:''}`;renderSetBar();scrollTo(0,0)}
 function stepSet(d){const x=curPlay();if(!x)return;const n=PS.i+d;if(n<0||n>=x.items.length)return;PS.i=n;showSetSong()}
-function renderSetBar(){const sb=$('#setBar'),x=curPlay(),it=x&&x.items[PS.i],ic=it&&iSong(it),ph=it&&!ic&&!it.id&&document.body.classList.contains('phsong');if(!ph)document.body.classList.remove('phsong');
-  if(!it||!ph&&(!ic||ic.id!=S.cur&&!(get(S.cur)&&get(S.cur).origin==ic.id))){sb.hidden=true;return}const nx=x.items[PS.i+1],nc=nx&&iTitle(nx);sb.hidden=false;
-  sb.innerHTML=`<button class="sbb" id="spPrev"${PS.i?'':' disabled'}>‹ Prev</button><span class="sbt"><b>${esc(x.title)}</b> · song ${PS.i+1} of ${x.items.length}${it.note?` · <i>${esc(it.note)}</i>`:''}</span><button class="sbb" id="spNext"${nx?'':' disabled'}>${nc?'Next: '+esc(nc)+' ›':'End of set'}</button><button class="sbb" id="spExit">Set list</button>`;
-  $('#spPrev').onclick=()=>stepSet(-1);$('#spNext').onclick=()=>stepSet(1);$('#spExit').onclick=()=>{const id=PS.id;PS=null;document.body.classList.remove('phsong');go('sets');openSet(id)}}
+function renderSetBar(){renderPlayList();const sb=$('#setBar'),x=curPlay(),it=x&&x.items[PS.i],ic=it&&iSong(it),ph=it&&!ic&&document.body.classList.contains('phsong');if(!ph)document.body.classList.remove('phsong');
+  if(!it||!setShown(it)){sb.hidden=true;return}const nx=x.items[PS.i+1],nc=nx&&iTitle(nx);sb.hidden=false;
+  sb.innerHTML=`<button class="sbb only-m" id="spSongs">Songs</button><button class="sbb" id="spPrev"${PS.i?'':' disabled'}>‹ Prev</button><span class="sbt"><b>${esc(x.title)}</b> · song ${PS.i+1} of ${x.items.length}${it.note?` · <i>${esc(it.note)}</i>`:''}</span><button class="sbb" id="spNext"${nx?'':' disabled'}>${nc?'Next: '+esc(nc)+' ›':'End of set'}</button><button class="sbb" id="spExit">Set list</button>`;
+  $('#spPrev').onclick=()=>stepSet(-1);$('#spNext').onclick=()=>stepSet(1);$('#spExit').onclick=()=>go('sets');$('#spSongs').onclick=()=>document.body.classList.toggle('libopen')}
 $('#addSet').onchange=async e=>{const v=e.target.value;e.target.value='';if(!v||!S.cur)return;const c=get(S.cur);const item={id:S.cur,key:S.show==prefKey(c)?null:S.show,note:''};
   let x;if(v=='__new'){x={id:newId(),title:'Sunday service',date:nextSunday(),notes:'',items:[item]}}else{const g=SE&&SE.id==v?SE:getSet(v);if(!g)return;x=JSON.parse(JSON.stringify(g));x.items.push(item)}
   if(SE&&SE.id==x.id)SE=x;if(await persistSetCopy(x)){toast('Added to '+(fmtDate(x.date,1)?fmtDate(x.date,1)+' · ':'')+x.title+' in '+KEYS[S.show]);renderViewer()}};
@@ -1573,21 +1595,21 @@ async function syncBand(){let L=null;try{const r=await fetch('library.json',{cac
     return[arr.filter(y=>y.src!='band').map(y=>ids.has(y.id)?{...y,id:'c'+Math.random().toString(36).slice(2,10),origin:y.id}:y).concat(band),ch]};
   bandOn=true;renderList();let a,b;[local,a]=merge(local,L.songs,clean);[localSets,b]=merge(localSets,Array.isArray(L.sets)?L.sets:[],cleanSet);lsSet(LS,local);lsSet(LSS,localSets);
   const d=L.exported&&new Date(L.exported);setStatus('Band library'+(d&&!isNaN(d)?' · '+d.toLocaleDateString(undefined,{day:'numeric',month:'short'}):''),true);
-  if(a||b){renderList();renderSetList();if(!$('#editor').hidden)return;if(S.cur&&get(S.cur))renderViewer();else if(all()[0])openChart([...all()].sort((x,y)=>x.title.localeCompare(y.title))[0].id);if(!$('#v-sets').hidden)enterSets()}}
+  if(a||b){renderList();renderSetList();if(!$('#editor').hidden)return;if(inPlay())refreshPlay();else if(S.cur&&get(S.cur))renderViewer();else if(all()[0])openChart([...all()].sort((x,y)=>x.title.localeCompare(y.title))[0].id);if(!$('#v-sets').hidden)enterSets()}}
 
 /* ---------- navigation ---------- */
 function songOrder(){const arr=[...all()].sort((a,b)=>a.title.localeCompare(b.title));return db||!arr.some(isBand)?arr:arr.filter(isBand).concat(arr.filter(c=>!isBand(c)))}
-function songStep(d){if(PS){stepSet(d);return}const o=songOrder(),i=o.findIndex(c=>c.id==S.cur);const n=o[i+d];if(!n){toast(d>0?'That’s the last song':'That’s the first song',1500);return}openChart(n.id);scrollTo({top:0})}
+function songStep(d){if(inPlay()){stepSet(d);return}const o=songOrder(),i=o.findIndex(c=>c.id==S.cur);const n=o[i+d];if(!n){toast(d>0?'That’s the last song':'That’s the first song',1500);return}openChart(n.id);scrollTo({top:0})}
 const secEls=()=>$$('#body .sec');
 const topOff=()=>{const tb=$('.tb');if(!tb)return 12;const cs=getComputedStyle(tb);return cs.position=='sticky'?(parseFloat(cs.top)||0)+tb.offsetHeight+8:12};
 function curSec(){const off=topOff()+4,els=secEls();let i=0;els.forEach((el,j)=>{if(el.getBoundingClientRect().top<=off)i=j});return i}
 function secGo(i){const els=secEls();if(!els[i])return;const y=els[i].getBoundingClientRect().top+scrollY-topOff();scrollTo({top:Math.max(0,y),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
 function secStep(d){const els=secEls();if(!els.length)return;const i=curSec(),atBottom=innerHeight+scrollY>=document.documentElement.scrollHeight-4;
-  if(d>0&&(atBottom||i>=els.length-1)){if(PS)stepSet(1);else toast('End of the song',1200);return}
-  if(d<0&&scrollY<4){if(PS)stepSet(-1);return}
+  if(d>0&&(atBottom||i>=els.length-1)){if(inPlay())stepSet(1);else toast('End of the song',1200);return}
+  if(d<0&&scrollY<4){if(inPlay())stepSet(-1);return}
   secGo(d>0?i+1:(els[i].getBoundingClientRect().top<topOff()-20?i:i-1))}
 function navSecs(){const els=secEls();$('#nSecs').innerHTML=els.map((el,i)=>{const h=el.querySelector('h3');return`<button data-n="${i}">${esc(h?h.textContent:'Start')}</button>`}).join('');
-  const o=songOrder(),i=o.findIndex(c=>c.id==S.cur);$('#nPrev').disabled=!PS&&i<=0;$('#nNext').disabled=!PS&&(i<0||i>=o.length-1);navMark();if(S.cur!=AS.song){AS.song=S.cur;asLoad()}}
+  const o=songOrder(),i=o.findIndex(c=>c.id==S.cur);$('#nPrev').disabled=!inPlay()&&i<=0;$('#nNext').disabled=!inPlay()&&(i<0||i>=o.length-1);navMark();if(S.cur!=AS.song){AS.song=S.cur;asLoad()}}
 let lastSec=-1;function navMark(){const i=curSec();if(i==lastSec&&$('#nSecs .on'))return;lastSec=i;$$('#nSecs button').forEach(b=>b.classList.toggle('on',+b.dataset.n==i));const on=$('#nSecs .on');if(on){const p=on.parentElement;const x=on.offsetLeft-p.offsetLeft;if(x<p.scrollLeft||x+on.offsetWidth>p.scrollLeft+p.clientWidth)p.scrollTo({left:x-20})}}
 $('#nSecs').onclick=e=>{const b=e.target.closest('[data-n]');if(b)secGo(+b.dataset.n)};
 $('#nPrev').onclick=()=>songStep(-1);$('#nNext').onclick=()=>songStep(1);
@@ -2471,7 +2493,7 @@ $('#fbCopy').onclick=async()=>{if(!sugReady())return;try{await navigator.clipboa
 /* report a problem */
 const PR_VIEW={'v-charts':'Charts','v-sets':'Set lists','v-builder':'Chord builder','v-guide':'Guide','v-train':'Training','v-stems':'Stem splitter','v-settings':'Settings'};
 let prVer='';
-$('#bProblem').onclick=async()=>{sugPaint();const v=[...$$('main.view')].find(m=>!m.hidden);const w=v&&PR_VIEW[v.id];if(w)$('#prWhere').value=w;
+$('#bProblem').onclick=async()=>{sugPaint();const v=[...$$('main.view')].find(m=>!m.hidden);const w=inPlay()?'Set lists':v&&PR_VIEW[v.id];if(w)$('#prWhere').value=w;
   $('#prName').value=$('#prName').value||sgName();$('#prDlg').hidden=false;$('#prMsg').focus();
   try{if(!prVer&&self.caches)prVer=(await caches.keys()).filter(k=>/^musician-v\d+$/.test(k)).sort((a,b)=>parseInt(a.slice(10))-parseInt(b.slice(10))).pop()||''}catch(e){}};
 const prText=()=>{let c=null;try{c=S.cur&&get(S.cur)}catch(e){}const L=['Problem report for MSP Musician','','Where: '+$('#prWhere').value,'','What went wrong:',$('#prMsg').value.trim()];
@@ -2562,7 +2584,7 @@ $('#v-guide').onclick=e=>{const a=e.target.closest('.gtoc a');if(!a)return;e.pre
 if(inClaude())$('#bPrint').hidden=$('#sPrint').hidden=true;
 if(!inClaude()&&'serviceWorker' in navigator&&(location.protocol=='https:'||location.hostname=='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 route();renderClk();
-if(S.cur&&get(S.cur))openChart(S.cur);else if(all()[0])openChart(all().sort((a,b)=>a.title.localeCompare(b.title))[0].id);else showEmpty();
+if(inPlay()){/* route() has opened the set's song */}else if(S.cur&&get(S.cur))openChart(S.cur);else if(all()[0])openChart(all().sort((a,b)=>a.title.localeCompare(b.title))[0].id);else showEmpty();
 (async()=>{try{db=window.claude&&window.claude.use?await window.claude.use('db'):null}catch(e){db=null}
   if(!db){syncBand();return}
   setStatus('Connecting to band library…');
@@ -2570,11 +2592,11 @@ if(S.cur&&get(S.cur))openChart(S.cur);else if(all()[0])openChart(all().sort((a,b
   db.collection('charts').onSnapshot(snap=>{if(!snap.metadata.fromCache)clearTimeout(tm);
     shared=snap.docs.filter(d=>d.exists).map(d=>({id:d.id,...clean(d.data()||{})}));setStatus('Band library',true);
     renderList();if(!$('#editor').hidden)return;
-    if(S.cur&&get(S.cur))renderViewer();else if(shared.length)openChart([...shared].sort((a,b)=>a.title.localeCompare(b.title))[0].id);else showEmpty()},
+    if(inPlay())refreshPlay();else if(S.cur&&get(S.cur))renderViewer();else if(shared.length)openChart([...shared].sort((a,b)=>a.title.localeCompare(b.title))[0].id);else showEmpty()},
    e=>{clearTimeout(tm);shared=null;setStatus('Saved on this device');renderList()});
   db.collection('sets').onSnapshot(snap=>{sharedSets=snap.docs.filter(d=>d.exists).map(d=>({id:d.id,...cleanSet(d.data()||{})}));renderSetList();
     if(SE){const x=getSet(SE.id);if(x&&!seT&&!$('#setEd').contains(document.activeElement)){SE=JSON.parse(JSON.stringify(x));if(!$('#v-sets').hidden)renderSetEd()}}
-    if(!$('#v-sets').hidden&&!SE)enterSets();if(PS&&!$('#viewer').hidden)renderSetBar()},
+    if(!$('#v-sets').hidden&&!SE)enterSets();if(inPlay()&&$('#editor').hidden)refreshPlay()},
    e=>{sharedSets=null;renderSetList()})})();
 }
 </script>
