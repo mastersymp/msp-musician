@@ -12,7 +12,7 @@ Chord charts, Nashville numbers, set lists, click and stem tracks, a chord build
 
 Songs and set lists update by themselves whenever you open the app with internet.
 
-The full manual is the **Guide** tab inside the app. When a feature changes, update the Guide (`#v-guide` in `index.html`) in the same pull request. The app carries a **Beta** label next to the logo and on the launch screen.
+The full manual is the **Guide** tab inside the app. When a feature changes, update the Guide (`#v-guide` in `index.html`) in the same pull request.
 
 ## Band library and My charts
 
