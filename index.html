@@ -57,7 +57,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 @keyframes spIn{from{opacity:0;transform:scale(.94)}}@keyframes spBar{from{transform:scaleY(0)}}
 @media(prefers-reduced-motion:reduce){#splash .sp,#splash i{animation:none}}
 @media print{#splash{display:none}}
-</style><div class="sp"><img src="brand/msp-logo.png" alt=""><i></i><div class="w"><b>MUSICIAN</b><span>CHARTS · SET LISTS ·<br> CLICK · TRAINER</span><span class="beta">Beta</span></div></div></div>
+</style><div class="sp"><img src="brand/msp-logo.png" alt=""><i></i><div class="w"><b>MUSICIAN</b><span>CHARTS · SET LISTS ·<br> CLICK · TRAINER</span></div></div></div>
 <script>window.MSP_ERR=[];addEventListener('error',e=>{try{MSP_ERR.push(new Date().toTimeString().slice(0,8)+' '+(e.message||'error')+(e.filename?' @'+e.filename.split('/').pop()+':'+e.lineno:''));MSP_ERR.splice(0,MSP_ERR.length-5)}catch(x){}});addEventListener('unhandledrejection',e=>{try{MSP_ERR.push(new Date().toTimeString().slice(0,8)+' '+String(e.reason&&e.reason.message||e.reason).slice(0,200));MSP_ERR.splice(0,MSP_ERR.length-5)}catch(x){}});</script>
 <script>(()=>{const t0=Date.now(),el=document.getElementById('splash');let done=false;const hide=()=>{if(done)return;done=true;el.classList.add('out');setTimeout(()=>el.remove(),500)};
 el.onclick=hide;addEventListener('load',()=>setTimeout(hide,Math.max(0,1100-(Date.now()-t0))));setTimeout(hide,4000)})()</script>
@@ -69,8 +69,6 @@ label.off{opacity:.5;pointer-events:none}#lsMsg{margin:0;min-height:1.4em;font-s
 .lsn{font-weight:800;color:var(--mute);text-align:right;padding-top:9px}.lsm{display:grid;gap:5px}.lst,.lsp,.lsk{min-height:40px;border:1px solid var(--line);border-radius:9px;background:var(--paper);color:inherit;padding:0 9px;font-size:16px;width:100%}.lst{font-weight:700}.lsp{font-size:15px}.lsk{width:84px}
 .lsb{font-size:13px;font-weight:700;color:var(--mute)}.lsrow.ok .lsb{color:var(--acc)}.lsrow.ok .lsb::before{content:'✓ '}.lsrow.chk .lsp{border-color:var(--gold);border-width:2px}.lsrow.chk .lsb{color:var(--ink)}.lsrow.chk .lsb::before{content:'● ';color:var(--gold)}.lsrow.skip{opacity:.6}.lsnote{font-size:13px;color:var(--mute)}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .lsrow.ok .lsb{color:#a9d46a}}:root[data-theme=dark] .lsrow.ok .lsb{color:#a9d46a}
-.beta{align-self:center;font:800 11px/1 Figtree,system-ui,sans-serif;letter-spacing:.06em;color:#151510;background:var(--gold);border-radius:5px;padding:4px 6px;flex:none}
-#splash .beta{align-self:flex-start;font-size:clamp(11px,2.6vw,15px);letter-spacing:.06em;color:#151510;background:#d4a800;padding:.35em .55em}
 .top{background:var(--brand);color:var(--ink);border-bottom:4px solid;border-image:linear-gradient(90deg,var(--gold),#7d8f00 55%,#2e5000) 1;display:flex;align-items:center;gap:18px;padding:env(safe-area-inset-top) max(2vw,14px) 0;min-height:calc(58px + env(safe-area-inset-top));flex-wrap:wrap;position:sticky;top:0;z-index:30}
 .brand{display:flex;flex-direction:column;align-items:center;gap:0;padding:4px 0}.brand .mlogo{height:34px;width:auto;display:block}.brand .lrule{width:64px;height:2px;margin:2px 0 3px}
 .lockA{display:flex;align-items:center;gap:12px}.lockA .vbar{display:block;width:2px;align-self:stretch;margin:6px 0;border-radius:2px;background:linear-gradient(#d4a800,#2e5000);-webkit-print-color-adjust:exact;print-color-adjust:exact}.lockA .aw{display:flex;flex-direction:column;gap:4px}.lockA .aw b{font:800 17px/1 Figtree,sans-serif;letter-spacing:6px;margin-right:-6px;color:var(--ch)}.lockA .aw span{font:600 8px/1 Figtree,sans-serif;letter-spacing:1.6px;color:var(--mute);white-space:nowrap}
@@ -81,7 +79,7 @@ label.off{opacity:.5;pointer-events:none}#lsMsg{margin:0;min-height:1.4em;font-s
 #status i{width:8px;height:8px;border-radius:50%;background:var(--line)}#status.live i{background:var(--acc)}
 </style>
 <header class="top">
-  <div class="brand" aria-label="MSP Musician"><img class="mlogo" src="brand/msp-logo.png" alt="" width="54" height="34"><i class="lrule"></i><span class="mword">MUSICIAN</span></div><span class="beta">Beta</span>
+  <div class="brand" aria-label="MSP Musician"><img class="mlogo" src="brand/msp-logo.png" alt="" width="54" height="34"><i class="lrule"></i><span class="mword">MUSICIAN</span></div>
   <span id="status"><i></i><span>Saved on this device</span></span>
   <button id="inst" class="btn pri inst" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Install</button>
   <button id="upd" class="gear upd" aria-label="Check for updates" title="Check for updates"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg><i class="updDot" hidden></i></button>
@@ -454,6 +452,8 @@ body.stage #stClock{display:block}@media print{#stClock{display:none!important}}
   <div class="card">
     <div class="row"><strong>Chords in the key of</strong><select id="bKey" aria-label="Key"></select><span class="hint" style="margin:0">Tap one to build it. Green = chord name, blue = Nashville number.</span></div>
     <div class="dialist" id="dia"></div>
+    <div class="row" style="margin:14px 0 8px"><strong>Outside the key</strong><span class="hint" style="margin:0">Chords songs often borrow from other keys.</span></div>
+    <div class="dialist" id="diaX"></div>
   </div>
 </main>
 
@@ -540,7 +540,6 @@ kbd{font:600 13px 'IBM Plex Mono',monospace;border:1px solid var(--line);border-
 <li>Add it to your home screen. <b>iPhone (Safari):</b> Share → Add to Home Screen. <b>Android (Chrome):</b> ⋮ → Add to Home screen or Install app.</li>
 <li>From then on, open it from the home-screen icon. It works without internet, at church too, and picks up new songs whenever you’re online.</li>
 </ol>
-<p>The <b>Beta</b> label by the logo means MSP is still improving the app. If something looks wrong, tap <b>Report a problem</b> under the song list.</p>
 <p>The tab bar along the bottom has six tabs: <b>Charts</b>, <b>Set lists</b>, <b>Chords</b> (the chord builder), <b>Stems</b> (the stem splitter), <b>Train</b> (ear, theory and rhythm drills) and this <b>Guide</b>. On a phone, tap <b>Songs</b> at the top of a chart to open the song list.</p>
 </section>
 
@@ -630,7 +629,7 @@ kbd{font:600 13px 'IBM Plex Mono',monospace;border:1px solid var(--line);border-
 <ul>
 <li><b>Name → notes:</b> type a chord (like F#m7 or Bb/D), or pick a root and type. You’ll see the notes, the formula (1 3 5 b7), the Nashville number in your chosen key, and the keys lit on the piano. Try the inversions and tap <b>Play</b> to hear it.</li>
 <li><b>Notes → name:</b> tap keys on the piano and the app names the chord, including slash chords and other names for the same notes.</li>
-<li><b>Chords in the key of…</b> shows the seven chords of any key with their numbers. Tap one to build it.</li>
+<li><b>Chords in the key of…</b> shows the seven chords of any key with their numbers, then the common ones from <b>Outside the key</b>: 2 major, 3 major, 4 minor, b6 and b7. Tap one to build and hear it.</li>
 </ul>
 </section>
 
@@ -671,7 +670,7 @@ kbd{font:600 13px 'IBM Plex Mono',monospace;border:1px solid var(--line);border-
 <ul>
 <li><b>Intervals by ear:</b> hear two notes and name the distance between them. Later levels add intervals going down and notes played together.</li>
 <li><b>Chord qualities by ear:</b> major or minor to start, then diminished, augmented, sus, sevenths, sixths and inversions.</li>
-<li><b>Numbers by ear:</b> you hear 1 4 5 1 to set the key, then a chord. Say its Nashville number. Later levels add borrowed chords (b7, 4 minor, 2 major) and seventh chords.</li>
+<li><b>Numbers by ear:</b> you hear 1 4 5 1 to set the key, then a chord. Say its Nashville number. Later levels add seventh chords and chords from outside the key: 2 major, 3 major, 4 minor, b6 and b7. To hear those first, tap them under <b>Outside the key</b> in the chord builder.</li>
 <li><b>Spell the chord:</b> no sound; pick the right notes for a chord name, from simple triads up to worship and extended chords.</li>
 </ul>
 <h3>Rhythm</h3>
@@ -764,7 +763,7 @@ kbd{font:600 13px 'IBM Plex Mono',monospace;border:1px solid var(--line);border-
     <p id="trFb" class="trfb" aria-live="polite"></p>
     <div class="row"><button class="btn pri" id="trNext" hidden>Next</button></div>
   </div>
-  <p class="hint trkeys">Keys: <kbd>Space</kbd> play again · <kbd>1</kbd>–<kbd>9</kbd> answer · <kbd>Enter</kbd> next</p>
+  <p class="hint trkeys">Keys: <kbd>Space</kbd> play again · <kbd>1</kbd>–<kbd>9</kbd>, <kbd>0</kbd>, <kbd>-</kbd> answer · <kbd>Enter</kbd> next</p>
 </div>
 <div id="trRhy" hidden>
   <div class="trtop"><button class="btn" id="ryBack">← Drills</button><div><b id="ryName"></b><span id="ryLvl"></span></div></div>
@@ -1398,6 +1397,7 @@ function renderBuilder(){$('#bBack').hidden=!fromChart||!S.cur;
   $('#bKey').value=B.key;
   const k=B.key,D=[[0,'',''],[2,'m','m'],[4,'m','m'],[5,'',''],[7,'',''],[9,'m','m'],[11,'dim','°']];
   $('#dia').innerHTML=D.map(([iv,q,nq],i)=>{const n=spell(k+iv,k)+q;return`<button data-n="${esc(n)}"><b>${esc(pretty(n))}</b><span>${i+1}${nq}</span></button>`}).join('')+(()=>{const n=spell(k+7,k),sl=n+'/'+spell(k+11,k);return`<button class="alt" data-n="${esc(n)}" data-inv="1" title="7: the 5 chord in 1st inversion, what the band means when they shout 7"><b>${esc(pretty(sl))}</b><span>7</span></button>`})();
+  $('#diaX').innerHTML=[[2,'','2'],[4,'','3'],[5,'m','4m'],[8,'','b6'],[10,'','b7']].map(([iv,q,nn])=>{const n=spell(k+iv,k)+q;return`<button data-n="${esc(n)}"><b>${esc(pretty(n))}</b><span>${nn}</span></button>`}).join('');
   if(B.mode=='name'){
     $('#bRoots').innerHTML=ROOTS.map(r=>`<button class="${r==B.root?'on':''}" data-r="${r}">${pretty(r)}</button>`).join('');
     $('#bQuals').innerHTML=QI.map(q=>`<button class="${q.suf==B.suf?'on':''}" data-s="${esc(q.suf)}" title="${esc(q.name)}">${q.suf?esc(pretty(q.suf)):'maj'}</button>`).join('');
@@ -1426,7 +1426,7 @@ $('#bInv').onclick=e=>{const b=e.target.closest('button');if(b){B.inv=+b.dataset
 $('#bText').onkeydown=e=>{if(e.key=='Enter'){if(setChordName(e.target.value.trim())){e.target.value='';renderBuilder();if(!QI.find(q=>q.suf==B.suf))toast('Unknown chord type')}else toast('Couldn’t read that as a chord')}};
 $('#bText').onchange=e=>{if(e.target.value.trim()&&setChordName(e.target.value.trim())){e.target.value='';renderBuilder()}};
 keyOpts($('#bKey'));$('#bKey').onchange=e=>{B.key=+e.target.value;renderBuilder()};
-$('#dia').onclick=e=>{const b=e.target.closest('[data-n]');if(b){setChordName(b.dataset.n);if(b.dataset.inv)B.inv=+b.dataset.inv;renderBuilder();play(chordData()?.mids||[])}};
+$('#dia').onclick=$('#diaX').onclick=e=>{const b=e.target.closest('[data-n]');if(b){setChordName(b.dataset.n);if(b.dataset.inv)B.inv=+b.dataset.inv;renderBuilder();play(chordData()?.mids||[])}};
 $('#piano').onclick=e=>{const k=e.target.closest('[data-m]');if(!k)return;const m=+k.dataset.m;if(B.mode=='notes'){B.sel.has(m)?B.sel.delete(m):B.sel.add(m);renderBuilder()}play([m])};
 $('#bClear').onclick=()=>{B.sel.clear();renderBuilder()};
 $('#bPlay').onclick=()=>play(B.mode=='name'?(chordData()?.mids||[]):[...B.sel]);
@@ -1833,7 +1833,7 @@ MIREADY=true;midiSong();if(!$('#v-settings').hidden)enterSettings();if(AU.midi)m
 const IVN={1:['m2','minor 2nd'],2:['M2','major 2nd'],3:['m3','minor 3rd'],4:['M3','major 3rd'],5:['P4','perfect 4th'],6:['TT','tritone'],7:['P5','perfect 5th'],8:['m6','minor 6th'],9:['M6','major 6th'],10:['m7','minor 7th'],11:['M7','major 7th'],12:['P8','octave']};
 const ALLIV=[1,2,3,4,5,6,7,8,9,10,11,12];
 const QN=suf=>(QI.find(q=>q.suf==suf)||{}).name||suf;
-const NSET={1:['1','4','5'],2:['1','4','5','6m'],3:['1','2m','3m','4','5','6m'],4:['1','2m','3m','4','5','6m','b7','4m','2'],5:['1maj7','2m7','3m7','4maj7','57','6m7'],6:['1','2m','3m','4','5','6m','b7','4m','2']};
+const NSET={1:['1','4','5'],2:['1','4','5','6m'],3:['1','2m','3m','4','5','6m'],4:['1','2m','2','3m','3','4','4m','5','b6','6m','b7'],5:['1maj7','2m7','3m7','4maj7','57','6m7'],6:['1','2m','2','3m','3','4','4m','5','b6','6m','b7']};
 const DRILLS=[
  {id:'iv',name:'Intervals by ear',desc:'Hear two notes, name the distance between them.',lv:[
    ['Major 3rd, perfect 5th, octave',{set:[4,7,12]}],['Adds minor 3rd and perfect 4th',{set:[3,4,5,7,12]}],['Adds major 2nd and major 6th',{set:[2,3,4,5,7,9,12]}],
@@ -1842,12 +1842,12 @@ const DRILLS=[
    ['Major or minor',{set:['','m']}],['Adds diminished and augmented',{set:['','m','dim','aug']}],['Adds sus2 and sus4',{set:['','m','dim','aug','sus2','sus4']}],
    ['Sevenths: 7, maj7, m7',{set:['7','maj7','m7']}],['Sevenths and sixths',{set:['7','maj7','m7','m7b5','dim7','6','m6']}],['Triads and sevenths in any inversion',{set:['','m','dim','aug','7','maj7','m7'],inv:1}]]},
  {id:'nn',name:'Numbers by ear',desc:'Hear the key (1 4 5 1), then a chord. Which number is it?',lv:[
-   ['1, 4 and 5',{set:NSET[1]}],['Adds the 6 minor',{set:NSET[2]}],['All the chords in the key',{set:NSET[3]}],['Adds borrowed chords: b7, 4 minor, 2 major',{set:NSET[4]}],['Seventh chords in the key',{set:NSET[5]}],['Borrowed chords, new key every question',{set:NSET[6],rk:1}]]},
+   ['1, 4 and 5',{set:NSET[1]}],['Adds the 6 minor',{set:NSET[2]}],['All the chords in the key',{set:NSET[3]}],['Adds chords from outside the key: 2 major, 3 major, 4 minor, b6, b7',{set:NSET[4]}],['Seventh chords in the key',{set:NSET[5]}],['Chords from outside the key, new key every question',{set:NSET[6],rk:1}]]},
  {id:'sp',name:'Spell the chord',desc:'No sound: pick the right notes for a chord name.',lv:[
    ['Major and minor in C, G, D, F, B♭',{set:['','m'],roots:['C','G','D','F','Bb']}],['All triads in any key',{set:['','m','dim','aug','sus4'],roots:ROOTS}],['7, maj7, m7 in common keys',{set:['7','maj7','m7'],roots:['C','G','D','A','E','F','Bb','Eb']}],
    ['All sevenths in any key',{set:['7','maj7','m7','m7b5','dim7','mMaj7'],roots:ROOTS}],['Worship and extended chords',{set:['2','add9','6/9','9','maj9','m9','7sus4','13'],roots:ROOTS}]]}];
 const TS=Object.assign({best:{},all:false},lsGet('msp-train',{}));const tsSave=()=>lsSet('msp-train',TS);
-const PASS=8,QCOUNT=10;let TR=null;
+const PASS=8,QCOUNT=10,ANSK=[...'1234567890-'];let TR=null;
 const rnd=a=>a[Math.floor(Math.random()*a.length)],ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 const lvOpen=(d,i)=>TS.all||i==0||(TS.best[d.id+(i)]||0)>=PASS;
 function enterTrain(){if(TR&&!TR.done||RY.open)return;showHome()}
@@ -1883,7 +1883,7 @@ function optLabel(o){const d=TR.d.id;if(TR.d.quiz)return[TR.cfg.sig||TR.cfg.wr?o
 function nextQ(){TR.n++;TR.q=makeQ();TR.answered=false;const d=TR.d.id;
   $('#trProg').textContent=`Question ${TR.n} of ${QCOUNT} · ${TR.score} right`;$('#trQ').textContent=TR.q.prompt;$('#trFb').textContent='';$('#trFb').className='trfb';$('#trNext').hidden=true;
   const quiet=d=='sp'||TR.d.mute;$('#trPlays').hidden=quiet;$('#trNote').innerHTML=TR.q.svg||'';$('#trNote').hidden=!TR.q.svg;$('#trSlow').textContent=TR.d.quiz?'Play slower':d=='iv'?'Play one after the other':'One note at a time';$('#trSlow').hidden=d=='iv'&&!TR.q.harm;
-  const A=$('#trAns');A.classList.toggle('wide',d=='sp');const gr=!!TR.cfg.n;A.classList.toggle('grid',gr);A.innerHTML=TR.q.opts.map((o,i)=>{const[l,sm]=optLabel(o);return`<button data-o="${esc(o)}" aria-keyshortcuts="${i+1}"${gr?` aria-label="${esc(l)}"`:''}>${gr?cellGrid(o):`<b>${esc(l)}</b>`}${sm?`<small>${esc(sm)}</small>`:''}</button>`}).join('');
+  const A=$('#trAns');A.classList.toggle('wide',d=='sp');const gr=!!TR.cfg.n;A.classList.toggle('grid',gr);A.innerHTML=TR.q.opts.map((o,i)=>{const[l,sm]=optLabel(o);return`<button data-o="${esc(o)}" aria-keyshortcuts="${ANSK[i]||''}"${gr?` aria-label="${esc(l)}"`:''}>${gr?cellGrid(o):`<b>${esc(l)}</b>`}${sm?`<small>${esc(sm)}</small>`:''}</button>`}).join('');
   if(!quiet)playQ()}
 function answer(o){if(!TR||TR.answered)return;TR.answered=true;const ok=o==TR.q.ans;if(ok)TR.score++;
   $$('#trAns button').forEach(b=>{b.disabled=true;if(b.dataset.o==TR.q.ans)b.classList.add('ok');else if(b.dataset.o==o)b.classList.add('no')});
@@ -1901,7 +1901,7 @@ $('#trUp').onclick=()=>startRound(TR.d.id,TR.li+1);$('#trAgain').onclick=()=>sta
 addEventListener('keydown',e=>{if($('#v-train').hidden||!TR||TR.done||e.target.closest('input,textarea,select')||e.ctrlKey||e.metaKey||e.altKey)return;
   if(e.code=='Space'&&TR.d.id!='sp'&&!TR.d.mute){e.preventDefault();playQ();return}
   if(e.key=='Enter'&&TR.answered){e.preventDefault();$('#trNext').click();return}
-  const n=parseInt(e.key);if(n>=1&&n<=9){const b=$$('#trAns button')[n-1];if(b){e.preventDefault();answer(b.dataset.o)}}});
+  const n=ANSK.indexOf(e.key);if(n>=0){const b=$$('#trAns button')[n];if(b){e.preventDefault();answer(b.dataset.o)}}});
 
 
 /* ---------- rhythm drills: hear it, then tap it in time ----------
@@ -2418,7 +2418,8 @@ $('#stGo').onclick=async()=>{if(!ST.input||ST.busy)return;ST.runOuts=stOuts();ST
       else if(m.type=='encoding')$('#stProg').textContent='Saving the stems…';else if(m.type=='encoded')bar.firstChild.style.width=(parseFloat(bar.firstChild.style.width)+2)+'%';
       else if(m.type=='done')res(m);else if(m.type=='error')rej(new Error(m.message))};
       stPCM(ST.input.file).then(({l,r})=>w.postMessage({type:'run',left:l,right:r,overlap:+$('#stQ').value,chunk:30,bitrate:(+$('#stBr').value||256)*1000,format:$('#stBr').value=='wav'?'wav':'mp3',outputs:ST.runOuts},[l.buffer,r.buffer])).catch(rej)});
-    ST.stems=out.stems;ST.fmt=ST.runFmt;bar.firstChild.style.width='100%';$('#stProg').textContent='Done in '+fmtT((Date.now()-t0)/1000)+'.';stShow()}
+    ST.stems=out.stems;ST.fmt=ST.runFmt;bar.firstChild.style.width='100%';$('#stProg').textContent='Done in '+fmtT((Date.now()-t0)/1000)+'.';stShow();
+    stKill()/* the engine holds close to 3 GB; loading it again takes about a second */}
   catch(e){if(ST.busy)$('#stProg').textContent=/memory|allocation|Aborted/i.test(e.message)?'This device ran out of memory. Try a shorter file, or use a laptop.':'Something went wrong while splitting. Try again, or try another file.';stKill()}
   try{wl&&wl.release()}catch(e){}ST.busy=false;$('#stStop').hidden=true;bar.hidden=true;stRender()};
 $('#stStop').onclick=()=>{ST.busy=false;stKill();$('#stProg').textContent='Stopped.';$('#stStop').hidden=true;$('#stBar').hidden=true;stRender()};
